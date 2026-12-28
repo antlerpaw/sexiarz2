@@ -1,0 +1,41 @@
+{
+ "id": "rose-drum-rizzrywka",
+ "type": "district",
+ "status": "proposed",
+ "decision_refs": [
+  "#1866",
+  "#1867"
+ ],
+ "canonical_urls": [
+  "https://github.com/eryksiu/rizzrywka"
+ ],
+ "sitemap_url": "/sitemap.xml",
+ "build": {
+  "commit": "5dc09da63baf8bc0a575702b6130a8af35f56361",
+  "checksum_sha256": "3c9f9b0d8f27efa262e8785377b29d916c4d3606ec35da805059532a432cac3a",
+  "built_at": "2026-12-28",
+  "stack": [
+   "static HTML",
+   "vanilla JS no eval",
+   "PWA service worker",
+   "JSON data"
+  ]
+ },
+ "page_weight": {
+  "budget_kb": 100,
+  "measured_median_kb": 0.400390625,
+  "measured_max_kb": 9.3125,
+  "method": "file bytes html"
+ },
+ "checks": {
+  "hand_drawn_only": true,
+  "original_content": true,
+  "moderation_before_publish": true,
+  "anonymised": true,
+  "internal_links_ok": true,
+  "alt_text_and_transcripts": true
+ },
+ "proof_urls": [],
+ "updated_at": "2026-12-28",
+ "version": 1
+}

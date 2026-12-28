@@ -7,35 +7,54 @@
   "#1867"
  ],
  "canonical_urls": [
+  "https://eryksiu.github.io/rizzrywka/",
   "https://github.com/eryksiu/rizzrywka"
  ],
- "sitemap_url": "/sitemap.xml",
+ "sitemap_url": "https://eryksiu.github.io/rizzrywka/sitemap.xml",
  "build": {
-  "commit": "5dc09da63baf8bc0a575702b6130a8af35f56361",
-  "checksum_sha256": "3c9f9b0d8f27efa262e8785377b29d916c4d3606ec35da805059532a432cac3a",
+  "checksum_sha256": "35bc1b86fb24324d6749f56936a3a1c182ea71f9d00da41f4acd0359dc9eb732",
   "built_at": "2026-12-28",
   "stack": [
    "static HTML",
    "vanilla JS no eval",
    "PWA service worker",
    "JSON data"
-  ]
+  ],
+  "builder": "build.py (zero deps)"
+ },
+ "counts": {
+  "demots": 411,
+  "season1": 137,
+  "season2": 274,
+  "watch_pages": 7,
+  "main_pages": 10,
+  "sitemap_urls": 428
  },
  "page_weight": {
   "budget_kb": 100,
-  "measured_median_kb": 0.400390625,
-  "measured_max_kb": 9.3125,
-  "method": "file bytes html"
+  "measured_median_gzip_kb": 1.85,
+  "measured_max_gzip_kb": 3.33,
+  "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
  },
  "checks": {
   "hand_drawn_only": true,
   "original_content": true,
+  "no_wholesale_media_import": true,
   "moderation_before_publish": true,
   "anonymised": true,
-  "internal_links_ok": true,
-  "alt_text_and_transcripts": true
+  "canonical_absolute": true,
+  "sitemap_absolute": true,
+  "og_and_jsonld": true,
+  "unique_demot_titles": 411,
+  "tools_embedded": [
+   "cloud-intermission",
+   "kintsugi"
+  ]
  },
- "proof_urls": [],
+ "proof_urls": [
+  "https://eryksiu.github.io/rizzrywka/",
+  "https://eryksiu.github.io/rizzrywka/rizzrywka/demotplayer/"
+ ],
  "updated_at": "2026-12-28",
- "version": 1
+ "version": 3
 }

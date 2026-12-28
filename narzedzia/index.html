@@ -1,0 +1,43 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Narzędzia - Cloud Intermission, Kintsugi, Format Lab</title><meta name="description" content="Narzędzia Rizzrywki: Przerwa na chmurę (10s, stamp, resume), Kintsugi Demot Repair (upload, złota rysa, PNG), Format Lab 5 szablonów.">
+<link rel="canonical" href="https://eryksiu.github.io/rizzrywka/narzedzia/index.html"><meta property="og:type" content="website"><meta property="og:title" content="Narzędzia - Cloud Intermission, Kintsugi, Format Lab"><meta property="og:description" content="Narzędzia Rizzrywki: Przerwa na chmurę (10s, stamp, resume), Kintsugi Demot Repair (upload, złota rysa, PNG), Format Lab 5 szablonów."><meta property="og:url" content="https://eryksiu.github.io/rizzrywka/narzedzia/index.html"><meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css"><link rel="manifest" href="../manifest.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Narzędzia - Cloud Intermission, Kintsugi, Format Lab", "description": "Narzędzia Rizzrywki: Przerwa na chmurę (10s, stamp, resume), Kintsugi Demot Repair (upload, złota rysa, PNG), Format Lab 5 szablonów.", "url": "https://eryksiu.github.io/rizzrywka/narzedzia/index.html", "inLanguage": "pl"}</script></head>
+<body><header><a class="brand" href=".././">🌹 RIZZRYWKA ERYKSIU 🥁</a><nav aria-label="Główna"><a href=".././">Home</a><a href="../rizzrywka/">Rizzrywka</a><a href="../rizzrywka/demotplayer/">Demotplayer</a><a href="../rizzrywka/filmy/">Filmy</a><a href="../narzedzia/">Narzędzia</a><a href="../posts/">Posts</a><a href="../rozoziomki/">Rózoziomki</a><a href="../pawverse/">Pawverse</a><a href="../eryksiu/">Eryksiu</a><a href="../wsparcie/">Wsparcie</a></nav></header><main><h1>Narzędzia 🛠🌹</h1>
+<section class=tool id=cloud aria-labelledby=cloud-h><h2 id=cloud-h>Przerwa na chmurę ☁️</h2>
+<div class=face id=cloudface aria-hidden=true>☁️</div>
+<p id=cloudtxt aria-live=polite>nic nie rób przez 10 sekund. to jest gameplay.</p>
+<progress id=cloudprog max=10 value=0 aria-label="Postęp przerwy"></progress>
+<p id=stamp aria-live=polite></p>
+<div class=row><button id=cloudstart>Start nic</button><button id=cloudtap>Tapnij chmurę</button></div>
+<p>Early tap = wobble, bez kary. Ukończenie = sata andagi stamp, zapisany lokalnie (resume po reloadzie).</p></section>
+<section class=tool id=kintsugi aria-labelledby=kint-h><h2 id=kint-h>Kintsugi Demot Repair ✨</h2>
+<p>Wgraj własny obraz, dodaj złotą rysę i caption, eksportuj PNG. Zero copied content, obraz nie opuszcza przeglądarki.</p>
+<div class=row><label>Obraz <input type=file id=up accept=image/*></label>
+<input id=capin placeholder="Caption" maxlength=42 aria-label="Caption demota">
+<button id=drawk>Napraw złotem</button><a id=dl download="kintsugi-demot.png"><button type=button>Eksport PNG</button></a></div>
+<canvas id=kc width=900 height=700 role=img aria-label="Podgląd naprawionego demota ze złotą rysą"></canvas></section>
+<div class=grid><article class=card><h2>Format Lab</h2><p>Werdykt Werbla, Wyznanie zza Perkusji, Pojedynek Poroże vs Łapa, Lista Hańby i Chwały, Instrukcja Przetrwania. Każdy szablon: setup/punchline, transcript, alt text, moderacja przed publish.</p></article><article class=card><h2>Generator rizzu</h2><p>Twoje oczy jak title tag, nie mogę przestać klikać.</p></article><article class=card><h2>Stamp sitemap</h2><p>Każdy żart pieczątka, każda pieczątka następny feeling.</p></article></div>
+<script>
+const $=id=>document.getElementById(id);let ct=null,n=0;
+function stampShow(){$('stamp').textContent=localStorage.cloudStamp?'🍩 stamp zdobyty (resume: tak, nadal nic nie robisz świetnie)':''}
+stampShow();
+$('cloudstart').onclick=()=>{clearInterval(ct);n=0;$('cloudprog').value=0;$('cloudtxt').textContent='czekasz...';
+ct=setInterval(()=>{n++;$('cloudprog').value=n;
+$('cloudtxt').textContent=n<4?'czekasz...':n<7?'nadal czekasz. epicko.':n<10?'nic się nie wydarzyło.':'gratulacje. to był żart. stamp 🍩';
+if(n>=10){clearInterval(ct);ct=null;localStorage.cloudStamp='1';stampShow()}},1000)};
+$('cloudtap').onclick=()=>{const f=$('cloudface');f.classList.remove('wobble');void f.offsetWidth;f.classList.add('wobble');
+if(ct)$('cloudtxt').textContent='hej. chmura się ruszyła, timer nie. czekaj dalej.'};
+function drawK(){const c=$('kc'),x=c.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,900,700);
+const done=()=>{x.strokeStyle='#f2b134';x.lineWidth=10;x.lineJoin='round';x.beginPath();
+x.moveTo(120,80);x.lineTo(360,260);x.lineTo(300,430);x.lineTo(620,620);x.stroke();
+x.strokeStyle='#ffd97a';x.lineWidth=3;x.beginPath();x.moveTo(360,260);x.lineTo(520,330);x.stroke();
+x.fillStyle='#fff3e0';x.font='bold 54px system-ui';x.textAlign='center';
+x.fillText($('capin').value||'KINTSUGI RIZZ',450,665);$('dl').href=c.toDataURL('image/png')};
+const f=$('up').files[0];
+if(f){const im=new Image();im.onload=()=>{const r=Math.min(740/im.width,520/im.height);
+x.drawImage(im,(900-im.width*r)/2,40,im.width*r,im.height*r);URL.revokeObjectURL(im.src);done()};
+im.src=URL.createObjectURL(f)}else{x.font='160px system-ui';x.textAlign='center';x.fillText('🌹',450,360);done()}}
+$('drawk').onclick=drawK;$('capin').oninput=drawK;drawK();
+</script></main>
+<footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="../proof.json">proof.json</a> · <a href="../sitemap.xml">sitemap</a></footer></body></html>

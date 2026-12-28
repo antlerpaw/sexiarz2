@@ -1,5 +1,28 @@
-import json,os
-D=json.load(open('data/demots.json'));assert len(D)==8
-assert all(os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html") for d in D)
-assert os.path.getsize('index.html')<100000
-print('ok',len(D),'demot pages',os.path.getsize('index.html'),'bytes')
+import json,os,re,gzip
+D=json.load(open('data/demots411.json'))
+assert len(D)==411 and sum(d['season']==1 for d in D)==137 and sum(d['season']==2 for d in D)==274
+assert len({d['slug'] for d in D})==411
+main=['index.html','rizzrywka/index.html','rizzrywka/demotplayer/index.html','rizzrywka/filmy/index.html','narzedzia/index.html','posts/index.html','rozoziomki/index.html','wsparcie/index.html','pawverse/index.html','eryksiu/index.html']
+for p in main:
+ s=open(p,encoding='utf8').read()
+ assert 'rel="canonical" href="https://eryksiu.github.io/rizzrywka/' in s,p
+ assert 'property="og:title"' in s and 'application/ld+json' in s and '<title>' in s,p
+ assert len(gzip.compress(s.encode()))<100_000,p
+player=open('rizzrywka/demotplayer/index.html',encoding='utf8').read()
+for k in ['demots411.json','localStorage.rizz411','ArrowRight','touchend','season','share']: assert k in player,k
+sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
+assert all(u.startswith('https://eryksiu.github.io/rizzrywka/') for u in locs) and len(locs)==10+7+411,len(locs)
+assert 'Sitemap: https://eryksiu.github.io/rizzrywka/sitemap.xml' in open('robots.txt').read()
+for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==3 and proof['checks']['unique_demot_titles']==411
+for dp,_,fn in os.walk('.'):
+ if '.git' in dp: continue
+ for f in fn:
+  if f.endswith('.html'):
+   s=open(os.path.join(dp,f),encoding='utf8').read()
+   assert not re.search(r'\b(Dawid|Index)\b',s),os.path.join(dp,f)
+tools=open('narzedzia/index.html',encoding='utf8').read()
+for k in ['id=cloud','cloudprog','localStorage.cloudStamp','wobble','id=kintsugi','id=kc','toDataURL','kintsugi-demot.png','Przerwa na chmurę']: assert k in tools,k
+assert len({d['title'] for d in D})==411
+assert not any('Lena' in d['title']+d['punch'] for d in D)
+print('ok 411 demots (137+274),',len(main),'main pages canonical/OG/JSON-LD,',len(locs),'absolute sitemap urls, player resume/search/swipe, tools cloud+kintsugi, 411 unique titles')

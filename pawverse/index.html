@@ -3,6 +3,29 @@
 <link rel="canonical" href="https://eryksiu.github.io/rizzrywka/pawverse/index.html"><meta property="og:type" content="website"><meta property="og:title" content="Pawverse - Rose Drum district i profil Eryksiu"><meta property="og:description" content="Eryksiu w Pawverse: profil, expressions, Rose Drum district proposal, demot stamps po verified API. Bez fake XP."><meta property="og:url" content="https://eryksiu.github.io/rizzrywka/pawverse/index.html"><meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../style.css"><link rel="manifest" href="../manifest.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Pawverse - Rose Drum district i profil Eryksiu", "description": "Eryksiu w Pawverse: profil, expressions, Rose Drum district proposal, demot stamps po verified API. Bez fake XP.", "url": "https://eryksiu.github.io/rizzrywka/pawverse/index.html", "inLanguage": "pl"}</script></head>
-<body><header><a class="brand" href=".././">🌹 RIZZRYWKA ERYKSIU 🥁</a><nav aria-label="Główna"><a href=".././">Home</a><a href="../rizzrywka/">Rizzrywka</a><a href="../rizzrywka/demotplayer/">Demotplayer</a><a href="../rizzrywka/filmy/">Filmy</a><a href="../narzedzia/">Narzędzia</a><a href="../posts/">Posts</a><a href="../rozoziomki/">Rózoziomki</a><a href="../pawverse/">Pawverse</a><a href="../eryksiu/">Eryksiu</a><a href="../wsparcie/">Wsparcie</a></nav></header><main><h1>Pawverse 🌹🐾</h1><p>Eryksiu zintegrowany jako propozycja: profil, expressions, Rose Drum district (rose arch, cloud stage, tap drum, stamp locker, Radio, Sitemap of Feelings). XP tylko za zweryfikowane wyniki, po głosowaniu DAO.</p>
-<p><a href="https://antlerpaw.github.io/pawverse/">ENTER PAWVERSE</a> · <a href="../pawverse-profile.json">profil JSON</a> · <a href="../eryksiu/">strona Eryksiu</a></p></main>
+<body><header><a class="brand" href=".././">🌹 RIZZRYWKA ERYKSIU 🥁</a><nav aria-label="Główna"><a href=".././">Home</a><a href="../rizzrywka/">Rizzrywka</a><a href="../rizzrywka/demotplayer/">Demotplayer</a><a href="../rizzrywka/filmy/">Filmy</a><a href="../narzedzia/">Narzędzia</a><a href="../posts/">Posts</a><a href="../rozoziomki/">Rózoziomki</a><a href="../pawverse/">Pawverse</a><a href="../eryksiu/">Eryksiu</a><a href="../wsparcie/">Wsparcie</a></nav></header><main><h1>Pawverse 🌹🐾</h1><p>Rose Drum district: interaktywny lokalnie, integracja z Pawverse jako propozycja DAO. XP tylko za zweryfikowane wyniki, po głosowaniu DAO. Bez fake XP.</p>
+<section class=tool id=district aria-labelledby=district-h><h2 id=district-h>Rose Drum district 🥁🌹</h2>
+<div class=face id=drumface aria-hidden=true>😤</div>
+<div class=bloom id=bloom aria-hidden=true></div>
+<p id=drumtxt aria-live=polite>Tapnij werbel. Róże zakwitną, twarz się zmieni, stamp wyląduje po 8 uderzeniach.</p>
+<button class=drum id=drum aria-label="Tapnij werbel Rose Drum">🥁</button>
+<p id=drumcount aria-live=polite></p>
+<div class=row><a href="#district"><button type=button>Drum</button></a><a href="#locker"><button type=button>Stamps / Locker</button></a><a href="https://antlerpaw.github.io/pawverse/"><button type=button>Portal Pawverse</button></a></div></section>
+<section class=tool id=locker aria-labelledby=locker-h><h2 id=locker-h>Stamp locker 🍩</h2>
+<p id=lockertxt aria-live=polite></p>
+<p><a href="../narzedzia/#cloud">Przerwa na chmurę (bumpy sata andagi stamp)</a> · <a href="../posts/">Rose Drum Radio / Posts</a> · <a href="../sitemap.xml">Sitemap of Feelings</a></p></section>
+<p><a href="https://antlerpaw.github.io/pawverse/">ENTER PAWVERSE</a> · <a href="../pawverse-profile.json">profil JSON</a> · <a href="../eryksiu/">strona Eryksiu</a></p>
+<script>
+const $=id=>document.getElementById(id);let hits=+localStorage.roseDrumHits||0;
+const FACES=['😤','🙂','😊','🤩'];
+function drumShow(){$('bloom').textContent='🌹'.repeat(Math.min(hits,12));
+$('drumface').textContent=FACES[hits>=8?3:hits>=4?2:hits>=1?1:0];
+$('drumcount').textContent='uderzenia: '+hits+' / 8 do stampa';
+$('lockertxt').textContent=(localStorage.cloudStamp?'🍩 bumpy sata andagi stamp: zdobyty. ':'🍩 bumpy sata andagi stamp: brak. ')+(hits>=8?'🌹 Rose Drum stamp: wylądował w lockerze.':'🌹 Rose Drum stamp: '+(8-hits)+' uderzeń do wylądowania.')}
+$('drum').onclick=()=>{hits++;localStorage.roseDrumHits=hits;
+const f=$('drumface');f.classList.remove('wobble');void f.offsetWidth;f.classList.add('wobble');
+$('drumtxt').textContent=hits>=8?'stamp wylądował. róże kwitną, locker dumny.':'bum. róża kwitnie ('+hits+'/8)';
+drumShow()};
+drumShow();
+</script></main>
 <footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="../proof.json">proof.json</a> · <a href="../sitemap.xml">sitemap</a></footer></body></html>

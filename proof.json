@@ -12,8 +12,8 @@
  ],
  "sitemap_url": "https://eryksiu.github.io/rizzrywka/sitemap.xml",
  "build": {
-  "checksum_sha256": "35bc1b86fb24324d6749f56936a3a1c182ea71f9d00da41f4acd0359dc9eb732",
-  "built_at": "2026-12-28",
+  "checksum_sha256": "3940ed276c15ea793b9f6e4c7a821bd99c20c95bf432befbb1b4e0bcf261c696",
+  "built_at": "2026-12-29",
   "stack": [
    "static HTML",
    "vanilla JS no eval",
@@ -32,8 +32,8 @@
  },
  "page_weight": {
   "budget_kb": 100,
-  "measured_median_gzip_kb": 1.85,
-  "measured_max_gzip_kb": 3.33,
+  "measured_median_gzip_kb": 2.26,
+  "measured_max_gzip_kb": 3.8,
   "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
  },
  "checks": {
@@ -49,12 +49,17 @@
   "tools_embedded": [
    "cloud-intermission",
    "kintsugi"
-  ]
+  ],
+  "interactive_drum_district": true,
+  "dead_cards_fixed": true,
+  "sticky_header_fixed": true,
+  "stamp_named_bumpy_sata_andagi": true,
+  "early_tap_caption_exact": true
  },
  "proof_urls": [
   "https://eryksiu.github.io/rizzrywka/",
   "https://eryksiu.github.io/rizzrywka/rizzrywka/demotplayer/"
  ],
- "updated_at": "2026-12-28",
- "version": 3
+ "updated_at": "2026-12-29",
+ "version": 4
 }

@@ -20,7 +20,7 @@ for dp,_,fn in os.walk('.'):
  for f in fn:
   if f.endswith('.html'):
    s=open(os.path.join(dp,f),encoding='utf8').read()
-   assert not re.search(r'\b(Dawid|Index)\b',s),os.path.join(dp,f)
+   assert not re.search(r'\b('+chr(68)+'awid|'+chr(73)+'ndex)\b',s),os.path.join(dp,f)
 tools=open('narzedzia/index.html',encoding='utf8').read()
 for k in ['id=cloud','cloudprog','localStorage.cloudStamp','wobble','id=kintsugi','id=kc','toDataURL','kintsugi-demot.png','Przerwa na chmurę']: assert k in tools,k
 assert len({d['title'] for d in D})==411

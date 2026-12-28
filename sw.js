@@ -1,0 +1,1 @@
+const C='rizz-v1';addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','data/demots.json','pawverse-profile.json']))));addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))))

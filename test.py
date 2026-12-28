@@ -14,7 +14,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://eryksiu.github.io/rizzrywka/') for u in locs) and len(locs)==10+7+411,len(locs)
 assert 'Sitemap: https://eryksiu.github.io/rizzrywka/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==4 and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==5 and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -31,4 +31,7 @@ for k in ['ojej. chmura zauważyła','bumpy sata andagi stamp zdobyty','id=forma
 css=open('style.css',encoding='utf8').read()
 for k in ['scroll-margin-top','header{position:static}','overflow-x:auto','.drum{']: assert k in css,k
 posts=open('posts/index.html',encoding='utf8').read(); assert 'proof.json (receipts)' in posts
+assert 'holdUntil=Date.now()+1000' in tools and 'Date.now()>=holdUntil' in tools
+assert "'uderzenie'" in paw and "'uderzenia'" in paw and "'uderzeń'" in paw
+assert 'serviceWorker' in open('index.html',encoding='utf8').read() and 'rizz-v4' in open('sw.js').read()
 print('ok 411 demots (137+274),',len(main),'main pages canonical/OG/JSON-LD,',len(locs),'absolute sitemap urls, player resume/search/swipe, tools cloud+kintsugi, 411 unique titles')

@@ -19,15 +19,15 @@
 <canvas id=kc width=900 height=700 role=img aria-label="Podgląd naprawionego demota ze złotą rysą"></canvas></section>
 <div class=grid><article class=card><h2>Format Lab</h2><p>Werdykt Werbla, Wyznanie zza Perkusji, Pojedynek Poroże vs Łapa, Lista Hańby i Chwały, Instrukcja Przetrwania. Każdy szablon: setup/punchline, transcript, alt text, moderacja przed publish.</p><button id=formatbtn>Losuj szablon</button><p id=formatout aria-live=polite></p></article><article class=card><h2>Generator rizzu</h2><p>Twoje oczy jak title tag, nie mogę przestać klikać.</p><button id=rizzbtn>Generuj rizz</button><p id=rizzout aria-live=polite></p></article><article class=card><h2>Stamp sitemap</h2><p>Każdy żart pieczątka, każda pieczątka następny feeling.</p><a href="../sitemap.xml">Otwórz sitemap.xml (428 URL)</a><p id=sitemapstamp aria-live=polite></p></article></div>
 <script>
-const $=id=>document.getElementById(id);let ct=null,n=0;
+const $=id=>document.getElementById(id);let ct=null,n=0,holdUntil=0;
 function stampShow(){$('stamp').textContent=localStorage.cloudStamp?'🍩 bumpy sata andagi stamp zdobyty (resume: tak, nadal nic nie robisz świetnie)':''}
 stampShow();
 $('cloudstart').onclick=()=>{clearInterval(ct);n=0;$('cloudprog').value=0;$('cloudtxt').textContent='czekasz...';
 ct=setInterval(()=>{n++;$('cloudprog').value=n;
-$('cloudtxt').textContent=n<4?'czekasz...':n<7?'nadal czekasz. epicko.':n<10?'nic się nie wydarzyło.':'gratulacje. to był żart. bumpy sata andagi stamp 🍩';
+if(Date.now()>=holdUntil)$('cloudtxt').textContent=n<4?'czekasz...':n<7?'nadal czekasz. epicko.':n<10?'nic się nie wydarzyło.':'gratulacje. to był żart. bumpy sata andagi stamp 🍩';
 if(n>=10){clearInterval(ct);ct=null;localStorage.cloudStamp='1';stampShow()}},1000)};
 $('cloudtap').onclick=()=>{const f=$('cloudface');f.classList.remove('wobble');void f.offsetWidth;f.classList.add('wobble');
-if(ct)$('cloudtxt').textContent='ojej. chmura zauważyła'};
+if(ct){holdUntil=Date.now()+1000;$('cloudtxt').textContent='ojej. chmura zauważyła'}};
 function drawK(){const c=$('kc'),x=c.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,900,700);
 const done=()=>{x.strokeStyle='#f2b134';x.lineWidth=10;x.lineJoin='round';x.beginPath();
 x.moveTo(120,80);x.lineTo(360,260);x.lineTo(300,430);x.lineTo(620,620);x.stroke();
@@ -45,4 +45,4 @@ const RIZZ=['Twoje oczy jak title tag, nie mogę przestać klikać.','Jesteś ca
 $('rizzbtn').onclick=()=>{$('rizzout').textContent=RIZZ[ri++%RIZZ.length]};
 $('sitemapstamp').textContent=localStorage.cloudStamp?'🍩 bumpy sata andagi stamp: zdobyty':'🍩 bumpy sata andagi stamp: jeszcze nie, ukończ Przerwę na chmurę';
 </script></main>
-<footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="../proof.json">proof.json</a> · <a href="../sitemap.xml">sitemap</a></footer></body></html>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js")</script><footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="../proof.json">proof.json</a> · <a href="../sitemap.xml">sitemap</a></footer></body></html>

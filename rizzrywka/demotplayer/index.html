@@ -29,4 +29,4 @@ $('player').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.change
 fetch('../../data/demots411.json').then(r=>r.json()).then(d=>{D=d;const s=new URLSearchParams(location.search).get('season');if(s)$('season').value=s;
 const want=location.hash.slice(1)||localStorage.rizz411;filt();const k=V.findIndex(x=>x.slug==want);if(k>=0){i=k;show()}});
 </script></main>
-<footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="../../proof.json">proof.json</a> · <a href="../../sitemap.xml">sitemap</a></footer></body></html>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js")</script><footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="../../proof.json">proof.json</a> · <a href="../../sitemap.xml">sitemap</a></footer></body></html>

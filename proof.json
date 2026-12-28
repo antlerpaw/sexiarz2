@@ -12,7 +12,7 @@
  ],
  "sitemap_url": "https://eryksiu.github.io/rizzrywka/sitemap.xml",
  "build": {
-  "checksum_sha256": "3940ed276c15ea793b9f6e4c7a821bd99c20c95bf432befbb1b4e0bcf261c696",
+  "checksum_sha256": "c38a2a13c4c7bee184b54ce96f51b0eca41e153d94fdcbf80b0247fd757a87c6",
   "built_at": "2026-12-29",
   "stack": [
    "static HTML",
@@ -32,9 +32,72 @@
  },
  "page_weight": {
   "budget_kb": 100,
-  "measured_median_gzip_kb": 2.26,
-  "measured_max_gzip_kb": 3.8,
+  "measured_median_gzip_kb": 2.3,
+  "measured_max_gzip_kb": 3.87,
   "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
+ },
+ "receipts": {
+  "files": 453,
+  "bytes": 1165627,
+  "by_ext": {
+   ".css": {
+    "files": 1,
+    "bytes": 2342
+   },
+   ".html": {
+    "files": 438,
+    "bytes": 1027235
+   },
+   ".js": {
+    "files": 1,
+    "bytes": 508
+   },
+   ".json": {
+    "files": 5,
+    "bytes": 68173
+   },
+   ".md": {
+    "files": 3,
+    "bytes": 2216
+   },
+   ".py": {
+    "files": 2,
+    "bytes": 29869
+   },
+   ".txt": {
+    "files": 1,
+    "bytes": 80
+   },
+   ".webmanifest": {
+    "files": 1,
+    "bytes": 169
+   },
+   ".xml": {
+    "files": 1,
+    "bytes": 35035
+   }
+  },
+  "runtime": "static HTML + vanilla JS, zero dependencies, no build deps",
+  "tests": "python3 test.py",
+  "pwa": {
+   "manifest": "manifest.webmanifest",
+   "icons": 0,
+   "icons_note": "honest: no icons yet, install prompt may not fire",
+   "service_worker": "sw.js rizz-v4",
+   "registered": true,
+   "precache": [
+    "./",
+    "rizzrywka/",
+    "rizzrywka/demotplayer/",
+    "style.css",
+    "data/demots411.json",
+    "manifest.webmanifest",
+    "pawverse/",
+    "narzedzia/"
+   ],
+   "offline_fallback": "cached home",
+   "offline_verified": "code+test only, real device unverified"
+  }
  },
  "checks": {
   "hand_drawn_only": true,
@@ -54,12 +117,15 @@
   "dead_cards_fixed": true,
   "sticky_header_fixed": true,
   "stamp_named_bumpy_sata_andagi": true,
-  "early_tap_caption_exact": true
+  "early_tap_caption_exact": true,
+  "caption_hold_1s": true,
+  "polish_plural_uderzenia": true,
+  "pwa_registered": true
  },
  "proof_urls": [
   "https://eryksiu.github.io/rizzrywka/",
   "https://eryksiu.github.io/rizzrywka/rizzrywka/demotplayer/"
  ],
  "updated_at": "2026-12-29",
- "version": 4
+ "version": 5
 }

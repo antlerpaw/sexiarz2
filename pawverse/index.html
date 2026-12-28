@@ -20,12 +20,12 @@ const $=id=>document.getElementById(id);let hits=+localStorage.roseDrumHits||0;
 const FACES=['😤','🙂','😊','🤩'];
 function drumShow(){$('bloom').textContent='🌹'.repeat(Math.min(hits,12));
 $('drumface').textContent=FACES[hits>=8?3:hits>=4?2:hits>=1?1:0];
-$('drumcount').textContent='uderzenia: '+hits+' / 8 do stampa';
-$('lockertxt').textContent=(localStorage.cloudStamp?'🍩 bumpy sata andagi stamp: zdobyty. ':'🍩 bumpy sata andagi stamp: brak. ')+(hits>=8?'🌹 Rose Drum stamp: wylądował w lockerze.':'🌹 Rose Drum stamp: '+(8-hits)+' uderzeń do wylądowania.')}
+const u=x=>x==1?'uderzenie':(x%10>=2&&x%10<=4&&!(x%100>=12&&x%100<=14)?'uderzenia':'uderzeń');$('drumcount').textContent=hits+' '+u(hits)+' / 8 do stampa';
+$('lockertxt').textContent=(localStorage.cloudStamp?'🍩 bumpy sata andagi stamp: zdobyty. ':'🍩 bumpy sata andagi stamp: brak. ')+(hits>=8?'🌹 Rose Drum stamp: wylądował w lockerze.':'🌹 Rose Drum stamp: '+(8-hits)+' '+u(8-hits)+' do wylądowania.')}
 $('drum').onclick=()=>{hits++;localStorage.roseDrumHits=hits;
 const f=$('drumface');f.classList.remove('wobble');void f.offsetWidth;f.classList.add('wobble');
 $('drumtxt').textContent=hits>=8?'stamp wylądował. róże kwitną, locker dumny.':'bum. róża kwitnie ('+hits+'/8)';
 drumShow()};
 drumShow();
 </script></main>
-<footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="../proof.json">proof.json</a> · <a href="../sitemap.xml">sitemap</a></footer></body></html>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js")</script><footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="../proof.json">proof.json</a> · <a href="../sitemap.xml">sitemap</a></footer></body></html>

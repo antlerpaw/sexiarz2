@@ -19,7 +19,7 @@ def page(path,title,desc,body,depth=None,ld="WebPage"):
 <link rel="stylesheet" href="{pre}style.css"><link rel="manifest" href="{pre}manifest.webmanifest">
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":ld,"name":title,"description":desc,"url":canon,"inLanguage":"pl"},ensure_ascii=False)}</script></head>
 <body><header><a class="brand" href="{pre}./">🌹 RIZZRYWKA ERYKSIU 🥁</a><nav aria-label="Główna">{nav}</nav></header><main>{body}</main>
-<footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="{pre}proof.json">proof.json</a> · <a href="{pre}sitemap.xml">sitemap</a></footer></body></html>'''
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("{pre}sw.js")</script><footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="{pre}proof.json">proof.json</a> · <a href="{pre}sitemap.xml">sitemap</a></footer></body></html>'''
 CSS="""*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#2b0714;color:#fff3e0;line-height:1.55}
 html{scroll-padding-top:96px}header{position:sticky;top:0;background:#17030bf2;padding:8px 5vw;z-index:2}h1,h2,section{scroll-margin-top:96px}.brand{color:#ff4d6d;font-weight:900;font-size:22px;text-decoration:none}
 nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}nav a{min-height:32px;display:inline-flex;align-items:center}nav a,footer a{color:#ffd6de}main{padding:5vh 5vw;max-width:1100px;margin:auto}
@@ -86,15 +86,15 @@ TOOLS='''<h1>Narzędzia 🛠🌹</h1>
 <canvas id=kc width=900 height=700 role=img aria-label="Podgląd naprawionego demota ze złotą rysą"></canvas></section>
 '''+cards([("Format Lab","Werdykt Werbla, Wyznanie zza Perkusji, Pojedynek Poroże vs Łapa, Lista Hańby i Chwały, Instrukcja Przetrwania. Każdy szablon: setup/punchline, transcript, alt text, moderacja przed publish.",'<button id=formatbtn>Losuj szablon</button><p id=formatout aria-live=polite></p>'),("Generator rizzu","Twoje oczy jak title tag, nie mogę przestać klikać.",'<button id=rizzbtn>Generuj rizz</button><p id=rizzout aria-live=polite></p>'),("Stamp sitemap","Każdy żart pieczątka, każda pieczątka następny feeling.",'<a href="../sitemap.xml">Otwórz sitemap.xml (428 URL)</a><p id=sitemapstamp aria-live=polite></p>')])+'''
 <script>
-const $=id=>document.getElementById(id);let ct=null,n=0;
+const $=id=>document.getElementById(id);let ct=null,n=0,holdUntil=0;
 function stampShow(){$('stamp').textContent=localStorage.cloudStamp?'🍩 bumpy sata andagi stamp zdobyty (resume: tak, nadal nic nie robisz świetnie)':''}
 stampShow();
 $('cloudstart').onclick=()=>{clearInterval(ct);n=0;$('cloudprog').value=0;$('cloudtxt').textContent='czekasz...';
 ct=setInterval(()=>{n++;$('cloudprog').value=n;
-$('cloudtxt').textContent=n<4?'czekasz...':n<7?'nadal czekasz. epicko.':n<10?'nic się nie wydarzyło.':'gratulacje. to był żart. bumpy sata andagi stamp 🍩';
+if(Date.now()>=holdUntil)$('cloudtxt').textContent=n<4?'czekasz...':n<7?'nadal czekasz. epicko.':n<10?'nic się nie wydarzyło.':'gratulacje. to był żart. bumpy sata andagi stamp 🍩';
 if(n>=10){clearInterval(ct);ct=null;localStorage.cloudStamp='1';stampShow()}},1000)};
 $('cloudtap').onclick=()=>{const f=$('cloudface');f.classList.remove('wobble');void f.offsetWidth;f.classList.add('wobble');
-if(ct)$('cloudtxt').textContent='ojej. chmura zauważyła'};
+if(ct){holdUntil=Date.now()+1000;$('cloudtxt').textContent='ojej. chmura zauważyła'}};
 function drawK(){const c=$('kc'),x=c.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,900,700);
 const done=()=>{x.strokeStyle='#f2b134';x.lineWidth=10;x.lineJoin='round';x.beginPath();
 x.moveTo(120,80);x.lineTo(360,260);x.lineTo(300,430);x.lineTo(620,620);x.stroke();
@@ -137,8 +137,8 @@ const $=id=>document.getElementById(id);let hits=+localStorage.roseDrumHits||0;
 const FACES=['😤','🙂','😊','🤩'];
 function drumShow(){$('bloom').textContent='🌹'.repeat(Math.min(hits,12));
 $('drumface').textContent=FACES[hits>=8?3:hits>=4?2:hits>=1?1:0];
-$('drumcount').textContent='uderzenia: '+hits+' / 8 do stampa';
-$('lockertxt').textContent=(localStorage.cloudStamp?'🍩 bumpy sata andagi stamp: zdobyty. ':'🍩 bumpy sata andagi stamp: brak. ')+(hits>=8?'🌹 Rose Drum stamp: wylądował w lockerze.':'🌹 Rose Drum stamp: '+(8-hits)+' uderzeń do wylądowania.')}
+const u=x=>x==1?'uderzenie':(x%10>=2&&x%10<=4&&!(x%100>=12&&x%100<=14)?'uderzenia':'uderzeń');$('drumcount').textContent=hits+' '+u(hits)+' / 8 do stampa';
+$('lockertxt').textContent=(localStorage.cloudStamp?'🍩 bumpy sata andagi stamp: zdobyty. ':'🍩 bumpy sata andagi stamp: brak. ')+(hits>=8?'🌹 Rose Drum stamp: wylądował w lockerze.':'🌹 Rose Drum stamp: '+(8-hits)+' '+u(8-hits)+' do wylądowania.')}
 $('drum').onclick=()=>{hits++;localStorage.roseDrumHits=hits;
 const f=$('drumface');f.classList.remove('wobble');void f.offsetWidth;f.classList.add('wobble');
 $('drumtxt').textContent=hits>=8?'stamp wylądował. róże kwitną, locker dumny.':'bum. róża kwitnie ('+hits+'/8)';
@@ -175,7 +175,7 @@ for idx,d in enumerate(demots):
 urls=[""]+[p.replace("index.html","") for p in PAGES if p!="index.html"]+[f"rizzrywka/watch/{s}/" for s,_,_ in WATCH]+[f"rizzrywka/demot/{d['slug']}/" for d in demots]
 w("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(f"<url><loc>{BASE}/{u}</loc></url>" for u in urls)+"\n</urlset>\n")
 w("robots.txt",f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-w("sw.js","const C='rizz-v3';const A=['./','rizzrywka/','rizzrywka/demotplayer/','style.css','data/demots411.json','manifest.webmanifest','pawverse/','narzedzia/'];addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>skipWaiting())));addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x))))));addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))))\n")
+w("sw.js","const C='rizz-v4';const A=['./','rizzrywka/','rizzrywka/demotplayer/','style.css','data/demots411.json','manifest.webmanifest','pawverse/','narzedzia/'];addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>skipWaiting())));addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x))))));addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>caches.match('./')))))\n")
 # proof: gzip page weight incl css+data amortised note, checksum over site files
 files=[]
 for dp,dn,fn in os.walk(ROOT):
@@ -185,13 +185,17 @@ h=hashlib.sha256()
 for f in sorted(files):
  if f=='proof.json': continue
  h.update(f.encode());h.update(open(os.path.join(ROOT,f),'rb').read())
+assets={}
+for f in files:
+ ext=os.path.splitext(f)[1] or '(none)';a=assets.setdefault(ext,{"files":0,"bytes":0});a["files"]+=1;a["bytes"]+=os.path.getsize(os.path.join(ROOT,f))
+bundle={"files":len(files),"bytes":sum(os.path.getsize(os.path.join(ROOT,f)) for f in files),"by_ext":dict(sorted(assets.items())),"runtime":"static HTML + vanilla JS, zero dependencies, no build deps","tests":"python3 test.py","pwa":{"manifest":"manifest.webmanifest","icons":0,"icons_note":"honest: no icons yet, install prompt may not fire","service_worker":"sw.js rizz-v4","registered":True,"precache":["./","rizzrywka/","rizzrywka/demotplayer/","style.css","data/demots411.json","manifest.webmanifest","pawverse/","narzedzia/"],"offline_fallback":"cached home","offline_verified":"code+test only, real device unverified"}}
 weights=sorted(len(gzip.compress(open(os.path.join(ROOT,p),'rb').read()))+len(gzip.compress(CSS.encode())) for p in PAGES)
 proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decision_refs":["#1866","#1867"],
 "canonical_urls":[BASE+"/","https://github.com/eryksiu/rizzrywka"],"sitemap_url":BASE+"/sitemap.xml",
 "build":{"checksum_sha256":h.hexdigest(),"built_at":"2026-12-29","stack":["static HTML","vanilla JS no eval","PWA service worker","JSON data"],"builder":"build.py (zero deps)"},
 "counts":{"demots":411,"season1":137,"season2":274,"watch_pages":len(WATCH),"main_pages":len(PAGES),"sitemap_urls":len(urls)},
 "page_weight":{"budget_kb":100,"measured_median_gzip_kb":round(weights[len(weights)//2]/1024,2),"measured_max_gzip_kb":round(weights[-1]/1024,2),"method":"gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"},
-"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True},
-"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2026-12-29","version":4}
+"receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True},
+"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2026-12-29","version":5}
 w("proof.json",json.dumps(proof,ensure_ascii=False,indent=1)+"\n")
 print("pages",len(PAGES),"watch",len(WATCH),"demots",len(demots),"sitemap",len(urls),"median_gzip_kb",proof["page_weight"]["measured_median_gzip_kb"],"max",proof["page_weight"]["measured_max_gzip_kb"],"checksum",h.hexdigest()[:16])

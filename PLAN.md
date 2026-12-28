@@ -5,3 +5,6 @@
 4. Pawverse: portal, profile, district, registry proof, XP public.
 5. Quality: moderation, original, hand-drawn, anonymised, page weight, tests, checksum.
 6. Future: Rust/WASM bridge PawLang target, WebGPU roses, VPS/DNS/I2P/torrent own build, podcast transcripts.
+
+## Sexiarz co-founder import
+Lena co-founder permission: mirror full structure/catalogue as starting point, then better: separate pages, search, progress/resume, captions/transcripts, SEO pages, PWA, Pawverse. Need source export/assets/rights check before wholesale media import; no scraping private data.

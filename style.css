@@ -1,1 +1,11 @@
-body{margin:0;font-family:system-ui;background:#2b0714;color:#fff3e0}header{padding:16px 5vw;background:#17030b}header a{color:#ffd6de;margin-right:16px}main{padding:6vh 5vw}h1{font-size:clamp(42px,8vw,96px);color:#ff4d6d}.card{background:#fff3e0;color:#2b1a22;border-radius:22px;padding:20px;margin:14px 0;box-shadow:7px 7px 0 #c2183f}button{background:#c2183f;color:white;border:0;border-radius:999px;padding:13px 20px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#2b0714;color:#fff3e0;line-height:1.55}
+header{position:sticky;top:0;background:#17030bf2;padding:12px 5vw;z-index:2}.brand{color:#ff4d6d;font-weight:900;font-size:22px;text-decoration:none}
+nav{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}nav a,footer a{color:#ffd6de}main{padding:5vh 5vw;max-width:1100px;margin:auto}
+h1{font-size:clamp(40px,8vw,88px);line-height:.95;color:#ff4d6d;margin:.2em 0}.hero{padding:6vh 0}.rose{font-size:40px;letter-spacing:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:#fff3e0;color:#2b1a22;border-radius:22px;padding:20px;box-shadow:7px 7px 0 #c2183f}
+.card a{color:#8f0f31;font-weight:700}button,select,input{font:inherit;border-radius:999px;padding:11px 18px}button{background:#c2183f;color:#fff;border:0;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2b134;outline-offset:2px}
+.player{background:#000;border:4px solid #f2b134;border-radius:28px;padding:26px;text-align:center;touch-action:pan-y}.face{font-size:104px}.caption{font-size:clamp(26px,5vw,50px);font-weight:800}.punch{color:#ffd6de;font-size:21px}
+progress{width:100%;height:20px}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}footer{padding:30px 5vw;color:#ffd6de}
+canvas{max-width:100%;height:auto;background:#111;border:8px solid #c2183f;border-radius:18px}.tool{background:#17030b;border:2px solid #f2b134;border-radius:28px;padding:24px;margin:22px 0;text-align:center}.wobble{animation:wob .45s}@keyframes wob{25%{transform:rotate(-3deg) scale(1.06)}75%{transform:rotate(3deg)}}@media(prefers-reduced-motion:reduce){.wobble{animation:none}}
+@media(max-width:600px){.face{font-size:76px}button{flex:1}}

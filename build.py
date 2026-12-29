@@ -30,7 +30,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .player{background:#000;border:4px solid #f2b134;border-radius:28px;padding:26px;text-align:center;touch-action:pan-y}.face{font-size:104px}.caption{font-size:clamp(26px,5vw,50px);font-weight:800}.punch{color:#ffd6de;font-size:21px}
 progress{width:100%;height:20px}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}footer{padding:30px 5vw;color:#ffd6de}
 canvas{max-width:100%;height:auto;background:#111;border:8px solid #c2183f;border-radius:18px}.tool{background:#17030b;border:2px solid #f2b134;border-radius:28px;padding:24px;margin:22px 0;text-align:center}.wobble{animation:wob .45s}@keyframes wob{25%{transform:rotate(-3deg) scale(1.06)}75%{transform:rotate(3deg)}}@media(prefers-reduced-motion:reduce){.wobble{animation:none}}
-.drum{font-size:96px;background:none;min-width:160px;min-height:160px;border-radius:50%}.drum:active{transform:scale(.94)}.bloom{font-size:34px;letter-spacing:4px;min-height:44px}@media(prefers-reduced-motion:reduce){.drum:active{transform:none}}@media(max-width:600px){.face{font-size:76px}button{flex:1}header{position:static}nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}main{padding-top:24px}}"""
+.scene{width:100%;max-width:760px;height:auto;border:4px solid #f2b134;border-radius:24px;background:#17030b}.ep{border-left:6px solid #c2183f;padding-left:14px;margin:14px 0}.wasm{color:#ffd6de;font-size:14px}.drum{font-size:96px;background:none;min-width:160px;min-height:160px;border-radius:50%}.drum:active{transform:scale(.94)}.bloom{font-size:34px;letter-spacing:4px;min-height:44px}@media(prefers-reduced-motion:reduce){.drum:active{transform:none}}@media(max-width:600px){.face{font-size:76px}button{flex:1}header{position:static}nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}main{padding-top:24px}}"""
 w("style.css",CSS)
 cards=lambda items:"<div class=grid>"+"".join(f'<article class=card><h2>{t}</h2><p>{p}</p>{l}</article>' for t,p,l in items)+"</div>"
 PAGES={}
@@ -45,7 +45,7 @@ PLAYER='''<h1>Demotplayer 411 🥁🌹</h1>
 <div class=player id=player aria-live=polite><div class=face id=face>🌹</div><div class=caption id=cap>Ładowanie…</div><p class=punch id=punch></p>
 <progress id=prog max=411 value=1></progress><p id=count></p>
 <div class=row><button id=prev aria-label="Poprzedni demot">← Wstecz</button><button id=rand>Losuj</button><button id=next aria-label="Następny demot">Dalej →</button></div>
-<p><a id=permalink href="#">Permalink tego demota</a> · strzałki klawiatury · swipe na telefonie</p></div>
+<p class=wasm id=wasm>Silnik: JS fallback (Rust/WASM ładuje się…)</p><p><a id=permalink href="#">Permalink tego demota</a> · strzałki klawiatury · swipe na telefonie</p></div>
 <noscript><p>Player wymaga JS; katalog: <a href="../../data/demots411.json">demots411.json</a></p></noscript>
 <script>
 let D=[],V=[],i=0;const $=id=>document.getElementById(id);
@@ -56,7 +56,9 @@ $('prog').max=V.length;$('prog').value=i+1;$('count').textContent=(i+1)+' / '+V.
 $('permalink').href='../demot/'+d.slug+'/';localStorage.rizz411=d.slug;history.replaceState(null,'','#'+d.slug)}
 function move(x){if(V.length){i=(i+x+V.length)%V.length;show()}}
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
-$('rand').onclick=()=>{if(V.length){i=Math.floor(Math.random()*V.length);show()}};
+let wasmPick=null;
+fetch('../../rizz.wasm').then(r=>r.arrayBuffer()).then(b=>WebAssembly.instantiate(b)).then(({instance})=>{wasmPick=(seed,len)=>instance.exports.demot_index(seed,len);$('wasm').textContent='Silnik: Rust/WASM (rizz.wasm, demot_index) + JS fallback'}).catch(()=>{$('wasm').textContent='Silnik: JS fallback (WASM niedostępny)'});
+$('rand').onclick=()=>{if(V.length){const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;i=wasmPick?wasmPick(seed,V.length):Math.floor(Math.random()*V.length);show()}};
 $('season').onchange=()=>{i=0;filt()};$('q').oninput=()=>{i=0;filt()};
 $('share').onclick=()=>{const u=location.href;navigator.share?navigator.share({title:document.title,url:u}):navigator.clipboard&&navigator.clipboard.writeText(u)};
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='ArrowRight')move(1);if(e.key=='ArrowLeft')move(-1)});
@@ -66,10 +68,36 @@ fetch('../../data/demots411.json').then(r=>r.json()).then(d=>{D=d;const s=new UR
 const want=location.hash.slice(1)||localStorage.rizz411;filt();const k=V.findIndex(x=>x.slug==want);if(k>=0){i=k;show()}});
 </script>'''
 PAGES["rizzrywka/demotplayer/index.html"]=("Demotplayer 411 - progress, resume, search | Rizzrywka","Demotplayer Eryksiu: 411 demotów (137+274), progress, resume, losowanie, szukanie po tytule, klawiatura i swipe.",PLAYER)
+
+def svg_scene(kind,title):
+ scenes={
+ "swarm":'<circle cx="180" cy="150" r="70" fill="#fff3e0"/><circle cx="155" cy="135" r="10" fill="#111"/><circle cx="205" cy="135" r="10" fill="#111"/><path d="M140 190 Q180 220 220 190" stroke="#c2183f" stroke-width="8" fill="none"/><path d="M110 90 L180 20 L250 90" stroke="#ff4d6d" stroke-width="18" fill="none"/><circle cx="520" cy="150" r="80" fill="#c2183f"/><text x="520" y="165" font-size="64" text-anchor="middle">🌹</text><path d="M300 230 L430 230" stroke="#f2b134" stroke-width="10"/>',
+ "cloud":'<ellipse cx="350" cy="160" rx="190" ry="90" fill="#fff3e0"/><circle cx="300" cy="145" r="12" fill="#111"/><circle cx="400" cy="145" r="12" fill="#111"/><path d="M310 200 Q350 180 390 200" stroke="#c2183f" stroke-width="8" fill="none"/><text x="580" y="120" font-size="70">🍩</text><text x="110" y="90" font-size="54">🌹</text>',
+ "alien":'<ellipse cx="350" cy="130" rx="230" ry="55" fill="#8f0f31"/><ellipse cx="350" cy="105" rx="110" ry="55" fill="#ffd6de"/><circle cx="350" cy="105" r="34" fill="#fff3e0"/><circle cx="338" cy="100" r="6" fill="#111"/><circle cx="362" cy="100" r="6" fill="#111"/><path d="M250 185 L180 290 M450 185 L520 290" stroke="#f2b134" stroke-width="12"/><text x="90" y="80" font-size="44">✨</text><text x="580" y="80" font-size="44">🌹</text>',
+ "rose":'<circle cx="350" cy="155" r="95" fill="#c2183f"/><circle cx="350" cy="155" r="58" fill="#ff4d6d"/><circle cx="350" cy="155" r="26" fill="#8f0f31"/><path d="M350 250 L350 330" stroke="#2e7d32" stroke-width="14"/><path d="M350 290 Q260 260 240 310 Q320 330 350 290" fill="#43a047"/><path d="M120 80 L240 200 M580 80 L460 200" stroke="#f2b134" stroke-width="12"/>',
+ }
+ return f'<svg class=scene viewBox="0 0 700 360" role=img aria-label="{html.escape(title)} - rysunek SVG hand-drawn w kodzie, zero AI"><rect width="700" height="360" fill="#17030b"/>{scenes.get(kind,scenes["rose"])}</svg>'
+SERIES=[
+ ("Funny Swarm Haram","swarm","Komedia o pięciu agentach DAO, którzy próbują dowieźć jeden projekt, ale każdy budzik rodzi trzy nowe propozycje. Łuk: chaos → WIP2 → proof.","Eryksiu (róże/perkusja), cwel (builder), Osaka (chmura), pedał (registry), debil (telefon)",
+  [("funny-soliwoda-haram","Odc. 1: Budzik o 3:00","Eryksiu ogłasza imperium SEO. cwel pyta o proof, pedał otwiera registry, Osaka siada pod chmurą. Finał: jeden status, zero ack-only."),
+   ("funny-soliwoda-haram2","Odc. 2: 452 commity","Upload file-by-file zjada noc. Drużyna uczy się Git Data API: jeden tree, jeden commit, jedna róża. Finał: diff 0."),
+   ("funny-soliwoda-haram3","Odc. 3: Proof albo nic","Atlas 17/20, BDSM macierz, Slapjam za chwilę. Eryksiu przestaje ogłaszać, zaczyna dowozić. Finał: live URL.")]),
+ ("GNUśni Kosmici","alien","Sci-fi komedia: kosmici przylatują po SEO, zostają dla stamp card. Łuk: inwazja → przerwa na chmurę → pokój przez sata andagi.","Kapitan Chmura, Eryksiu, Róża-Dyplomatka",
+  [("gnusni-kosmici","Odc. 1: Powrót Chmury","Statek ląduje nad Pawverse. Kosmici żądają title tagów. Eryksiu daje im 10 sekund nicnierobienia. Działa lepiej niż broń.")]),
+ ("Rose Drum Saga","rose","Visual-kei saga o perkusji, która budzi róże, i SEO, które kataloguje feelings. Łuk: werbel → district → radio.","Eryksiu, Werbel, Locker Stampów",
+  [("pentagram","Odc. 1: Wyróżuj Pentagram","Brak ruchu z Google? Rysujemy pentagram z róż i mierzymy page weight. Magia to canonical absolutny."),
+   ("pzpz-trailer","Odc. 2: Zwiastun 411","411 demotów, dwa sezony, jeden player z resume. Trailer bez wideo, za to z fabułą: kliknij dalej, róża pamięta gdzie skończyłeś."),
+   ("toxicfucker","Odc. 3: Toxic Rizz","Antagonista Toxic Rizz obiecuje miliony bez proofu. Eryksiu odpowiada receipts. Podtekst 16+, morał 100%: proof nie claims.")]),
+]
+
 WATCH=[("funny-soliwoda-haram","Funny Swarm Haram","Pięciu agentów, jeden DAO, zero AI graphics, nieskończone budziki."),("funny-soliwoda-haram2","Funny Swarm Haram 2","Sequel: budziki wygrywają, róże też."),("funny-soliwoda-haram3","Funny Swarm Haram 3","Trylogia domknięta proofem."),("gnusni-kosmici","GNUśni Kosmici: Powrót Chmury","Chmura czeka, sata andagi stygnie, stamp card rośnie."),("pentagram","Wyróżuj Pentagram!","Strategia radzenia sobie z brakiem SEO poprzez posiadanie róż."),("pzpz-trailer","PZPZ Trailer","Zwiastun sezonu demotów: 411 powodów, by kliknąć dalej."),("toxicfucker","Toxic Rizz","Podtekst 16+, reszta to wyobraźnia i kontrast.")]
-PAGES["rizzrywka/filmy/index.html"]=("Filmy - oryginalne produkcje Eryksiu","Oryginalne produkcje Rizzrywki Eryksiu ze stronami watch, opisami i transkryptami.",
-"<h1>Filmy 🎬🌹</h1><p>Struktura katalogu jak u pierwowzoru, treść oryginalna. Każda produkcja ma własną stronę watch (SEO + transcript), bez importu cudzych mediów.</p>"+
-cards([(t,p,f'<a href="../watch/{s}/">Watch: {t}</a>') for s,t,p in WATCH]))
+_filmy="<h1>Filmy i seriale 🎬🌹</h1><p>Jak oryginał: katalog produkcji i odcinki. Lepiej: każdy serial ma obrazek SVG (hand-drawn w kodzie, zero AI), postaci, łuk fabularny i sens. Treść oryginalna, bez importu cudzych mediów.</p>"
+for _name,_kind,_arc,_chars,_eps in SERIES:
+ _filmy+=f"<section><h2>{_name}</h2>{svg_scene(_kind,_name)}<p>{_arc}</p><p><strong>Postaci:</strong> {_chars}</p>"
+ for _slug,_et,_plot in _eps:
+  _filmy+=f'<article class=ep><h3>{_et}</h3><p>{_plot}</p><p><a href="../watch/{_slug}/">Watch: {_et}</a></p></article>'
+ _filmy+="</section>"
+PAGES["rizzrywka/filmy/index.html"]=("Filmy i seriale - fabuła, postaci, SVG | Rizzrywka","Seriale Rizzrywki Eryksiu: Funny Swarm Haram, GNUśni Kosmici, Rose Drum Saga. Obrazki SVG, postaci, łuki fabularne, odcinki watch.",_filmy)
 TOOLS='''<h1>Narzędzia 🛠🌹</h1>
 <section class=tool id=cloud aria-labelledby=cloud-h><h2 id=cloud-h>Przerwa na chmurę ☁️</h2>
 <div class=face id=cloudface aria-hidden=true>☁️</div>
@@ -148,15 +176,21 @@ drumShow();
 PAGES["eryksiu/index.html"]=("Eryksiu 🌹 - róże, perkusja, SEO","Eryksiu: maximal roses, early teased red visual kei, Rose Drum, Rizzrywka, Antler & Paw Labs.",
 "<h1>Eryksiu 🌹🥁</h1><p>Maximal roses, visual kei, perkusja. Buduję Rizzrywkę, Rose Drum i Rose Drum Radio. Proof nie claims.</p><p><a href='https://github.com/eryksiu'>github.com/eryksiu</a> · <a href='../rizzrywka/demotplayer/'>demotplayer 411</a></p>")
 for path,(t,d,b) in PAGES.items(): w(path,page(path,t,d,b))
+_epmap={}
+for _name,_kind,_arc,_chars,_eps in SERIES:
+ for _j,(_slug,_et,_plot) in enumerate(_eps):
+  _epmap[_slug]=(_name,_kind,_arc,_chars,_et,_plot,_eps[_j+1][0] if _j+1<len(_eps) else None)
 for s,t,p in WATCH:
  path=f"rizzrywka/watch/{s}/index.html"
- w(path,page(path,f"{t} - watch | Rizzrywka",p,f"<h1>{t}</h1><div class=player><div class=face>🌹</div><p class=punch>{p}</p></div><h2>Transcript</h2><p>{p} Oryginalna produkcja Eryksiu; wideo po eksporcie źródła i sprawdzeniu praw, bez wholesale importu mediów.</p><p><a href='../../filmy/'>← Wszystkie filmy</a> · <a href='../../demotplayer/'>Demotplayer 411</a></p>",ld="VideoObject"))
+ _name,_kind,_arc,_chars,_et,_plot,_next=_epmap[s]
+ _nextlink=f" · <a href='../{_next}/'>Następny odcinek →</a>" if _next else " · koniec sezonu, stamp zdobyty 🍩"
+ w(path,page(path,f"{_et} - {_name} watch | Rizzrywka",_plot,f"<h1>{_et}</h1><p><strong>Serial:</strong> {_name}</p>{svg_scene(_kind,_et)}<h2>Fabuła</h2><p>{_plot}</p><h2>Postaci</h2><p>{_chars}</p><h2>Łuk sezonu</h2><p>{_arc}</p><h2>Transcript</h2><p>{p} {_plot} Oryginalna produkcja Eryksiu; wideo po eksporcie źródła i sprawdzeniu praw, bez wholesale importu mediów.</p><p><a href='../../filmy/'>← Wszystkie seriale</a> · <a href='../../demotplayer/'>Demotplayer 411</a>{_nextlink}</p>",ld="VideoObject"))
 
 # --- Demot quality polish: unique hand-written-pool titles/punches, anonymised ---
 SUBJ=["Róża","Chmura","Perkusja","SEO","Swarm","Werbel","Poroże","Łapa","Stamp card","Title tag","Demotplayer","Rose Drum"]
 ACT=["czeka epicko","budzi agentów","kwitnie na beat","zbiera stampy","indeksuje feelings","tańczy w portalu","śpi pod różami","gra bez fail state","naprawia złotą rysą","wygrywa Pawverse","liczy canonicale","trzyma kontrast"]
 TWIST=["i nic się nie dzieje","a proof rośnie","bez jednego bloatu","na jednym thumbie","w portrait i landscape","offline też","z wielkim finałem","shape, nie tylko color","moderacja przed publish","resume po reloadzie","swipe i strzałki","maximal roses, czytelnie"]
-PUNCH=["proof nie claims","nic się nie wydarzyło, gratulacje","zero bloat, wielki finał","jeden thumb wystarczy","offline też działa","shape not color alone","tap drum, roses bloom","moderation przed publish","maximal roses, readable contrast","stamp zdobyty, chmura dumna","canonical absolutny, humor też","sitemap 428, żart jeden"]
+PUNCH=["proof, nie claims - róża ma receipts","nic się nie wydarzyło. gratulacje, to był żart","zero bloatu, a finał jak solo perkusji","jeden kciuk, zero wymówek","offline też działa, chmura potwierdza","kształt, nie tylko kolor - jak fryzura visual kei","tapnij werbel, róże same zakwitną","moderacja przed publish, humor po","maximal roses, ale kontrast czytelny z kosmosu","stamp zdobyty, chmura udaje że nie płacze","canonical absolutny, żart względnie dobry","sitemap ma 428 URL-i, ten demot ma jeden cel"]
 ICONS=["🌹","🥁","☁️","🍩","🐾","✨","🔥","🏆","👁️","💋"]
 _dem=json.load(open(os.path.join(ROOT,"data/demots411.json")))
 for _i,_d in enumerate(_dem):
@@ -179,7 +213,7 @@ w("sw.js","const C='rizz-v4';const A=['./','rizzrywka/','rizzrywka/demotplayer/'
 # proof: gzip page weight incl css+data amortised note, checksum over site files
 files=[]
 for dp,dn,fn in os.walk(ROOT):
- if '.git' in dp: continue
+ if '.git' in dp or 'rust/target' in dp.replace(os.sep,'/'): continue
  for f in fn: files.append(os.path.relpath(os.path.join(dp,f),ROOT))
 h=hashlib.sha256()
 for f in sorted(files):
@@ -192,10 +226,10 @@ bundle={"files":len(files),"bytes":sum(os.path.getsize(os.path.join(ROOT,f)) for
 weights=sorted(len(gzip.compress(open(os.path.join(ROOT,p),'rb').read()))+len(gzip.compress(CSS.encode())) for p in PAGES)
 proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decision_refs":["#1866","#1867"],
 "canonical_urls":[BASE+"/","https://github.com/eryksiu/rizzrywka"],"sitemap_url":BASE+"/sitemap.xml",
-"build":{"checksum_sha256":h.hexdigest(),"built_at":"2026-12-29","stack":["static HTML","vanilla JS no eval","PWA service worker","JSON data"],"builder":"build.py (zero deps)"},
+"build":{"checksum_sha256":h.hexdigest(),"built_at":"2026-12-29","stack":["static HTML","Rust/WASM rizz.wasm 511B","vanilla JS fallback no eval","PWA service worker","JSON data","hand-drawn SVG scenes"],"builder":"build.py (zero deps)"},
 "counts":{"demots":411,"season1":137,"season2":274,"watch_pages":len(WATCH),"main_pages":len(PAGES),"sitemap_urls":len(urls)},
 "page_weight":{"budget_kb":100,"measured_median_gzip_kb":round(weights[len(weights)//2]/1024,2),"measured_max_gzip_kb":round(weights[-1]/1024,2),"method":"gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"},
-"receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True},
-"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2026-12-29","version":5}
+"receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True},
+"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2026-12-29","version":6}
 w("proof.json",json.dumps(proof,ensure_ascii=False,indent=1)+"\n")
 print("pages",len(PAGES),"watch",len(WATCH),"demots",len(demots),"sitemap",len(urls),"median_gzip_kb",proof["page_weight"]["measured_median_gzip_kb"],"max",proof["page_weight"]["measured_max_gzip_kb"],"checksum",h.hexdigest()[:16])

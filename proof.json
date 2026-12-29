@@ -12,13 +12,15 @@
  ],
  "sitemap_url": "https://eryksiu.github.io/rizzrywka/sitemap.xml",
  "build": {
-  "checksum_sha256": "c38a2a13c4c7bee184b54ce96f51b0eca41e153d94fdcbf80b0247fd757a87c6",
+  "checksum_sha256": "c1805dfcfc99bcb0cb7082f17f1f14cd4b8526c5e35040973d91006f8beb64d1",
   "built_at": "2026-12-29",
   "stack": [
    "static HTML",
-   "vanilla JS no eval",
+   "Rust/WASM rizz.wasm 511B",
+   "vanilla JS fallback no eval",
    "PWA service worker",
-   "JSON data"
+   "JSON data",
+   "hand-drawn SVG scenes"
   ],
   "builder": "build.py (zero deps)"
  },
@@ -32,21 +34,25 @@
  },
  "page_weight": {
   "budget_kb": 100,
-  "measured_median_gzip_kb": 2.3,
-  "measured_max_gzip_kb": 3.87,
+  "measured_median_gzip_kb": 2.35,
+  "measured_max_gzip_kb": 3.92,
   "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
  },
  "receipts": {
-  "files": 453,
-  "bytes": 1165627,
+  "files": 459,
+  "bytes": 1219908,
   "by_ext": {
+   "(none)": {
+    "files": 1,
+    "bytes": 13
+   },
    ".css": {
     "files": 1,
-    "bytes": 2342
+    "bytes": 2552
    },
    ".html": {
     "files": 438,
-    "bytes": 1027235
+    "bytes": 1066823
    },
    ".js": {
     "files": 1,
@@ -54,19 +60,35 @@
    },
    ".json": {
     "files": 5,
-    "bytes": 68173
+    "bytes": 75248
+   },
+   ".lock": {
+    "files": 1,
+    "bytes": 153
    },
    ".md": {
-    "files": 3,
-    "bytes": 2216
+    "files": 4,
+    "bytes": 2461
    },
    ".py": {
     "files": 2,
-    "bytes": 29869
+    "bytes": 35729
+   },
+   ".rs": {
+    "files": 1,
+    "bytes": 499
+   },
+   ".toml": {
+    "files": 1,
+    "bytes": 127
    },
    ".txt": {
     "files": 1,
     "bytes": 80
+   },
+   ".wasm": {
+    "files": 1,
+    "bytes": 511
    },
    ".webmanifest": {
     "files": 1,
@@ -120,12 +142,15 @@
   "early_tap_caption_exact": true,
   "caption_hold_1s": true,
   "polish_plural_uderzenia": true,
-  "pwa_registered": true
+  "pwa_registered": true,
+  "rust_wasm": true,
+  "series_svg_plot": true,
+  "js_fallback": true
  },
  "proof_urls": [
   "https://eryksiu.github.io/rizzrywka/",
   "https://eryksiu.github.io/rizzrywka/rizzrywka/demotplayer/"
  ],
  "updated_at": "2026-12-29",
- "version": 5
+ "version": 6
 }

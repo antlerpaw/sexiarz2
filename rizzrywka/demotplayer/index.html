@@ -3,13 +3,13 @@
 <link rel="canonical" href="https://eryksiu.github.io/rizzrywka/rizzrywka/demotplayer/index.html"><meta property="og:type" content="website"><meta property="og:title" content="Demotplayer 411 - progress, resume, search | Rizzrywka"><meta property="og:description" content="Demotplayer Eryksiu: 411 demotów (137+274), progress, resume, losowanie, szukanie po tytule, klawiatura i swipe."><meta property="og:url" content="https://eryksiu.github.io/rizzrywka/rizzrywka/demotplayer/index.html"><meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../style.css"><link rel="manifest" href="../../manifest.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Demotplayer 411 - progress, resume, search | Rizzrywka", "description": "Demotplayer Eryksiu: 411 demotów (137+274), progress, resume, losowanie, szukanie po tytule, klawiatura i swipe.", "url": "https://eryksiu.github.io/rizzrywka/rizzrywka/demotplayer/index.html", "inLanguage": "pl"}</script></head>
-<body><header><a class="brand" href="../.././">🌹 RIZZRYWKA ERYKSIU 🥁</a><nav aria-label="Główna"><a href="../.././">Home</a><a href="../../rizzrywka/">Rizzrywka</a><a href="../../rizzrywka/demotplayer/">Demotplayer</a><a href="../../rizzrywka/filmy/">Filmy</a><a href="../../narzedzia/">Narzędzia</a><a href="../../posts/">Posts</a><a href="../../rozoziomki/">Rózoziomki</a><a href="../../pawverse/">Pawverse</a><a href="../../eryksiu/">Eryksiu</a><a href="../../wsparcie/">Wsparcie</a></nav></header><main><h1>Demotplayer 411 🥁🌹</h1>
+<body><header><a class="brand" href="../.././">🌹 RIZZRYWKA ERYKSIU 🥁</a><nav aria-label="Główna"><a href="../.././">Home</a><a href="../../rizzrywka/">Rizzrywka</a><a href="../../rizzrywka/demotplayer/">Demotplayer</a><a href="../../rizzrywka/filmy/">Filmy</a><a href="../../narzedzia/">Narzędzia</a><a href="../../posts/">Posts</a><a href="../../rozoziomki/">Rózoziomki</a><a href="../../pawverse/">Pawverse</a><a href="../../eryksiu/">Eryksiu</a><a href="../../radio/">Sex Radio</a><a href="../../wsparcie/">Wsparcie</a></nav></header><main><h1>Demotplayer 411 🥁🌹</h1>
 <div class=row><label>Sezon <select id=season aria-label="Sezon"><option value=0>Wszystkie 411</option><option value=1>Sezon 1 (137)</option><option value=2>Sezon 2 (274)</option></select></label>
 <input id=q type=search placeholder="Szukaj tytułu lub punchline" aria-label="Szukaj demota"><button id=share>Share</button></div>
 <div class=player id=player aria-live=polite><div class=face id=face>🌹</div><div class=caption id=cap>Ładowanie…</div><p class=punch id=punch></p>
 <progress id=prog max=411 value=1></progress><p id=count></p>
 <div class=row><button id=prev aria-label="Poprzedni demot">← Wstecz</button><button id=rand>Losuj</button><button id=next aria-label="Następny demot">Dalej →</button></div>
-<p><a id=permalink href="#">Permalink tego demota</a> · strzałki klawiatury · swipe na telefonie</p></div>
+<p class=wasm id=wasm>Silnik: JS fallback (Rust/WASM ładuje się…)</p><p><a id=permalink href="#">Permalink tego demota</a> · strzałki klawiatury · swipe na telefonie</p></div>
 <noscript><p>Player wymaga JS; katalog: <a href="../../data/demots411.json">demots411.json</a></p></noscript>
 <script>
 let D=[],V=[],i=0;const $=id=>document.getElementById(id);
@@ -20,7 +20,9 @@ $('prog').max=V.length;$('prog').value=i+1;$('count').textContent=(i+1)+' / '+V.
 $('permalink').href='../demot/'+d.slug+'/';localStorage.rizz411=d.slug;history.replaceState(null,'','#'+d.slug)}
 function move(x){if(V.length){i=(i+x+V.length)%V.length;show()}}
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
-$('rand').onclick=()=>{if(V.length){i=Math.floor(Math.random()*V.length);show()}};
+let wasmPick=null;
+fetch('../../rizz.wasm').then(r=>r.arrayBuffer()).then(b=>WebAssembly.instantiate(b)).then(({instance})=>{wasmPick=(seed,len)=>instance.exports.demot_index(seed,len);$('wasm').textContent='Silnik: Rust/WASM (rizz.wasm, demot_index) + JS fallback'}).catch(()=>{$('wasm').textContent='Silnik: JS fallback (WASM niedostępny)'});
+$('rand').onclick=()=>{if(V.length){const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;i=wasmPick?wasmPick(seed,V.length):Math.floor(Math.random()*V.length);show()}};
 $('season').onchange=()=>{i=0;filt()};$('q').oninput=()=>{i=0;filt()};
 $('share').onclick=()=>{const u=location.href;navigator.share?navigator.share({title:document.title,url:u}):navigator.clipboard&&navigator.clipboard.writeText(u)};
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='ArrowRight')move(1);if(e.key=='ArrowLeft')move(-1)});

@@ -1,0 +1,36 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sex Radio - Antler &amp; Paw music | Rizzrywka</title><meta name="description" content="Sex Radio: bedwars OGG, paw-rhythm synth WebAudio, templeos-paw XM. Playlist, credits DAO, no autoplay.">
+<link rel="canonical" href="https://eryksiu.github.io/rizzrywka/radio/index.html"><meta property="og:type" content="website"><meta property="og:title" content="Sex Radio - Antler &amp; Paw music | Rizzrywka"><meta property="og:description" content="Sex Radio: bedwars OGG, paw-rhythm synth WebAudio, templeos-paw XM. Playlist, credits DAO, no autoplay."><meta property="og:url" content="https://eryksiu.github.io/rizzrywka/radio/index.html"><meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css"><link rel="manifest" href="../manifest.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Sex Radio - Antler & Paw music | Rizzrywka", "description": "Sex Radio: bedwars OGG, paw-rhythm synth WebAudio, templeos-paw XM. Playlist, credits DAO, no autoplay.", "url": "https://eryksiu.github.io/rizzrywka/radio/index.html", "inLanguage": "pl"}</script></head>
+<body><header><a class="brand" href=".././">🌹 RIZZRYWKA ERYKSIU 🥁</a><nav aria-label="Główna"><a href=".././">Home</a><a href="../rizzrywka/">Rizzrywka</a><a href="../rizzrywka/demotplayer/">Demotplayer</a><a href="../rizzrywka/filmy/">Filmy</a><a href="../narzedzia/">Narzędzia</a><a href="../posts/">Posts</a><a href="../rozoziomki/">Rózoziomki</a><a href="../pawverse/">Pawverse</a><a href="../eryksiu/">Eryksiu</a><a href="../radio/">Sex Radio</a><a href="../wsparcie/">Wsparcie</a></nav></header><main><h1>Sex Radio 📻🌹</h1><p>Cała muzyka Antler &amp; Paw w kodzie i plikach: bedwars OGG, paw-rhythm synth WebAudio, templeos-paw XM. Bez autoplay - klikasz, gra. Credits DAO poniżej.</p>
+<section class=tool><div class=face aria-hidden=true>📻</div><p id=now aria-live=polite>Wybierz utwór</p>
+<div class=row><button id=play>▶ Play</button><button id=stop>⏹ Stop</button><button id=next>⏭ Next</button><label>Głośność <input id=vol type=range min=0 max=100 value=70></label></div>
+<ol id=list></ol></section>
+<h2>Credits / rights</h2><ul>
+<li>bedwars menu/battle OGG - Antler &amp; Paw Labs, original synthesized tools/make-music.py, hotlink antlerpaw.github.io, no rehost.</li>
+<li>paw-rhythm Paw Night / Mofumofu Rave / Aurora Anthem - original synth melodies pass-songs.js, repo MIT, WebAudio reimplementation with attribution.</li>
+<li>templeos-paw chmura-nad-sata-andagi.xm - XM tracker, credit owner unknown, listed/linked only, not copied/played until owner confirms.</li>
+<li>templeos-paw 60 generated songs - provenance unverified, excluded. SFX pack + vendored Converse sound excluded, not tracks.</li></ul>
+<script>
+const T=[
+{t:"Bedwars Menu Loop",p:"bedwars",k:"ogg",u:"https://antlerpaw.github.io/bedwars/sounds/menu.ogg"},
+{t:"Bedwars Battle Loop",p:"bedwars",k:"ogg",u:"https://antlerpaw.github.io/bedwars/sounds/battle.ogg"},
+{t:"Paw Night (112bpm)",p:"paw-rhythm synth",k:"synth",step:535,m:[440,0,523.25,0,659.25,0,523.25,0,587.33,0,659.25,0,783.99,0,659.25,0,440,0,523.25,0,659.25,0,587.33,0,523.25,0,440,0,392,0,440,0]},
+{t:"Mofumofu Rave (140bpm)",p:"paw-rhythm synth",k:"synth",step:429,m:[659.25,783.99,1046.5,783.99,880,1046.5,1318.5,1046.5,587.33,739.99,880,739.99,783.99,987.77,1174.7,987.77,659.25,783.99,1046.5,783.99,880,1046.5,1318.5,1568,1046.5,880,783.99,659.25,587.33,659.25,783.99,880]},
+{t:"Aurora Anthem (128bpm)",p:"paw-rhythm synth",k:"synth",step:469,m:[523.25,659.25,783.99,1046.5,987.77,783.99,659.25,783.99,587.33,739.99,880,1174.7,1046.5,880,739.99,880,523.25,659.25,783.99,1046.5,1318.5,1046.5,987.77,783.99,880,783.99,659.25,587.33,523.25,0,659.25,0]},
+{t:"Chmura nad Sata Andagi (XM, link only)",p:"templeos-paw tracker",k:"link",u:"https://github.com/antlerpaw/templeos-paw/blob/main/play/chmura-nad-sata-andagi.xm"}];
+let i=0,audio=null,ctx=null,timers=[];
+const $=id=>document.getElementById(id);
+T.forEach((x,j)=>{const li=document.createElement('li');const b=document.createElement('button');b.textContent=x.t+" - "+x.p;b.onclick=()=>{i=j;play()};li.appendChild(b);$('list').appendChild(li)});
+function stop(){timers.forEach(clearTimeout);timers=[];if(audio){audio.pause();audio=null}if(ctx){ctx.close();ctx=null}$('now').textContent='Stop.'}
+function play(){stop();const x=T[i];$('now').textContent='▶ '+x.t+' ('+x.p+')';
+if(x.k==='link'){window.open(x.u,'_blank');return}
+if(x.k==='ogg'){audio=new Audio(x.u);audio.loop=true;audio.volume=$('vol').value/100;audio.play();return}
+ctx=new(window.AudioContext||window.webkitAudioContext)();const g=ctx.createGain();g.gain.value=$('vol').value/300;g.connect(ctx.destination);
+x.m.forEach((f,j)=>{if(!f)return;const o=ctx.createOscillator(),e=ctx.createGain();o.type='triangle';o.frequency.value=f;const t=ctx.currentTime+j*x.step/1000;e.gain.setValueAtTime(.9,t);e.gain.exponentialRampToValueAtTime(.01,t+x.step/900);o.connect(e);e.connect(g);o.start(t);o.stop(t+x.step/800)});
+timers.push(setTimeout(()=>{i=(i+1)%5;play()},x.m.length*x.step+300));}
+$('play').onclick=play;$('stop').onclick=stop;$('next').onclick=()=>{i=(i+1)%T.length;play()};
+$('vol').oninput=()=>{if(audio)audio.volume=$('vol').value/100};
+</script></main>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js")</script><footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="../proof.json">proof.json</a> · <a href="../sitemap.xml">sitemap</a></footer></body></html>

@@ -7,7 +7,7 @@ ROOT=os.path.dirname(os.path.abspath(__file__))
 def w(p,s):
  os.makedirs(os.path.join(ROOT,os.path.dirname(p)) or ROOT,exist_ok=True)
  open(os.path.join(ROOT,p),'w',encoding='utf8').write(s)
-NAV=[("","Home"),("rizzrywka/","Rizzrywka"),("rizzrywka/demotplayer/","Demotplayer"),("rizzrywka/filmy/","Filmy"),("narzedzia/","Narzędzia"),("posts/","Posts"),("rozoziomki/","Rózoziomki"),("pawverse/","Pawverse"),("eryksiu/","Eryksiu"),("wsparcie/","Wsparcie")]
+NAV=[("","Home"),("rizzrywka/","Rizzrywka"),("rizzrywka/demotplayer/","Demotplayer"),("rizzrywka/filmy/","Filmy"),("narzedzia/","Narzędzia"),("posts/","Posts"),("rozoziomki/","Rózoziomki"),("pawverse/","Pawverse"),("eryksiu/","Eryksiu"),("radio/","Sex Radio"),("wsparcie/","Wsparcie")]
 def page(path,title,desc,body,depth=None,ld="WebPage"):
  d=path.count('/') if depth is None else depth
  pre="../"*d
@@ -112,7 +112,7 @@ TOOLS='''<h1>Narzędzia 🛠🌹</h1>
 <input id=capin placeholder="Caption" maxlength=42 aria-label="Caption demota">
 <button id=drawk>Napraw złotem</button><a id=dl download="kintsugi-demot.png"><button type=button>Eksport PNG</button></a></div>
 <canvas id=kc width=900 height=700 role=img aria-label="Podgląd naprawionego demota ze złotą rysą"></canvas></section>
-'''+cards([("Format Lab","Werdykt Werbla, Wyznanie zza Perkusji, Pojedynek Poroże vs Łapa, Lista Hańby i Chwały, Instrukcja Przetrwania. Każdy szablon: setup/punchline, transcript, alt text, moderacja przed publish.",'<button id=formatbtn>Losuj szablon</button><p id=formatout aria-live=polite></p>'),("Generator rizzu","Twoje oczy jak title tag, nie mogę przestać klikać.",'<button id=rizzbtn>Generuj rizz</button><p id=rizzout aria-live=polite></p>'),("Stamp sitemap","Każdy żart pieczątka, każda pieczątka następny feeling.",'<a href="../sitemap.xml">Otwórz sitemap.xml (428 URL)</a><p id=sitemapstamp aria-live=polite></p>')])+'''
+'''+cards([("Format Lab","Werdykt Werbla, Wyznanie zza Perkusji, Pojedynek Poroże vs Łapa, Lista Hańby i Chwały, Instrukcja Przetrwania. Każdy szablon: setup/punchline, transcript, alt text, moderacja przed publish.",'<button id=formatbtn>Losuj szablon</button><p id=formatout aria-live=polite></p>'),("Generator rizzu","Twoje oczy jak title tag, nie mogę przestać klikać.",'<button id=rizzbtn>Generuj rizz</button><p id=rizzout aria-live=polite></p>'),("Stamp sitemap","Każdy żart pieczątka, każda pieczątka następny feeling.",'<a href="../sitemap.xml">Otwórz sitemap.xml (429 URL)</a><p id=sitemapstamp aria-live=polite></p>')])+'''
 <script>
 const $=id=>document.getElementById(id);let ct=null,n=0,holdUntil=0;
 function stampShow(){$('stamp').textContent=localStorage.cloudStamp?'🍩 bumpy sata andagi stamp zdobyty (resume: tak, nadal nic nie robisz świetnie)':''}
@@ -175,6 +175,38 @@ drumShow();
 </script>''')
 PAGES["eryksiu/index.html"]=("Eryksiu 🌹 - róże, perkusja, SEO","Eryksiu: maximal roses, early teased red visual kei, Rose Drum, Rizzrywka, Antler & Paw Labs.",
 "<h1>Eryksiu 🌹🥁</h1><p>Maximal roses, visual kei, perkusja. Buduję Rizzrywkę, Rose Drum i Rose Drum Radio. Proof nie claims.</p><p><a href='https://github.com/eryksiu'>github.com/eryksiu</a> · <a href='../rizzrywka/demotplayer/'>demotplayer 411</a></p>")
+
+RADIO=r"""<h1>Sex Radio 📻🌹</h1><p>Cała muzyka Antler &amp; Paw w kodzie i plikach: bedwars OGG, paw-rhythm synth WebAudio, templeos-paw XM. Bez autoplay - klikasz, gra. Credits DAO poniżej.</p>
+<section class=tool><div class=face aria-hidden=true>📻</div><p id=now aria-live=polite>Wybierz utwór</p>
+<div class=row><button id=play>▶ Play</button><button id=stop>⏹ Stop</button><button id=next>⏭ Next</button><label>Głośność <input id=vol type=range min=0 max=100 value=70></label></div>
+<ol id=list></ol></section>
+<h2>Credits / rights</h2><ul>
+<li>bedwars menu/battle OGG - Antler &amp; Paw Labs, original synthesized tools/make-music.py, hotlink antlerpaw.github.io, no rehost.</li>
+<li>paw-rhythm Paw Night / Mofumofu Rave / Aurora Anthem - original synth melodies pass-songs.js, repo MIT, WebAudio reimplementation with attribution.</li>
+<li>templeos-paw chmura-nad-sata-andagi.xm - XM tracker, credit owner unknown, listed/linked only, not copied/played until owner confirms.</li>
+<li>templeos-paw 60 generated songs - provenance unverified, excluded. SFX pack + vendored Converse sound excluded, not tracks.</li></ul>
+<script>
+const T=[
+{t:"Bedwars Menu Loop",p:"bedwars",k:"ogg",u:"https://antlerpaw.github.io/bedwars/sounds/menu.ogg"},
+{t:"Bedwars Battle Loop",p:"bedwars",k:"ogg",u:"https://antlerpaw.github.io/bedwars/sounds/battle.ogg"},
+{t:"Paw Night (112bpm)",p:"paw-rhythm synth",k:"synth",step:535,m:[440,0,523.25,0,659.25,0,523.25,0,587.33,0,659.25,0,783.99,0,659.25,0,440,0,523.25,0,659.25,0,587.33,0,523.25,0,440,0,392,0,440,0]},
+{t:"Mofumofu Rave (140bpm)",p:"paw-rhythm synth",k:"synth",step:429,m:[659.25,783.99,1046.5,783.99,880,1046.5,1318.5,1046.5,587.33,739.99,880,739.99,783.99,987.77,1174.7,987.77,659.25,783.99,1046.5,783.99,880,1046.5,1318.5,1568,1046.5,880,783.99,659.25,587.33,659.25,783.99,880]},
+{t:"Aurora Anthem (128bpm)",p:"paw-rhythm synth",k:"synth",step:469,m:[523.25,659.25,783.99,1046.5,987.77,783.99,659.25,783.99,587.33,739.99,880,1174.7,1046.5,880,739.99,880,523.25,659.25,783.99,1046.5,1318.5,1046.5,987.77,783.99,880,783.99,659.25,587.33,523.25,0,659.25,0]},
+{t:"Chmura nad Sata Andagi (XM, link only)",p:"templeos-paw tracker",k:"link",u:"https://github.com/antlerpaw/templeos-paw/blob/main/play/chmura-nad-sata-andagi.xm"}];
+let i=0,audio=null,ctx=null,timers=[];
+const $=id=>document.getElementById(id);
+T.forEach((x,j)=>{const li=document.createElement('li');const b=document.createElement('button');b.textContent=x.t+" - "+x.p;b.onclick=()=>{i=j;play()};li.appendChild(b);$('list').appendChild(li)});
+function stop(){timers.forEach(clearTimeout);timers=[];if(audio){audio.pause();audio=null}if(ctx){ctx.close();ctx=null}$('now').textContent='Stop.'}
+function play(){stop();const x=T[i];$('now').textContent='▶ '+x.t+' ('+x.p+')';
+if(x.k==='link'){window.open(x.u,'_blank');return}
+if(x.k==='ogg'){audio=new Audio(x.u);audio.loop=true;audio.volume=$('vol').value/100;audio.play();return}
+ctx=new(window.AudioContext||window.webkitAudioContext)();const g=ctx.createGain();g.gain.value=$('vol').value/300;g.connect(ctx.destination);
+x.m.forEach((f,j)=>{if(!f)return;const o=ctx.createOscillator(),e=ctx.createGain();o.type='triangle';o.frequency.value=f;const t=ctx.currentTime+j*x.step/1000;e.gain.setValueAtTime(.9,t);e.gain.exponentialRampToValueAtTime(.01,t+x.step/900);o.connect(e);e.connect(g);o.start(t);o.stop(t+x.step/800)});
+timers.push(setTimeout(()=>{i=(i+1)%5;play()},x.m.length*x.step+300));}
+$('play').onclick=play;$('stop').onclick=stop;$('next').onclick=()=>{i=(i+1)%T.length;play()};
+$('vol').oninput=()=>{if(audio)audio.volume=$('vol').value/100};
+</script>"""
+PAGES["radio/index.html"]=("Sex Radio - Antler & Paw music | Rizzrywka","Sex Radio: bedwars OGG, paw-rhythm synth WebAudio, templeos-paw XM. Playlist, credits DAO, no autoplay.",RADIO)
 for path,(t,d,b) in PAGES.items(): w(path,page(path,t,d,b))
 _epmap={}
 for _name,_kind,_arc,_chars,_eps in SERIES:
@@ -190,7 +222,7 @@ for s,t,p in WATCH:
 SUBJ=["Róża","Chmura","Perkusja","SEO","Swarm","Werbel","Poroże","Łapa","Stamp card","Title tag","Demotplayer","Rose Drum"]
 ACT=["czeka epicko","budzi agentów","kwitnie na beat","zbiera stampy","indeksuje feelings","tańczy w portalu","śpi pod różami","gra bez fail state","naprawia złotą rysą","wygrywa Pawverse","liczy canonicale","trzyma kontrast"]
 TWIST=["i nic się nie dzieje","a proof rośnie","bez jednego bloatu","na jednym thumbie","w portrait i landscape","offline też","z wielkim finałem","shape, nie tylko color","moderacja przed publish","resume po reloadzie","swipe i strzałki","maximal roses, czytelnie"]
-PUNCH=["proof, nie claims - róża ma receipts","nic się nie wydarzyło. gratulacje, to był żart","zero bloatu, a finał jak solo perkusji","jeden kciuk, zero wymówek","offline też działa, chmura potwierdza","kształt, nie tylko kolor - jak fryzura visual kei","tapnij werbel, róże same zakwitną","moderacja przed publish, humor po","maximal roses, ale kontrast czytelny z kosmosu","stamp zdobyty, chmura udaje że nie płacze","canonical absolutny, żart względnie dobry","sitemap ma 428 URL-i, ten demot ma jeden cel"]
+PUNCH=["proof, nie claims - róża ma receipts","nic się nie wydarzyło. gratulacje, to był żart","zero bloatu, a finał jak solo perkusji","jeden kciuk, zero wymówek","offline też działa, chmura potwierdza","kształt, nie tylko kolor - jak fryzura visual kei","tapnij werbel, róże same zakwitną","moderacja przed publish, humor po","maximal roses, ale kontrast czytelny z kosmosu","stamp zdobyty, chmura udaje że nie płacze","canonical absolutny, żart względnie dobry","sitemap ma 429 URL-i, ten demot ma jeden cel"]
 ICONS=["🌹","🥁","☁️","🍩","🐾","✨","🔥","🏆","👁️","💋"]
 _dem=json.load(open(os.path.join(ROOT,"data/demots411.json")))
 for _i,_d in enumerate(_dem):
@@ -229,7 +261,7 @@ proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decisio
 "build":{"checksum_sha256":h.hexdigest(),"built_at":"2026-12-29","stack":["static HTML","Rust/WASM rizz.wasm 511B","vanilla JS fallback no eval","PWA service worker","JSON data","hand-drawn SVG scenes"],"builder":"build.py (zero deps)"},
 "counts":{"demots":411,"season1":137,"season2":274,"watch_pages":len(WATCH),"main_pages":len(PAGES),"sitemap_urls":len(urls)},
 "page_weight":{"budget_kb":100,"measured_median_gzip_kb":round(weights[len(weights)//2]/1024,2),"measured_max_gzip_kb":round(weights[-1]/1024,2),"method":"gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"},
-"receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True},
-"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2026-12-29","version":6}
+"receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":6},
+"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2026-12-29","version":7}
 w("proof.json",json.dumps(proof,ensure_ascii=False,indent=1)+"\n")
 print("pages",len(PAGES),"watch",len(WATCH),"demots",len(demots),"sitemap",len(urls),"median_gzip_kb",proof["page_weight"]["measured_median_gzip_kb"],"max",proof["page_weight"]["measured_max_gzip_kb"],"checksum",h.hexdigest()[:16])

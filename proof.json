@@ -12,7 +12,7 @@
  ],
  "sitemap_url": "https://eryksiu.github.io/rizzrywka/sitemap.xml",
  "build": {
-  "checksum_sha256": "c1805dfcfc99bcb0cb7082f17f1f14cd4b8526c5e35040973d91006f8beb64d1",
+  "checksum_sha256": "3b476811757a16189a97f4a40a347cccd7b7bd9a3b3228a00dfc9f90c3e8d08f",
   "built_at": "2026-12-29",
   "stack": [
    "static HTML",
@@ -29,18 +29,18 @@
   "season1": 137,
   "season2": 274,
   "watch_pages": 7,
-  "main_pages": 10,
-  "sitemap_urls": 428
+  "main_pages": 11,
+  "sitemap_urls": 429
  },
  "page_weight": {
   "budget_kb": 100,
-  "measured_median_gzip_kb": 2.35,
-  "measured_max_gzip_kb": 3.92,
+  "measured_median_gzip_kb": 2.36,
+  "measured_max_gzip_kb": 3.94,
   "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
  },
  "receipts": {
-  "files": 459,
-  "bytes": 1219908,
+  "files": 460,
+  "bytes": 1246093,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -51,8 +51,8 @@
     "bytes": 2552
    },
    ".html": {
-    "files": 438,
-    "bytes": 1066823
+    "files": 439,
+    "bytes": 1089160
    },
    ".js": {
     "files": 1,
@@ -60,7 +60,7 @@
    },
    ".json": {
     "files": 5,
-    "bytes": 75248
+    "bytes": 75133
    },
    ".lock": {
     "files": 1,
@@ -72,7 +72,7 @@
    },
    ".py": {
     "files": 2,
-    "bytes": 35729
+    "bytes": 39627
    },
    ".rs": {
     "files": 1,
@@ -96,7 +96,7 @@
    },
    ".xml": {
     "files": 1,
-    "bytes": 35035
+    "bytes": 35100
    }
   },
   "runtime": "static HTML + vanilla JS, zero dependencies, no build deps",
@@ -145,12 +145,14 @@
   "pwa_registered": true,
   "rust_wasm": true,
   "series_svg_plot": true,
-  "js_fallback": true
+  "js_fallback": true,
+  "sex_radio": true,
+  "sex_radio_tracks": 6
  },
  "proof_urls": [
   "https://eryksiu.github.io/rizzrywka/",
   "https://eryksiu.github.io/rizzrywka/rizzrywka/demotplayer/"
  ],
  "updated_at": "2026-12-29",
- "version": 6
+ "version": 7
 }

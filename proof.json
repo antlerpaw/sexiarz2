@@ -12,7 +12,7 @@
  ],
  "sitemap_url": "https://eryksiu.github.io/rizzrywka/sitemap.xml",
  "build": {
-  "checksum_sha256": "3dd09a1bacb182d09649dad1349a0f4d6f49167fa00a337a29fe0704964bf980",
+  "checksum_sha256": "1d85103d235e2eee926933ce1a771f478ed467f703a043374b2baee4a3fa84c8",
   "built_at": "2026-12-29",
   "stack": [
    "static HTML",
@@ -35,12 +35,12 @@
  "page_weight": {
   "budget_kb": 100,
   "measured_median_gzip_kb": 2.43,
-  "measured_max_gzip_kb": 7.42,
+  "measured_max_gzip_kb": 10.08,
   "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
  },
  "receipts": {
-  "files": 468,
-  "bytes": 3007194,
+  "files": 469,
+  "bytes": 3022395,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -52,15 +52,15 @@
    },
    ".html": {
     "files": 439,
-    "bytes": 1101226
+    "bytes": 1107943
    },
    ".js": {
     "files": 1,
     "bytes": 508
    },
    ".json": {
-    "files": 6,
-    "bytes": 76141
+    "files": 7,
+    "bytes": 76845
    },
    ".lock": {
     "files": 1,
@@ -76,7 +76,7 @@
    },
    ".py": {
     "files": 2,
-    "bytes": 53429
+    "bytes": 61209
    },
    ".rs": {
     "files": 3,
@@ -156,7 +156,9 @@
   "js_fallback": true,
   "sex_radio": true,
   "sex_radio_tracks": 13,
-  "sex_radio_playable": 12,
+  "sex_radio_playable": 13,
+  "sex_radio_xm_playable": true,
+  "music_pass_local_stamps": true,
   "sex_radio_own_eryksiu": 3,
   "sex_radio_own_wav_rust": true,
   "sex_radio_builtin_synth": 4,
@@ -168,5 +170,5 @@
   "https://eryksiu.github.io/rizzrywka/rizzrywka/demotplayer/"
  ],
  "updated_at": "2026-12-29",
- "version": 9
+ "version": 10
 }

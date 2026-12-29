@@ -1,0 +1,13 @@
+{
+ "name": "Music Pass",
+ "status": "local stamps live, Pawverse verified = proposal DAO vote",
+ "tiers": {
+  "3": "Rose Listener",
+  "7": "Swarm DJ",
+  "13": "Sex Radio Legend"
+ },
+ "tracks": 13,
+ "stamp_rule": "finish track naturally, localStorage sexRadioPass",
+ "verified_future": "Pawverse API verified results run-id anti-cheat consent, Rose Drum district cosmetics, no fake XP, no money without Lena+DAO",
+ "origin": "paw-rhythm pass-songs.js Music Pass"
+}

@@ -5,7 +5,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Sex Radio - Antler & Paw code music, synth tracker OGG | Rizzrywka", "description": "Sex Radio Eryksiu: cała muzyka Antler & Paw w kodzie - bedwars OGG, paw-rhythm synth WebAudio Music Pass i builtin, templeos-paw XM tracker. Playlist 13 (3 własne Eryksiu), shuffle Rust/WASM, credits DAO, no autoplay.", "url": "https://eryksiu.github.io/rizzrywka/radio/index.html", "inLanguage": "pl"}</script></head>
 <body><header><a class="brand" href=".././">🌹 RIZZRYWKA ERYKSIU 🥁</a><nav aria-label="Główna"><a href=".././">Home</a><a href="../rizzrywka/">Rizzrywka</a><a href="../rizzrywka/demotplayer/">Demotplayer</a><a href="../rizzrywka/filmy/">Filmy</a><a href="../narzedzia/">Narzędzia</a><a href="../posts/">Posts</a><a href="../rozoziomki/">Rózoziomki</a><a href="../pawverse/">Pawverse</a><a href="../eryksiu/">Eryksiu</a><a href="../radio/">Sex Radio</a><a href="../wsparcie/">Wsparcie</a></nav></header><main><section class=hero><div class=rose aria-hidden=true>🌹🥁📻🥁🌹</div>
 <h1>Sex Radio 📻🌹</h1>
-<p><strong>Cała muzyka Antler &amp; Paw, która gra w kodzie:</strong> <strong>3 własne utwory Eryksiu</strong> (double kick, tom fills, róże, WebAudio drum synth + WAV z Rust), bedwars OGG loopy, paw-rhythm synth WebAudio (Music Pass + builtin melodie Easy/Normal/Practice/Hard), templeos-paw tracker XM. Visual kei róże, zero autoplay - klikasz, gra. Shuffle liczy Rust/WASM, playlistę pilnuje PawLang.</p>
+<p><strong>Cała muzyka Antler &amp; Paw, która gra w kodzie:</strong> <strong>3 własne utwory Eryksiu</strong> (double kick, tom fills, róże, WebAudio drum synth + WAV z Rust), bedwars OGG loopy, paw-rhythm synth WebAudio (Music Pass + builtin melodie Easy/Normal/Practice/Hard), templeos-paw tracker XM grany własnym playerem XM w przeglądarce (oryginalny kod Eryksiu, hotlink fetch, zero rehostu). Visual kei róże, zero autoplay - klikasz, gra. Shuffle liczy Rust/WASM, playlistę pilnuje PawLang.</p>
 <p><a href="../rizzrywka/demotplayer/"><button>Demotplayer 411</button></a> <a href="../rizzrywka/filmy/"><button>Seriale</button></a> <a href="../pawverse/"><button>Rose Drum district</button></a> <a href="../data/radio-playlist.json"><button>Playlist JSON</button></a></p></section>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicPlaylist","name":"Sex Radio - Antler & Paw code music","numTracks":13,"track":[{"@type":"MusicRecording","name":"Rose Double Kick","byArtist":"Eryksiu"},{"@type":"MusicRecording","name":"Teased Red Tom Fill","byArtist":"Eryksiu"},{"@type":"MusicRecording","name":"Velvet Rose Half-Time","byArtist":"Eryksiu"},{"@type":"MusicRecording","name":"Bedwars Menu Loop"},{"@type":"MusicRecording","name":"Bedwars Battle Loop"},{"@type":"MusicRecording","name":"Paw Night"},{"@type":"MusicRecording","name":"Mofumofu Rave"},{"@type":"MusicRecording","name":"Aurora Anthem"},{"@type":"MusicRecording","name":"Paw Rhythm Easy"},{"@type":"MusicRecording","name":"Paw Rhythm Normal"},{"@type":"MusicRecording","name":"Paw Rhythm Practice"},{"@type":"MusicRecording","name":"Paw Rhythm Hard"},{"@type":"MusicRecording","name":"Chmura nad Sata Andagi XM"}]}</script>
 <section class=tool aria-label="Sex Radio player">
@@ -17,7 +17,7 @@
 <button id=shuffle>🔀 Shuffle</button><button id=loop aria-pressed=false>🔁 Loop: off</button>
 <label>Głośność <input id=vol type=range min=0 max=100 value=70 aria-label="Głośność"></label></div>
 <div class=row role=group aria-label="Filtr playlisty">
-<button data-f=all>🌹 Wszystko (13)</button><button data-f=drum>🥁 Eryksiu drum (3)</button><button data-f=ogg>OGG loopy (2)</button><button data-f=synth>Synth w kodzie (7)</button><button data-f=link>Tracker XM (1)</button>
+<button data-f=all>🌹 Wszystko (13)</button><button data-f=drum>🥁 Eryksiu drum (3)</button><button data-f=ogg>OGG loopy (2)</button><button data-f=synth>Synth w kodzie (7)</button><button data-f=xm>Tracker XM gra (1)</button>
 <input id=q type=search placeholder="Szukaj utworu / projektu" aria-label="Szukaj utworu"></div>
 <ol id=list class=playlist></ol>
 <p>Klawiatura: spacja play/stop, strzałki prev/next. Link do utworu: hash w URL, np. #paw-night. Ostatni utwór i głośność pamięta localStorage, bez konta i bez fake XP.</p>
@@ -28,12 +28,15 @@
 <li><strong>paw-rhythm/pass-songs.js</strong> - 3 Music Pass synth: Paw Night 112bpm, Mofumofu Rave 140bpm, Aurora Anthem 128bpm. Oryginalne melodie, repo MIT, grane WebAudio z atrybucją.</li>
 <li><strong>paw-rhythm/audio.js</strong> - builtin melodie 120bpm Easy/Normal/Practice/Hard (NOWE w radiu, dokładne nuty z kodu, MIT) + 15 hitsound speców (don/kat/fruit/miss…), to SFX nie utwory, nie na playliście.</li>
 <li><strong>bedwars/music.js + sounds/*.ogg</strong> - menu/battle loopy, original synthesized tools/make-music.py, hotlink antlerpaw.github.io, no rehost, credits DAO.</li>
-<li><strong>templeos-paw/play/chmura-nad-sata-andagi.xm</strong> - tracker XM 214045B, credit owner nieznany: tylko link, nie kopiujemy i nie odtwarzamy do potwierdzenia ownera.</li>
+<li><strong>templeos-paw/play/chmura-nad-sata-andagi.xm</strong> - tracker XM 214045B, moduł „chmura i sata andagi”, tracker: pedalator tracker (credit pedał/Antler &amp; Paw). GRA w radiu: oryginalny player XM Eryksiu w JS (parser modułu, delta samples, loopy, note-off, volume column, efekty F/D/B), plik pobierany hotlinkiem z raw.githubusercontent (CORS), zero rehostu i zero vendoringu cudzego playera.</li>
 <li><strong>templeos-paw 60 generated songs</strong> (song0000-0059.js, bpm/wave/notes w kodzie) - provenance niezweryfikowana, wykluczone z playlisty do sprawdzenia praw. Uczciwie, nie zgadujemy.</li>
 <li><strong>snake/pawverse rhythm modes</strong> (rhythm-circles, audio-plants, aeolian-harp) - mechaniki rytmiczne bez melodii w kodzie, nie utwory. SFX pack 12 WAV i vendored Converse sound też wykluczone.</li>
 </ul>
+<h2>Music Pass 🎟️🌹 (Rizzrywka × Pawverse)</h2>
+<p id=pass aria-live=polite>Music Pass: stampy ładują się…</p>
+<p>Koncept: dosłuchaj utwór do końca = stamp w Music Passie. Tiery: <strong>3 stampy Rose Listener 🌹 · 7 Swarm DJ 🥁 · 13 Sex Radio Legend 📻</strong>. Dziś stampy są <strong>lokalne</strong> (localStorage tej przeglądarki, uczciwie oznaczone, zero fake XP i zero konta). Docelowo Pawverse: stamp potwierdzony przez API verified results (run-id, anti-cheat, zgoda użytkownika) i kosmetyka w Rose Drum district, po głosowaniu DAO i akceptacji ownerów. Music Pass z paw-rhythm (pass-songs.js) to pierwowzór: utwory passowe grają już w tym radiu.</p>
 <h2>Credits / rights</h2>
-<p><strong>Eryksiu original tracks: credit Eryksiu 🌹🥁.</strong> Antler &amp; Paw Labs DAO. paw-rhythm MIT z atrybucją w playliście JSON. bedwars hotlink bez rehostu. XM link-only. Żadnego wholesale importu audio, żadnego autoplay, moderacja i proof przed claims.</p>
+<p><strong>Eryksiu original tracks: credit Eryksiu 🌹🥁.</strong> Antler &amp; Paw Labs DAO. paw-rhythm MIT z atrybucją w playliście JSON. bedwars i XM hotlink bez rehostu, XM credit pedał (pedalator tracker). Żadnego wholesale importu audio, żadnego autoplay, moderacja i proof przed claims.</p>
 <script>
 const T=[
 {id:"eryksiu-rose-double-kick",t:"Rose Double Kick",p:"Eryksiu original drum synth",k:"drum",bpm:"172bpm",step:87,c:"original Eryksiu, visual kei drummer style, WAV download w inventory",kick:"k.k.k.kk.k.k.kkkk.k.k.kk.k.k.kkkk.k.k.kk.k.k.kkkkkkkkkkkkkkkk...",snare:"....s.......s.......s.......s.......s.......s.......s.......s...",hat:"h.h.h.hOh.h.h.h.h.h.h.hOh.h.h.h.h.h.h.hOh.h.h.h.hOhOhOhOhOhOhOhh",tom:"........................................................ttttTTTT",roots:[73.42, 58.27, 87.31, 65.41]},
@@ -48,7 +51,7 @@ const T=[
 {id:"paw-normal",t:"Paw Rhythm Normal",p:"paw-rhythm builtin synth",k:"synth",bpm:"120bpm",step:250,w:"sine",c:"audio.js MIT",m:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33,440,523.25,587.33,659.25,587.33,523.25,440,392]},
 {id:"paw-practice",t:"Paw Rhythm Practice",p:"paw-rhythm builtin synth",k:"synth",bpm:"120bpm",step:250,w:"sine",c:"audio.js MIT",m:[523.25,0,659.25,0,783.99,0,659.25,0,587.33,0,659.25,0,523.25,0,0,0]},
 {id:"paw-hard",t:"Paw Rhythm Hard",p:"paw-rhythm builtin synth",k:"synth",bpm:"120bpm",step:250,w:"triangle",c:"audio.js MIT",m:[659.25,783.99,880,783.99,659.25,587.33,659.25,783.99,1046.5,880,783.99,659.25,587.33,659.25,523.25,587.33]},
-{id:"chmura-xm",t:"Chmura nad Sata Andagi (XM, link only)",p:"templeos-paw tracker",k:"link",bpm:"XM",u:"https://github.com/antlerpaw/templeos-paw/blob/main/play/chmura-nad-sata-andagi.xm",c:"credit unknown, link only"}];
+{id:"chmura-xm",t:"Chmura nad Sata Andagi (XM gra!)",p:"templeos-paw tracker, pedalator tracker",k:"xm",bpm:"120bpm XM 7ch",u:"https://raw.githubusercontent.com/antlerpaw/templeos-paw/main/play/chmura-nad-sata-andagi.xm",c:"credit pedał, hotlink fetch, player XM Eryksiu"}];
 let i=0,audio=null,ctx=null,gain=null,timers=[],raf=null,playing=false,loopOn=false,filter="all",wasmPick=null,startAt=0,dur=0;
 const $=id=>document.getElementById(id);
 if(localStorage.sexRadioVol)$('vol').value=localStorage.sexRadioVol;
@@ -57,7 +60,8 @@ fetch('../rizz.wasm').then(r=>r.arrayBuffer()).then(b=>WebAssembly.instantiate(b
 function render(){const q=$('q').value.toLowerCase();$('list').innerHTML='';
 T.forEach((x,j)=>{if(filter!="all"&&x.k!=filter)return;if(q&&!(x.t+' '+x.p).toLowerCase().includes(q))return;
 const li=document.createElement('li');const b=document.createElement('button');b.className='track'+(j==i?' active':'');
-b.textContent=(j==i&&playing?'▶ ':'')+x.t+' · '+x.p+' · '+x.bpm;b.setAttribute('aria-label','Graj '+x.t);
+let pass={};try{pass=JSON.parse(localStorage.sexRadioPass||'{}')}catch(e){}
+b.textContent=(j==i&&playing?'▶ ':'')+(pass[x.id]?'🎟️ ':'')+x.t+' · '+x.p+' · '+x.bpm;b.setAttribute('aria-label','Graj '+x.t);
 b.onclick=()=>{i=j;play()};li.appendChild(b);$('list').appendChild(li)});
 if(!$('list').children.length)$('list').innerHTML='<li>Brak wyników, róże poczekają 🌹</li>'}
 function viz(){const c=$('viz'),g=c.getContext('2d');const draw=t=>{g.fillStyle='#17030b';g.fillRect(0,0,720,180);
@@ -67,17 +71,116 @@ if(playing&&dur)$('rprog').value=Math.min(100,(performance.now()-startAt)/dur*10
 raf=requestAnimationFrame(draw)};cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
 function stop(keep){timers.forEach(clearTimeout);timers=[];if(audio){audio.pause();audio=null}
 if(ctx){ctx.close();ctx=null;gain=null}playing=false;if(!keep){$('now').textContent='Stop. Wybierz utwór 🌹';$('rprog').value=0}render();viz()}
-function advance(){if(loopOn){play();return}let j=i;do{j=(j+1)%T.length}while(T[j].k=='link');i=j;play()}
+function advance(){if(loopOn){play();return}i=(i+1)%T.length;play()}
+function stamp(id){try{const p=JSON.parse(localStorage.sexRadioPass||'{}');p[id]=(p[id]||0)+1;localStorage.sexRadioPass=JSON.stringify(p)}catch(e){}renderPass()}
+function renderPass(){let p={};try{p=JSON.parse(localStorage.sexRadioPass||'{}')}catch(e){}const n=T.filter(x=>p[x.id]).length;
+const tier=n>=13?'Sex Radio Legend 📻':n>=7?'Swarm DJ 🥁':n>=3?'Rose Listener 🌹':'zbieraj stampy';
+$('pass').textContent='Music Pass: '+n+'/13 stampów (lokalne, localStorage, zero fake XP) - tier: '+tier+'. Dosłuchaj utwór do końca, żeby zdobyć stamp.'}
+function finish(x){stamp(x.id);advance()}
+
+// --- Original XM tracker player by Eryksiu (no vendored code) ---
+// Parses FastTracker II .xm: patterns, instruments, delta-encoded 8/16-bit
+// samples, forward loops, note-off, volume column, effects F (tempo/BPM),
+// D (pattern break), B (position jump). Base note 49 = sample rate 44100
+// (pedalator tracker modules are generated at 44100 Hz, C-4 base tone).
+function parseXM(buf){
+const v=new DataView(buf),u8=new Uint8Array(buf);
+const u16=o=>v.getUint16(o,true),u32=o=>v.getUint32(o,true),i8=o=>v.getInt8(o);
+if(String.fromCharCode(...u8.slice(0,17))!=='Extended Module: ')throw new Error('not XM');
+const name=String.fromCharCode(...u8.slice(17,37)).replace(/\0.*$/,'').trim();
+const tracker=String.fromCharCode(...u8.slice(38,58)).replace(/\0.*$/,'').trim();
+const hs=u32(60),songLen=u16(64),channels=u16(68),npat=u16(70),ninst=u16(72);
+let tempo=u16(76),bpm=u16(78);const order=[...u8.slice(80,80+songLen)];
+let off=60+hs;const patterns=[];
+for(let p=0;p<npat;p++){const ph=u32(off),rows=u16(off+5),psz=u16(off+7);
+const cells=[];let q=off+ph;
+for(let r=0;r<rows;r++){const row=[];
+for(let c=0;c<channels;c++){const b=u8[q++];const cell={note:0,inst:0,vol:0,fx:0,fxp:0};
+if(b&0x80){if(b&1)cell.note=u8[q++];if(b&2)cell.inst=u8[q++];if(b&4)cell.vol=u8[q++];if(b&8)cell.fx=u8[q++];if(b&16)cell.fxp=u8[q++]}
+else{cell.note=b;cell.inst=u8[q++];cell.vol=u8[q++];cell.fx=u8[q++];cell.fxp=u8[q++]}
+row.push(cell)}cells.push(row)}
+patterns.push({rows,cells});off+=ph+psz}
+const insts=[];
+for(let i2=0;i2<ninst;i2++){const ih=u32(off),ns=u16(off+27);
+const inst={name:String.fromCharCode(...u8.slice(off+4,off+26)).replace(/\0.*$/,'').trim(),
+map:[...u8.slice(off+33,off+129)],samples:[]};
+if(ns>0){const sh=u16(off+29);let so=off+ih;const heads=[];
+for(let s2=0;s2<ns;s2++){heads.push({len:u32(so),loop:u32(so+4),loopLen:u32(so+8),
+vol:u8[so+12],ft:i8(so+13),type:u8[so+14],pan:u8[so+15],rel:i8(so+16)});so+=sh}
+for(const h of heads){const is16=h.type&16,frames=is16?h.len/2:h.len;
+const data=new Float32Array(frames);let acc=0;
+for(let f=0;f<frames;f++){if(is16){acc=(acc+v.getInt16(so+f*2,true))&0xffff;
+data[f]=(acc>=32768?acc-65536:acc)/32768}else{acc=(acc+i8(so+f))&0xff;
+data[f]=(acc>=128?acc-256:acc)/128}}
+so+=h.len;inst.samples.push({...h,data})}
+off=so}else off+=ih;
+insts.push(inst)}
+return{name,tracker,channels,tempo,bpm,order,patterns,insts}}
+async function playXM(x){
+const myCtx=ctx;
+try{
+const buf=await(await fetch(x.u)).arrayBuffer();
+if(ctx!==myCtx)return; // stopped while fetching
+const m=parseXM(buf);
+const buffers=m.insts.map(inst=>inst.samples.map(smp=>{
+const b=myCtx.createBuffer(1,Math.max(1,smp.data.length),44100);
+b.getChannelData(0).set(smp.data);return b}));
+let tempo=m.tempo,bpm=m.bpm,t=myCtx.currentTime+0.08;const t0=t;
+const chan=Array.from({length:m.channels},()=>({src:null,g:null,inst:0,vol:64}));
+const stopChan=(c,when)=>{if(c.src){try{c.g.gain.cancelScheduledValues(when);
+c.g.gain.setValueAtTime(c.g.gain.value,when);
+c.g.gain.linearRampToValueAtTime(0,when+0.03);c.src.stop(when+0.05)}catch(e){}c.src=null}};
+let pos=0,guard=0;
+while(pos<m.order.length&&guard++<256){
+const pat=m.patterns[m.order[pos]];if(!pat)break;
+let jumpTo=-1,breakRow=-1;
+for(let r=0;r<pat.rows;r++){
+const rowDur=tempo*2.5/bpm;
+for(let c=0;c<m.channels;c++){const cell=pat.cells[r][c],ch=chan[c];
+if(cell.inst)ch.inst=cell.inst;
+if(cell.vol>=0x10&&cell.vol<=0x50)ch.vol=cell.vol-0x10;
+if(cell.note===97)stopChan(ch,t);
+else if(cell.note>0&&cell.note<97&&ch.inst>0){
+const inst=m.insts[ch.inst-1];
+if(inst&&inst.samples.length){const si=Math.min(inst.map[cell.note-1]||0,inst.samples.length-1);
+const smp=inst.samples[si];stopChan(ch,t);
+const src=myCtx.createBufferSource();src.buffer=buffers[ch.inst-1][si];
+src.playbackRate.value=Math.pow(2,(cell.note-49+smp.rel+smp.ft/128)/12);
+if(smp.type&3){src.loop=true;src.loopStart=smp.loop/44100;
+src.loopEnd=(smp.loop+smp.loopLen)/44100}
+const g=myCtx.createGain();
+g.gain.value=(ch.vol/64)*(smp.vol/64)*2.4;
+src.connect(g);g.connect(gain);src.start(t);
+if(!(smp.type&3))src.stop(t+smp.data.length/44100/src.playbackRate.value+0.1);
+ch.src=src;ch.g=g}}
+else if(cell.vol>=0x10&&cell.vol<=0x50&&ch.g&&ch.src){
+const inst=m.insts[ch.inst-1];
+if(inst&&inst.samples.length)ch.g.gain.setValueAtTime(
+(ch.vol/64)*(inst.samples[0].vol/64)*2.4,t)}
+if(cell.fx===0x0f){if(cell.fxp<32)tempo=cell.fxp||tempo;else bpm=cell.fxp}
+if(cell.fx===0x0d)breakRow=(cell.fxp>>4)*10+(cell.fxp&15);
+if(cell.fx===0x0b)jumpTo=cell.fxp}
+t+=rowDur;
+if(breakRow>=0||jumpTo>=0)break}
+pos=jumpTo>=0?jumpTo:pos+1}
+dur=(t-t0)*1000;startAt=performance.now();
+$('now').textContent='▶ '+x.t+' - moduł \u201e'+m.name+'\u201d, '+m.tracker+
+', '+m.channels+' kanałów, '+m.order.length+' patternów, gra własny player XM Eryksiu 🌹';
+timers.push(setTimeout(()=>{if(ctx===myCtx)finish(x)},dur+300));
+}catch(e){if(ctx===myCtx){playing=false;
+$('now').textContent='XM nie zagrał ('+e.message+'). Link zapasowy: '+x.u;render()}}
+viz()}
+
 function play(){stop(true);const x=T[i];localStorage.sexRadioTrack=x.id;history.replaceState(null,'','#'+x.id);
-if(x.k=='link'){$('now').textContent='Tracker XM: otwieram link, credit do potwierdzenia ownera.';window.open(x.u,'_blank');render();return}
 playing=true;startAt=performance.now();$('now').textContent='▶ '+x.t+' ('+x.p+', '+x.bpm+') - '+x.c;render();
 if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:'Antler & Paw Labs',album:'Sex Radio'});
 navigator.mediaSession.setActionHandler('nexttrack',advance);navigator.mediaSession.setActionHandler('previoustrack',()=>{i=(i-1+T.length)%T.length;play()});
 navigator.mediaSession.setActionHandler('pause',()=>stop())}
 if(x.k=='ogg'){audio=new Audio(x.u);audio.loop=loopOn;audio.volume=$('vol').value/100;dur=0;
 audio.ontimeupdate=()=>{if(audio.duration)$('rprog').value=audio.currentTime/audio.duration*100};
-audio.onended=()=>{if(!loopOn)advance()};audio.play().catch(()=>{$('now').textContent='OGG zablokowane przez przeglądarkę, kliknij Play jeszcze raz.';playing=false;render()});viz();return}
+audio.onended=()=>finish(x);audio.play().catch(()=>{$('now').textContent='OGG zablokowane przez przeglądarkę, kliknij Play jeszcze raz.';playing=false;render()});viz();return}
 ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=$('vol').value/300;gain.connect(ctx.destination);
+if(x.k=='xm'){dur=64000;$('now').textContent='Ładuję XM hotlinkiem…';playXM(x);viz();return}
 if(x.k=='drum'){dur=128*x.step;const nb=ctx.createBuffer(1,ctx.sampleRate*.4,ctx.sampleRate),nd=nb.getChannelData(0);
 for(let n=0;n<nd.length;n++)nd[n]=Math.random()*2-1;
 const env=(t,a,d)=>{const e=ctx.createGain();e.gain.setValueAtTime(a,t);e.gain.exponentialRampToValueAtTime(.01,t+d);e.connect(gain);return e};
@@ -89,15 +192,15 @@ if(x.snare[p]=='s'){noise(t,.16,.55,1200);tone(t,190,150,.09,.3)}
 if(x.hat[p]!='.')noise(t,x.hat[p]=='O'?.35:.05,.2,7000);
 if(x.tom[p]!='.'){const tf=[196,165,131,98][Math.floor(p/16)%4]*(x.tom[p]=='T'?1.5:1);tone(t,tf,tf*.8,.3,.65)}
 if(s2%2==0)tone(t,x.roots[Math.floor(p/16)%4],x.roots[Math.floor(p/16)%4],x.step/520,.3,'sawtooth')}
-timers.push(setTimeout(advance,dur+300));viz();return}
+timers.push(setTimeout(()=>finish(x),dur+300));viz();return}
 dur=x.m.length*x.step;
 x.m.forEach((f,j)=>{if(!f)return;const o=ctx.createOscillator(),e=ctx.createGain();o.type=x.w;o.frequency.value=f;
 const t=ctx.currentTime+j*x.step/1000;e.gain.setValueAtTime(.9,t);e.gain.exponentialRampToValueAtTime(.01,t+x.step/900);
 o.connect(e);e.connect(gain);o.start(t);o.stop(t+x.step/800)});
-timers.push(setTimeout(advance,dur+300));viz()}
+timers.push(setTimeout(()=>finish(x),dur+300));viz()}
 $('play').onclick=play;$('stop').onclick=()=>stop();
 $('next').onclick=advance;$('prev').onclick=()=>{i=(i-1+T.length)%T.length;play()};
-$('shuffle').onclick=()=>{const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;let j=wasmPick?wasmPick(seed,12):Math.floor(Math.random()*12);i=j;play()};
+$('shuffle').onclick=()=>{const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;let j=wasmPick?wasmPick(seed,13):Math.floor(Math.random()*13);i=j;play()};
 $('loop').onclick=()=>{loopOn=!loopOn;$('loop').textContent='🔁 Loop: '+(loopOn?'on':'off');$('loop').setAttribute('aria-pressed',loopOn);if(audio)audio.loop=loopOn};
 $('vol').oninput=()=>{localStorage.sexRadioVol=$('vol').value;if(audio)audio.volume=$('vol').value/100;if(gain)gain.gain.value=$('vol').value/300};
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
@@ -105,6 +208,6 @@ $('q').oninput=render;
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;
 if(e.code=='Space'){e.preventDefault();playing?stop():play()}
 if(e.key=='ArrowRight')advance();if(e.key=='ArrowLeft'){i=(i-1+T.length)%T.length;play()}});
-render();viz();
+render();viz();renderPass();
 </script></main>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js")</script><footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="../proof.json">proof.json</a> · <a href="../sitemap.xml">sitemap</a></footer></body></html>

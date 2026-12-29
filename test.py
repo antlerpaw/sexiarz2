@@ -5,14 +5,14 @@ assert len({d['slug'] for d in D})==411
 main=['index.html','rizzrywka/index.html','rizzrywka/demotplayer/index.html','rizzrywka/filmy/index.html','narzedzia/index.html','posts/index.html','rozoziomki/index.html','wsparcie/index.html','pawverse/index.html','eryksiu/index.html']
 for p in main:
  s=open(p,encoding='utf8').read()
- assert 'rel="canonical" href="https://eryksiu.github.io/rizzrywka/' in s,p
+ assert 'rel="canonical" href="https://antlerpaw.github.io/sexiarz2/' in s,p
  assert 'property="og:title"' in s and 'application/ld+json' in s and '<title>' in s,p
  assert len(gzip.compress(s.encode()))<100_000,p
 player=open('rizzrywka/demotplayer/index.html',encoding='utf8').read()
 for k in ['demots411.json','localStorage.rizz411','ArrowRight','touchend','season','share']: assert k in player,k
 sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
-assert all(u.startswith('https://eryksiu.github.io/rizzrywka/') for u in locs) and len(locs)==11+7+411,len(locs)
-assert 'Sitemap: https://eryksiu.github.io/rizzrywka/sitemap.xml' in open('robots.txt').read()
+assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411,len(locs)
+assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
 proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==10 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):

@@ -51,7 +51,7 @@ fn main() {
     ];
     for p in main {
         let s = read(p);
-        check(s.contains("rel=\"canonical\" href=\"https://eryksiu.github.io/rizzrywka/"), p);
+        check(s.contains("rel=\"canonical\" href=\"https://antlerpaw.github.io/sexiarz2/"), p);
         check(s.contains("property=\"og:title\"") && s.contains("application/ld+json"), p);
         check(s.len() < 200_000, p);
     }
@@ -60,9 +60,9 @@ fn main() {
         check(player.contains(k), k);
     }
     let sm = read("sitemap.xml");
-    check(count(&sm, "<loc>https://eryksiu.github.io/rizzrywka/") == count(&sm, "<loc>"), "sitemap absolute");
+    check(count(&sm, "<loc>https://antlerpaw.github.io/sexiarz2/") == count(&sm, "<loc>"), "sitemap absolute");
     check(count(&sm, "<loc>") >= 429, "sitemap >=429");
-    check(read("robots.txt").contains("Sitemap: https://eryksiu.github.io/rizzrywka/sitemap.xml"), "robots");
+    check(read("robots.txt").contains("Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml"), "robots");
     let proof = read("proof.json");
     for k in ["\"demots\": 411", "\"rust_wasm\": true", "\"series_svg_plot\": true"] {
         check(proof.contains(k) || proof.contains(&k.replace(": ", ":")), k);

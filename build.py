@@ -2,7 +2,7 @@
 """Zero-dep static builder: separate pages, canonical/OG/JSON-LD, sitemap, proof.
 Original content only; mirrors public structure, no wholesale media import."""
 import json, hashlib, gzip, os, html
-BASE="https://eryksiu.github.io/rizzrywka"
+BASE="https://antlerpaw.github.io/sexiarz2"
 ROOT=os.path.dirname(os.path.abspath(__file__))
 def w(p,s):
  os.makedirs(os.path.join(ROOT,os.path.dirname(p)) or ROOT,exist_ok=True)
@@ -437,7 +437,7 @@ for f in files:
 bundle={"files":len(files),"bytes":sum(os.path.getsize(os.path.join(ROOT,f)) for f in files),"by_ext":dict(sorted(assets.items())),"runtime":"static HTML + vanilla JS, zero dependencies, no build deps","tests":"python3 test.py","pwa":{"manifest":"manifest.webmanifest","icons":0,"icons_note":"honest: no icons yet, install prompt may not fire","service_worker":"sw.js rizz-v4","registered":True,"precache":["./","rizzrywka/","rizzrywka/demotplayer/","style.css","data/demots411.json","manifest.webmanifest","pawverse/","narzedzia/"],"offline_fallback":"cached home","offline_verified":"code+test only, real device unverified"}}
 weights=sorted(len(gzip.compress(open(os.path.join(ROOT,p),'rb').read()))+len(gzip.compress(CSS.encode())) for p in PAGES)
 proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decision_refs":["#1866","#1867"],
-"canonical_urls":[BASE+"/","https://github.com/eryksiu/rizzrywka"],"sitemap_url":BASE+"/sitemap.xml",
+"canonical_urls":[BASE+"/","https://github.com/antlerpaw/sexiarz2"],"sitemap_url":BASE+"/sitemap.xml",
 "build":{"checksum_sha256":h.hexdigest(),"built_at":"2026-12-29","stack":["static HTML","Rust/WASM rizz.wasm 587B radio_pick","vanilla JS fallback no eval","PWA service worker","JSON data","hand-drawn SVG scenes"],"builder":"build.py (zero deps)"},
 "counts":{"demots":411,"season1":137,"season2":274,"watch_pages":len(WATCH),"main_pages":len(PAGES),"sitemap_urls":len(urls)},
 "page_weight":{"budget_kb":100,"measured_median_gzip_kb":round(weights[len(weights)//2]/1024,2),"measured_max_gzip_kb":round(weights[-1]/1024,2),"method":"gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"},

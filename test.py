@@ -33,9 +33,9 @@ for k in ['scroll-margin-top','header{position:static}','overflow-x:auto','.drum
 posts=open('posts/index.html',encoding='utf8').read(); assert 'proof.json (receipts)' in posts
 assert 'holdUntil=Date.now()+1000' in tools and 'Date.now()>=holdUntil' in tools
 assert "'uderzenie'" in paw and "'uderzenia'" in paw and "'uderzeń'" in paw
-assert 'serviceWorker' in open('index.html',encoding='utf8').read() and 'rizz-v5' in open('sw.js').read() and 'rizz.wasm' in open('sw.js').read() and "mode=='navigate'" in open('sw.js').read()
+assert 'serviceWorker' in open('index.html',encoding='utf8').read() and 'rizz-v6' in open('sw.js').read() and 'rizz.wasm' in open('sw.js').read() and "mode=='navigate'" in open('sw.js').read()
 radio=open('radio/index.html',encoding='utf8').read()
-for k in ['loadWasm','rizz.wasm?v=5','WASM niedostępny, shuffle działa dalej','Sex Radio','MusicPlaylist','paw-night','paw-hard','radio_pick','data-f=synth','mediaSession','chmura-nad-sata-andagi.xm','parseXM','playXM','data-f=xm','Music Pass','sexRadioPass','pedalator tracker','60 generated songs','eryksiu-rose-double-kick','eryksiu-teased-red-tom-fill','eryksiu-velvet-rose-half-time','data-f=drum','make-radio-wav.rs']: assert k in radio,k
+for k in ['loadWasm','rizz.wasm?v=6','diag:','WASM niedostępny, shuffle działa dalej','Sex Radio','MusicPlaylist','paw-night','paw-hard','radio_pick','data-f=synth','mediaSession','chmura-nad-sata-andagi.xm','parseXM','playXM','data-f=xm','Music Pass','sexRadioPass','pedalator tracker','60 generated songs','eryksiu-rose-double-kick','eryksiu-teased-red-tom-fill','eryksiu-velvet-rose-half-time','data-f=drum','make-radio-wav.rs']: assert k in radio,k
 pl=json.load(open('data/radio-playlist.json')); assert pl['tracks']==13 and pl['playable']==13 and pl['xm_playable']==1 and pl['own_eryksiu']==3
 assert os.path.exists('paw/radio-check.paw')
 assert all(__import__('os').path.getsize(f'radio/eryksiu-{n}.wav')>400000 for n in ['rose-double-kick','teased-red-tom-fill','velvet-rose-half-time'])

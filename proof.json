@@ -12,7 +12,7 @@
  ],
  "sitemap_url": "https://antlerpaw.github.io/sexiarz2/sitemap.xml",
  "build": {
-  "checksum_sha256": "b1d7d6db38ea6c409db932c56e007a3220dc06a905e427c4577ff22ee8ac9bb7",
+  "checksum_sha256": "4e02c44834d55e4aa95b4e9a76b4867758e47a3a3979fff2323fd34ec520cea6",
   "built_at": "2026-12-29",
   "stack": [
    "static HTML",
@@ -35,12 +35,12 @@
  "page_weight": {
   "budget_kb": 100,
   "measured_median_gzip_kb": 2.45,
-  "measured_max_gzip_kb": 10.2,
+  "measured_max_gzip_kb": 10.37,
   "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
  },
  "receipts": {
-  "files": 470,
-  "bytes": 3026449,
+  "files": 472,
+  "bytes": 3325470,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -52,23 +52,23 @@
    },
    ".html": {
     "files": 439,
-    "bytes": 1105965
+    "bytes": 1106705
    },
    ".js": {
     "files": 1,
-    "bytes": 574
+    "bytes": 953
    },
    ".json": {
     "files": 7,
-    "bytes": 76880
+    "bytes": 76936
    },
    ".lock": {
     "files": 1,
     "bytes": 153
    },
    ".md": {
-    "files": 5,
-    "bytes": 7192
+    "files": 6,
+    "bytes": 9254
    },
    ".paw": {
     "files": 2,
@@ -76,7 +76,7 @@
    },
    ".py": {
     "files": 2,
-    "bytes": 62025
+    "bytes": 63420
    },
    ".rs": {
     "files": 3,
@@ -105,6 +105,10 @@
    ".xml": {
     "files": 1,
     "bytes": 35529
+   },
+   ".zip": {
+    "files": 1,
+    "bytes": 294389
    }
   },
   "runtime": "static HTML + vanilla JS, zero dependencies, no build deps",
@@ -113,7 +117,7 @@
    "manifest": "manifest.webmanifest",
    "icons": 0,
    "icons_note": "honest: no icons yet, install prompt may not fire",
-   "service_worker": "sw.js rizz-v5",
+   "service_worker": "sw.js rizz-v6",
    "registered": true,
    "precache": [
     "./",

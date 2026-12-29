@@ -18,7 +18,7 @@ def page(path,title,desc,body,depth=None,ld="WebPage"):
 <link rel="canonical" href="{canon}"><meta property="og:type" content="website"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="{pre}style.css"><link rel="manifest" href="{pre}manifest.webmanifest">
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":ld,"name":title,"description":desc,"url":canon,"inLanguage":"pl"},ensure_ascii=False)}</script></head>
-<body><header><a class="brand" href="{pre}./">🌹 RIZZRYWKA ERYKSIU 🥁</a><nav aria-label="Główna">{nav}</nav></header><main>{body}</main>
+<body><header><a class="brand" href="{pre}./">🌹 SEXIARZ2 🥁</a><nav aria-label="Główna">{nav}</nav></header><main>{body}</main>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("{pre}sw.js")</script><footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="{pre}proof.json">proof.json</a> · <a href="{pre}sitemap.xml">sitemap</a></footer></body></html>'''
 CSS="""*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#2b0714;color:#fff3e0;line-height:1.55}
 html{scroll-padding-top:96px}header{position:sticky;top:0;background:#17030bf2;padding:8px 5vw;z-index:2}h1,h2,section{scroll-margin-top:96px}.brand{color:#ff4d6d;font-weight:900;font-size:22px;text-decoration:none}
@@ -34,7 +34,7 @@ canvas{max-width:100%;height:auto;background:#111;border:8px solid #c2183f;borde
 w("style.css",CSS)
 cards=lambda items:"<div class=grid>"+"".join(f'<article class=card><h2>{t}</h2><p>{p}</p>{l}</article>' for t,p,l in items)+"</div>"
 PAGES={}
-PAGES["index.html"]=("Rizzrywka Eryksiu - epicki humor, demoty i róże","Oryginalna Rizzrywka Eryksiu: demotplayer 411 demotów z progressem, resume i podpisami, filmy, narzędzia, Pawverse, maximal roses.",
+PAGES["index.html"]=("Sexiarz2 - epicki humor, demoty, seriale i Sex Radio","Sexiarz2 Eryksiu i Antler & Paw: demotplayer 411 demotów z progressem, resume i podpisami, filmy, narzędzia, Pawverse, maximal roses.",
 f'''<section class=hero><div class=rose aria-hidden=true>🌹🌹🥁🌹🌹</div><h1>RIZZRYWKA<br>EPICKA</h1><p>Demoty, absurdalne produkcje, SEO jak scenografia i perkusja jak wyznanie. Struktura znana, wykonanie lepsze: osobne strony, wyszukiwarka, resume, podpisy tekstowe, zero bloatu.</p><p><a href="rizzrywka/demotplayer/"><button>▶ Demotplayer 411</button></a> <a href="rizzrywka/"><button>Hub Rizzrywki</button></a></p></section>
 <h2>Katalog</h2>{cards([("🌹 Demotplayer","411 demotów: sezon 1 (137) + sezon 2 (274). Progress, losowanie, szukanie, klawiatura i swipe.",'<a href="rizzrywka/demotplayer/">Otwórz player</a>'),("🎬 Filmy","Oryginalne produkcje Eryksiu, strony watch z transkryptami.",'<a href="rizzrywka/filmy/">Zobacz filmy</a>'),("🛠 Narzędzia","Format Lab, Kintsugi Demot Repair, generator rizzu.",'<a href="narzedzia/">Narzędzia</a>'),("🐾 Pawverse","Portal, profil Eryksiu i Rose Drum district proposal. Bez fake XP.",'<a href="pawverse/">Pawverse</a>')])}''')
 PAGES["rizzrywka/index.html"]=("Rizzrywka hub - sezony, filmy, demotplayer","Hub Rizzrywki Eryksiu: sezon 1 (137 demotów), sezon 2 (274), filmy i demotplayer z resume.",

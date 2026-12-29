@@ -1,9 +1,11 @@
 {
  "name": "Sex Radio",
- "tracks": 10,
- "playable": 9,
+ "tracks": 13,
+ "playable": 12,
+ "own_eryksiu": 3,
  "link_only": 1,
  "sources": [
+  "Eryksiu original drum synth x3 WebAudio + WAV rust/src/bin/make-radio-wav.rs credit Eryksiu",
   "bedwars sounds/menu.ogg+battle.ogg hotlink",
   "paw-rhythm pass-songs.js MIT synth x3",
   "paw-rhythm audio.js MIT builtin synth x4",

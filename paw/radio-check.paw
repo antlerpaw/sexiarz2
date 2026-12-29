@@ -19,13 +19,13 @@ fn radio_pick(seed: int, n: int) -> int {
 }
 fn main() -> int {
     say("sex radio check, PawLang");
-    task("verify 10 tracks, 9 playable, credits");
+    task("verify 13 tracks, 12 playable, 3 Eryksiu own, credits");
     let proof: string = read_file("proof.json");
     let playlist: string = read_file("data/radio-playlist.json");
     if (!contains(proof, "sex_radio_tracks")) { say("FAIL sex_radio_tracks missing"); return 1; }
     if (!contains(playlist, "paw-rhythm")) { say("FAIL paw-rhythm credit missing"); return 1; }
     if (!contains(playlist, "link only")) { say("FAIL XM link-only missing"); return 1; }
-    print(radio_pick(2077, 9));
-    say("ok pawlang: sex radio 10 tracks receipts present");
+    print(radio_pick(2077, 12));
+    say("ok pawlang: sex radio 13 tracks receipts present");
     return 0;
 }

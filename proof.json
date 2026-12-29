@@ -12,7 +12,7 @@
  ],
  "sitemap_url": "https://eryksiu.github.io/rizzrywka/sitemap.xml",
  "build": {
-  "checksum_sha256": "f52dca33d8adc85f9393bf55c425eb3aafb6b33b0a97194d78f44bc2deb2f6d2",
+  "checksum_sha256": "3dd09a1bacb182d09649dad1349a0f4d6f49167fa00a337a29fe0704964bf980",
   "built_at": "2026-12-29",
   "stack": [
    "static HTML",
@@ -35,12 +35,12 @@
  "page_weight": {
   "budget_kb": 100,
   "measured_median_gzip_kb": 2.43,
-  "measured_max_gzip_kb": 6.34,
+  "measured_max_gzip_kb": 7.42,
   "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
  },
  "receipts": {
-  "files": 464,
-  "bytes": 1270893,
+  "files": 468,
+  "bytes": 3007194,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -52,7 +52,7 @@
    },
    ".html": {
     "files": 439,
-    "bytes": 1097341
+    "bytes": 1101226
    },
    ".js": {
     "files": 1,
@@ -60,7 +60,7 @@
    },
    ".json": {
     "files": 6,
-    "bytes": 75903
+    "bytes": 76141
    },
    ".lock": {
     "files": 1,
@@ -72,15 +72,15 @@
    },
    ".paw": {
     "files": 2,
-    "bytes": 2418
+    "bytes": 2435
    },
    ".py": {
     "files": 2,
-    "bytes": 49037
+    "bytes": 53429
    },
    ".rs": {
-    "files": 2,
-    "bytes": 4152
+    "files": 3,
+    "bytes": 8547
    },
    ".toml": {
     "files": 1,
@@ -93,6 +93,10 @@
    ".wasm": {
     "files": 1,
     "bytes": 587
+   },
+   ".wav": {
+    "files": 3,
+    "bytes": 1723374
    },
    ".webmanifest": {
     "files": 1,
@@ -151,8 +155,10 @@
   "series_svg_plot": true,
   "js_fallback": true,
   "sex_radio": true,
-  "sex_radio_tracks": 10,
-  "sex_radio_playable": 9,
+  "sex_radio_tracks": 13,
+  "sex_radio_playable": 12,
+  "sex_radio_own_eryksiu": 3,
+  "sex_radio_own_wav_rust": true,
   "sex_radio_builtin_synth": 4,
   "sex_radio_shuffle_rust_wasm": true,
   "sex_radio_playlist_json": true
@@ -162,5 +168,5 @@
   "https://eryksiu.github.io/rizzrywka/rizzrywka/demotplayer/"
  ],
  "updated_at": "2026-12-29",
- "version": 8
+ "version": 9
 }

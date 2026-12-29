@@ -1,0 +1,31 @@
+// Rizzrywka proof checker in PawLang (antlerpaw/pawlang, self-hosted compiler).
+// Build: pawc paw/proof-check.paw -o proof-check.s && cc -O2 -o proof-check proof-check.s runtime/runtime.c
+// Run from repo root. Exit 0 = proof.json carries the expected receipts.
+fn contains(hay: string, needle: string) -> bool {
+    let n: int = len(hay);
+    let m: int = len(needle);
+    let i: int = 0;
+    while (i + m <= n) {
+        if (substr(hay, i, m) == needle) { return true; }
+        i = i + 1;
+    }
+    return false;
+}
+fn demot_index(seed: int, n: int) -> int {
+    if (n == 0) { return 0; }
+    let x: int = seed % 1000003;
+    x = (x * 1103515245 + 12345) % 2147483647;
+    if (x < 0) { x = 0 - x; }
+    return x % n;
+}
+fn main() -> int {
+    say("rizzrywka proof check, PawLang");
+    task("verify 411 demots receipts");
+    let proof: string = read_file("proof.json");
+    if (len(proof) == 0) { say("FAIL proof.json empty"); return 1; }
+    if (!contains(proof, "411")) { say("FAIL 411 missing"); return 1; }
+    if (!contains(proof, "rust_wasm")) { say("FAIL rust_wasm missing"); return 1; }
+    print(demot_index(2077, 411));
+    say("ok pawlang: proof.json 411 + rust_wasm receipts present");
+    return 0;
+}

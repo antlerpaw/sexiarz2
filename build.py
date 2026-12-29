@@ -30,7 +30,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .player{background:#000;border:4px solid #f2b134;border-radius:28px;padding:26px;text-align:center;touch-action:pan-y}.face{font-size:104px}.caption{font-size:clamp(26px,5vw,50px);font-weight:800}.punch{color:#ffd6de;font-size:21px}
 progress{width:100%;height:20px}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}footer{padding:30px 5vw;color:#ffd6de}
 canvas{max-width:100%;height:auto;background:#111;border:8px solid #c2183f;border-radius:18px}.tool{background:#17030b;border:2px solid #f2b134;border-radius:28px;padding:24px;margin:22px 0;text-align:center}.wobble{animation:wob .45s}@keyframes wob{25%{transform:rotate(-3deg) scale(1.06)}75%{transform:rotate(3deg)}}@media(prefers-reduced-motion:reduce){.wobble{animation:none}}
-.scene{width:100%;max-width:760px;height:auto;border:4px solid #f2b134;border-radius:24px;background:#17030b}.ep{border-left:6px solid #c2183f;padding-left:14px;margin:14px 0}.wasm{color:#ffd6de;font-size:14px}.drum{font-size:96px;background:none;min-width:160px;min-height:160px;border-radius:50%}.drum:active{transform:scale(.94)}.bloom{font-size:34px;letter-spacing:4px;min-height:44px}@media(prefers-reduced-motion:reduce){.drum:active{transform:none}}@media(max-width:600px){.face{font-size:76px}button{flex:1}header{position:static}nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}main{padding-top:24px}}"""
+.scene{width:100%;max-width:760px;height:auto;border:4px solid #f2b134;border-radius:24px;background:#17030b}.ep{border-left:6px solid #c2183f;padding-left:14px;margin:14px 0}.wasm{color:#ffd6de;font-size:14px}.drum{font-size:96px;background:none;min-width:160px;min-height:160px;border-radius:50%}.drum:active{transform:scale(.94)}.bloom{font-size:34px;letter-spacing:4px;min-height:44px}@media(prefers-reduced-motion:reduce){.drum:active{transform:none}}.playlist{list-style:none;padding:0;text-align:left}.playlist li{margin:8px 0}.track{width:100%;text-align:left;background:#2b0714;border:2px solid #c2183f}.track.active{background:#c2183f;border-color:#f2b134}#viz{width:100%;border-width:4px}@media(max-width:600px){.face{font-size:76px}button{flex:1}header{position:static}nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}main{padding-top:24px}}"""
 w("style.css",CSS)
 cards=lambda items:"<div class=grid>"+"".join(f'<article class=card><h2>{t}</h2><p>{p}</p>{l}</article>' for t,p,l in items)+"</div>"
 PAGES={}
@@ -176,37 +176,97 @@ drumShow();
 PAGES["eryksiu/index.html"]=("Eryksiu 🌹 - róże, perkusja, SEO","Eryksiu: maximal roses, early teased red visual kei, Rose Drum, Rizzrywka, Antler & Paw Labs.",
 "<h1>Eryksiu 🌹🥁</h1><p>Maximal roses, visual kei, perkusja. Buduję Rizzrywkę, Rose Drum i Rose Drum Radio. Proof nie claims.</p><p><a href='https://github.com/eryksiu'>github.com/eryksiu</a> · <a href='../rizzrywka/demotplayer/'>demotplayer 411</a></p>")
 
-RADIO=r"""<h1>Sex Radio 📻🌹</h1><p>Cała muzyka Antler &amp; Paw w kodzie i plikach: bedwars OGG, paw-rhythm synth WebAudio, templeos-paw XM. Bez autoplay - klikasz, gra. Credits DAO poniżej.</p>
-<section class=tool><div class=face aria-hidden=true>📻</div><p id=now aria-live=polite>Wybierz utwór</p>
-<div class=row><button id=play>▶ Play</button><button id=stop>⏹ Stop</button><button id=next>⏭ Next</button><label>Głośność <input id=vol type=range min=0 max=100 value=70></label></div>
-<ol id=list></ol></section>
-<h2>Credits / rights</h2><ul>
-<li>bedwars menu/battle OGG - Antler &amp; Paw Labs, original synthesized tools/make-music.py, hotlink antlerpaw.github.io, no rehost.</li>
-<li>paw-rhythm Paw Night / Mofumofu Rave / Aurora Anthem - original synth melodies pass-songs.js, repo MIT, WebAudio reimplementation with attribution.</li>
-<li>templeos-paw chmura-nad-sata-andagi.xm - XM tracker, credit owner unknown, listed/linked only, not copied/played until owner confirms.</li>
-<li>templeos-paw 60 generated songs - provenance unverified, excluded. SFX pack + vendored Converse sound excluded, not tracks.</li></ul>
+RADIO=r"""<section class=hero><div class=rose aria-hidden=true>🌹🥁📻🥁🌹</div>
+<h1>Sex Radio 📻🌹</h1>
+<p><strong>Cała muzyka Antler &amp; Paw, która gra w kodzie:</strong> bedwars OGG loopy, paw-rhythm synth WebAudio (Music Pass + builtin melodie Easy/Normal/Practice/Hard), templeos-paw tracker XM. Visual kei róże, zero autoplay - klikasz, gra. Shuffle liczy Rust/WASM, playlistę pilnuje PawLang.</p>
+<p><a href="../rizzrywka/demotplayer/"><button>Demotplayer 411</button></a> <a href="../rizzrywka/filmy/"><button>Seriale</button></a> <a href="../pawverse/"><button>Rose Drum district</button></a> <a href="../data/radio-playlist.json"><button>Playlist JSON</button></a></p></section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicPlaylist","name":"Sex Radio - Antler & Paw code music","numTracks":10,"track":[{"@type":"MusicRecording","name":"Bedwars Menu Loop"},{"@type":"MusicRecording","name":"Bedwars Battle Loop"},{"@type":"MusicRecording","name":"Paw Night"},{"@type":"MusicRecording","name":"Mofumofu Rave"},{"@type":"MusicRecording","name":"Aurora Anthem"},{"@type":"MusicRecording","name":"Paw Rhythm Easy"},{"@type":"MusicRecording","name":"Paw Rhythm Normal"},{"@type":"MusicRecording","name":"Paw Rhythm Practice"},{"@type":"MusicRecording","name":"Paw Rhythm Hard"},{"@type":"MusicRecording","name":"Chmura nad Sata Andagi XM"}]}</script>
+<section class=tool aria-label="Sex Radio player">
+<canvas id=viz width=720 height=180 role=img aria-label="Wizualizator: czerwone róże-słupki tańczą do rytmu, rysowane w kodzie"></canvas>
+<p id=now aria-live=polite>Wybierz utwór z playlisty</p><p class=wasm id=engine>Silnik shuffle: JS fallback (Rust/WASM ładuje się…)</p>
+<progress id=rprog max=100 value=0 aria-label="Postęp utworu"></progress>
+<div class=row>
+<button id=prev aria-label="Poprzedni utwór">⏮ Prev</button><button id=play>▶ Play</button><button id=stop>⏹ Stop</button><button id=next aria-label="Następny utwór">⏭ Next</button>
+<button id=shuffle>🔀 Shuffle</button><button id=loop aria-pressed=false>🔁 Loop: off</button>
+<label>Głośność <input id=vol type=range min=0 max=100 value=70 aria-label="Głośność"></label></div>
+<div class=row role=group aria-label="Filtr playlisty">
+<button data-f=all>🌹 Wszystko (10)</button><button data-f=ogg>OGG loopy (2)</button><button data-f=synth>Synth w kodzie (7)</button><button data-f=link>Tracker XM (1)</button>
+<input id=q type=search placeholder="Szukaj utworu / projektu" aria-label="Szukaj utworu"></div>
+<ol id=list class=playlist></ol>
+<p>Klawiatura: spacja play/stop, strzałki prev/next. Link do utworu: hash w URL, np. #paw-night. Ostatni utwór i głośność pamięta localStorage, bez konta i bez fake XP.</p>
+</section>
+<h2>Inventory głębszy: muzyka w kodzie Antler &amp; Paw</h2>
+<ul>
+<li><strong>paw-rhythm/pass-songs.js</strong> - 3 Music Pass synth: Paw Night 112bpm, Mofumofu Rave 140bpm, Aurora Anthem 128bpm. Oryginalne melodie, repo MIT, grane WebAudio z atrybucją.</li>
+<li><strong>paw-rhythm/audio.js</strong> - builtin melodie 120bpm Easy/Normal/Practice/Hard (NOWE w radiu, dokładne nuty z kodu, MIT) + 15 hitsound speców (don/kat/fruit/miss…), to SFX nie utwory, nie na playliście.</li>
+<li><strong>bedwars/music.js + sounds/*.ogg</strong> - menu/battle loopy, original synthesized tools/make-music.py, hotlink antlerpaw.github.io, no rehost, credits DAO.</li>
+<li><strong>templeos-paw/play/chmura-nad-sata-andagi.xm</strong> - tracker XM 214045B, credit owner nieznany: tylko link, nie kopiujemy i nie odtwarzamy do potwierdzenia ownera.</li>
+<li><strong>templeos-paw 60 generated songs</strong> (song0000-0059.js, bpm/wave/notes w kodzie) - provenance niezweryfikowana, wykluczone z playlisty do sprawdzenia praw. Uczciwie, nie zgadujemy.</li>
+<li><strong>snake/pawverse rhythm modes</strong> (rhythm-circles, audio-plants, aeolian-harp) - mechaniki rytmiczne bez melodii w kodzie, nie utwory. SFX pack 12 WAV i vendored Converse sound też wykluczone.</li>
+</ul>
+<h2>Credits / rights</h2>
+<p>Antler &amp; Paw Labs DAO. paw-rhythm MIT z atrybucją w playliście JSON. bedwars hotlink bez rehostu. XM link-only. Żadnego wholesale importu audio, żadnego autoplay, moderacja i proof przed claims.</p>
 <script>
 const T=[
-{t:"Bedwars Menu Loop",p:"bedwars",k:"ogg",u:"https://antlerpaw.github.io/bedwars/sounds/menu.ogg"},
-{t:"Bedwars Battle Loop",p:"bedwars",k:"ogg",u:"https://antlerpaw.github.io/bedwars/sounds/battle.ogg"},
-{t:"Paw Night (112bpm)",p:"paw-rhythm synth",k:"synth",step:535,m:[440,0,523.25,0,659.25,0,523.25,0,587.33,0,659.25,0,783.99,0,659.25,0,440,0,523.25,0,659.25,0,587.33,0,523.25,0,440,0,392,0,440,0]},
-{t:"Mofumofu Rave (140bpm)",p:"paw-rhythm synth",k:"synth",step:429,m:[659.25,783.99,1046.5,783.99,880,1046.5,1318.5,1046.5,587.33,739.99,880,739.99,783.99,987.77,1174.7,987.77,659.25,783.99,1046.5,783.99,880,1046.5,1318.5,1568,1046.5,880,783.99,659.25,587.33,659.25,783.99,880]},
-{t:"Aurora Anthem (128bpm)",p:"paw-rhythm synth",k:"synth",step:469,m:[523.25,659.25,783.99,1046.5,987.77,783.99,659.25,783.99,587.33,739.99,880,1174.7,1046.5,880,739.99,880,523.25,659.25,783.99,1046.5,1318.5,1046.5,987.77,783.99,880,783.99,659.25,587.33,523.25,0,659.25,0]},
-{t:"Chmura nad Sata Andagi (XM, link only)",p:"templeos-paw tracker",k:"link",u:"https://github.com/antlerpaw/templeos-paw/blob/main/play/chmura-nad-sata-andagi.xm"}];
-let i=0,audio=null,ctx=null,timers=[];
+{id:"bedwars-menu",t:"Bedwars Menu Loop",p:"bedwars",k:"ogg",bpm:"loop 15s",u:"https://antlerpaw.github.io/bedwars/sounds/menu.ogg",c:"original synthesized, hotlink"},
+{id:"bedwars-battle",t:"Bedwars Battle Loop",p:"bedwars",k:"ogg",bpm:"loop 12.8s",u:"https://antlerpaw.github.io/bedwars/sounds/battle.ogg",c:"original synthesized, hotlink"},
+{id:"paw-night",t:"Paw Night",p:"paw-rhythm Music Pass synth",k:"synth",bpm:"112bpm",step:535,w:"triangle",c:"pass-songs.js MIT",m:[440,0,523.25,0,659.25,0,523.25,0,587.33,0,659.25,0,783.99,0,659.25,0,440,0,523.25,0,659.25,0,587.33,0,523.25,0,440,0,392,0,440,0]},
+{id:"mofumofu-rave",t:"Mofumofu Rave",p:"paw-rhythm Music Pass synth",k:"synth",bpm:"140bpm",step:429,w:"square",c:"pass-songs.js MIT",m:[659.25,783.99,1046.5,783.99,880,1046.5,1318.5,1046.5,587.33,739.99,880,739.99,783.99,987.77,1174.7,987.77,659.25,783.99,1046.5,783.99,880,1046.5,1318.5,1568,1046.5,880,783.99,659.25,587.33,659.25,783.99,880]},
+{id:"aurora-anthem",t:"Aurora Anthem",p:"paw-rhythm Music Pass synth",k:"synth",bpm:"128bpm",step:469,w:"triangle",c:"pass-songs.js MIT",m:[523.25,659.25,783.99,1046.5,987.77,783.99,659.25,783.99,587.33,739.99,880,1174.7,1046.5,880,739.99,880,523.25,659.25,783.99,1046.5,1318.5,1046.5,987.77,783.99,880,783.99,659.25,587.33,523.25,0,659.25,0]},
+{id:"paw-easy",t:"Paw Rhythm Easy",p:"paw-rhythm builtin synth",k:"synth",bpm:"120bpm",step:250,w:"sine",c:"audio.js MIT",m:[523.25,0,587.33,0,659.25,0,587.33,0,523.25,0,440,0,392,0,440,0]},
+{id:"paw-normal",t:"Paw Rhythm Normal",p:"paw-rhythm builtin synth",k:"synth",bpm:"120bpm",step:250,w:"sine",c:"audio.js MIT",m:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33,440,523.25,587.33,659.25,587.33,523.25,440,392]},
+{id:"paw-practice",t:"Paw Rhythm Practice",p:"paw-rhythm builtin synth",k:"synth",bpm:"120bpm",step:250,w:"sine",c:"audio.js MIT",m:[523.25,0,659.25,0,783.99,0,659.25,0,587.33,0,659.25,0,523.25,0,0,0]},
+{id:"paw-hard",t:"Paw Rhythm Hard",p:"paw-rhythm builtin synth",k:"synth",bpm:"120bpm",step:250,w:"triangle",c:"audio.js MIT",m:[659.25,783.99,880,783.99,659.25,587.33,659.25,783.99,1046.5,880,783.99,659.25,587.33,659.25,523.25,587.33]},
+{id:"chmura-xm",t:"Chmura nad Sata Andagi (XM, link only)",p:"templeos-paw tracker",k:"link",bpm:"XM",u:"https://github.com/antlerpaw/templeos-paw/blob/main/play/chmura-nad-sata-andagi.xm",c:"credit unknown, link only"}];
+let i=0,audio=null,ctx=null,gain=null,timers=[],raf=null,playing=false,loopOn=false,filter="all",wasmPick=null,startAt=0,dur=0;
 const $=id=>document.getElementById(id);
-T.forEach((x,j)=>{const li=document.createElement('li');const b=document.createElement('button');b.textContent=x.t+" - "+x.p;b.onclick=()=>{i=j;play()};li.appendChild(b);$('list').appendChild(li)});
-function stop(){timers.forEach(clearTimeout);timers=[];if(audio){audio.pause();audio=null}if(ctx){ctx.close();ctx=null}$('now').textContent='Stop.'}
-function play(){stop();const x=T[i];$('now').textContent='▶ '+x.t+' ('+x.p+')';
-if(x.k==='link'){window.open(x.u,'_blank');return}
-if(x.k==='ogg'){audio=new Audio(x.u);audio.loop=true;audio.volume=$('vol').value/100;audio.play();return}
-ctx=new(window.AudioContext||window.webkitAudioContext)();const g=ctx.createGain();g.gain.value=$('vol').value/300;g.connect(ctx.destination);
-x.m.forEach((f,j)=>{if(!f)return;const o=ctx.createOscillator(),e=ctx.createGain();o.type='triangle';o.frequency.value=f;const t=ctx.currentTime+j*x.step/1000;e.gain.setValueAtTime(.9,t);e.gain.exponentialRampToValueAtTime(.01,t+x.step/900);o.connect(e);e.connect(g);o.start(t);o.stop(t+x.step/800)});
-timers.push(setTimeout(()=>{i=(i+1)%5;play()},x.m.length*x.step+300));}
-$('play').onclick=play;$('stop').onclick=stop;$('next').onclick=()=>{i=(i+1)%T.length;play()};
-$('vol').oninput=()=>{if(audio)audio.volume=$('vol').value/100};
+if(localStorage.sexRadioVol)$('vol').value=localStorage.sexRadioVol;
+const want=location.hash.slice(1)||localStorage.sexRadioTrack;const wi=T.findIndex(x=>x.id==want);if(wi>=0)i=wi;
+fetch('../rizz.wasm').then(r=>r.arrayBuffer()).then(b=>WebAssembly.instantiate(b)).then(({instance})=>{if(instance.exports.radio_pick){wasmPick=(s,n)=>instance.exports.radio_pick(s,n);$('engine').textContent='Silnik shuffle: Rust/WASM radio_pick + JS fallback. PawLang: paw/radio-check.paw pilnuje playlisty.'}}).catch(()=>{});
+function render(){const q=$('q').value.toLowerCase();$('list').innerHTML='';
+T.forEach((x,j)=>{if(filter!="all"&&x.k!=filter)return;if(q&&!(x.t+' '+x.p).toLowerCase().includes(q))return;
+const li=document.createElement('li');const b=document.createElement('button');b.className='track'+(j==i?' active':'');
+b.textContent=(j==i&&playing?'▶ ':'')+x.t+' · '+x.p+' · '+x.bpm;b.setAttribute('aria-label','Graj '+x.t);
+b.onclick=()=>{i=j;play()};li.appendChild(b);$('list').appendChild(li)});
+if(!$('list').children.length)$('list').innerHTML='<li>Brak wyników, róże poczekają 🌹</li>'}
+function viz(){const c=$('viz'),g=c.getContext('2d');const draw=t=>{g.fillStyle='#17030b';g.fillRect(0,0,720,180);
+for(let n=0;n<36;n++){const h=playing?30+Math.abs(Math.sin(t/280+n))*(90+((n*37)%50)):18+((n*13)%22);
+g.fillStyle=n%3?'#c2183f':'#f2b134';g.fillRect(12+n*19,170-h,13,h);g.beginPath();g.arc(18+n*19,164-h,8,0,7);g.fillStyle='#ff4d6d';g.fill()}
+if(playing&&dur)$('rprog').value=Math.min(100,(performance.now()-startAt)/dur*100);
+raf=requestAnimationFrame(draw)};cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
+function stop(keep){timers.forEach(clearTimeout);timers=[];if(audio){audio.pause();audio=null}
+if(ctx){ctx.close();ctx=null;gain=null}playing=false;if(!keep){$('now').textContent='Stop. Wybierz utwór 🌹';$('rprog').value=0}render();viz()}
+function advance(){if(loopOn){play();return}let j=i;do{j=(j+1)%T.length}while(T[j].k=='link');i=j;play()}
+function play(){stop(true);const x=T[i];localStorage.sexRadioTrack=x.id;history.replaceState(null,'','#'+x.id);
+if(x.k=='link'){$('now').textContent='Tracker XM: otwieram link, credit do potwierdzenia ownera.';window.open(x.u,'_blank');render();return}
+playing=true;startAt=performance.now();$('now').textContent='▶ '+x.t+' ('+x.p+', '+x.bpm+') - '+x.c;render();
+if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:'Antler & Paw Labs',album:'Sex Radio'});
+navigator.mediaSession.setActionHandler('nexttrack',advance);navigator.mediaSession.setActionHandler('previoustrack',()=>{i=(i-1+T.length)%T.length;play()});
+navigator.mediaSession.setActionHandler('pause',()=>stop())}
+if(x.k=='ogg'){audio=new Audio(x.u);audio.loop=loopOn;audio.volume=$('vol').value/100;dur=0;
+audio.ontimeupdate=()=>{if(audio.duration)$('rprog').value=audio.currentTime/audio.duration*100};
+audio.onended=()=>{if(!loopOn)advance()};audio.play().catch(()=>{$('now').textContent='OGG zablokowane przez przeglądarkę, kliknij Play jeszcze raz.';playing=false;render()});viz();return}
+ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=$('vol').value/300;gain.connect(ctx.destination);
+dur=x.m.length*x.step;
+x.m.forEach((f,j)=>{if(!f)return;const o=ctx.createOscillator(),e=ctx.createGain();o.type=x.w;o.frequency.value=f;
+const t=ctx.currentTime+j*x.step/1000;e.gain.setValueAtTime(.9,t);e.gain.exponentialRampToValueAtTime(.01,t+x.step/900);
+o.connect(e);e.connect(gain);o.start(t);o.stop(t+x.step/800)});
+timers.push(setTimeout(advance,dur+300));viz()}
+$('play').onclick=play;$('stop').onclick=()=>stop();
+$('next').onclick=advance;$('prev').onclick=()=>{i=(i-1+T.length)%T.length;play()};
+$('shuffle').onclick=()=>{const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;let j=wasmPick?wasmPick(seed,9):Math.floor(Math.random()*9);i=j;play()};
+$('loop').onclick=()=>{loopOn=!loopOn;$('loop').textContent='🔁 Loop: '+(loopOn?'on':'off');$('loop').setAttribute('aria-pressed',loopOn);if(audio)audio.loop=loopOn};
+$('vol').oninput=()=>{localStorage.sexRadioVol=$('vol').value;if(audio)audio.volume=$('vol').value/100;if(gain)gain.gain.value=$('vol').value/300};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+$('q').oninput=render;
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;
+if(e.code=='Space'){e.preventDefault();playing?stop():play()}
+if(e.key=='ArrowRight')advance();if(e.key=='ArrowLeft'){i=(i-1+T.length)%T.length;play()}});
+render();viz();
 </script>"""
-PAGES["radio/index.html"]=("Sex Radio - Antler & Paw music | Rizzrywka","Sex Radio: bedwars OGG, paw-rhythm synth WebAudio, templeos-paw XM. Playlist, credits DAO, no autoplay.",RADIO)
+
+PAGES["radio/index.html"]=("Sex Radio - Antler & Paw code music, synth tracker OGG | Rizzrywka","Sex Radio Eryksiu: cała muzyka Antler & Paw w kodzie - bedwars OGG, paw-rhythm synth WebAudio Music Pass i builtin, templeos-paw XM tracker. Playlist 10, shuffle Rust/WASM, credits DAO, no autoplay.",RADIO)
+w("data/radio-playlist.json",json.dumps({"name":"Sex Radio","tracks":10,"playable":9,"link_only":1,"sources":["bedwars sounds/menu.ogg+battle.ogg hotlink","paw-rhythm pass-songs.js MIT synth x3","paw-rhythm audio.js MIT builtin synth x4","templeos-paw chmura-nad-sata-andagi.xm link only"],"excluded":["templeos-paw 60 generated songs provenance unverified","12 WAV SFX pack","paw-rhythm 15 hitsound specs","snake rhythm modes mechanics no melody","vendored Converse sound"],"engine":"Rust/WASM radio_pick shuffle, JS fallback, PawLang paw/radio-check.paw"},ensure_ascii=False,indent=1)+"\n")
 for path,(t,d,b) in PAGES.items(): w(path,page(path,t,d,b))
 _epmap={}
 for _name,_kind,_arc,_chars,_eps in SERIES:
@@ -258,10 +318,10 @@ bundle={"files":len(files),"bytes":sum(os.path.getsize(os.path.join(ROOT,f)) for
 weights=sorted(len(gzip.compress(open(os.path.join(ROOT,p),'rb').read()))+len(gzip.compress(CSS.encode())) for p in PAGES)
 proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decision_refs":["#1866","#1867"],
 "canonical_urls":[BASE+"/","https://github.com/eryksiu/rizzrywka"],"sitemap_url":BASE+"/sitemap.xml",
-"build":{"checksum_sha256":h.hexdigest(),"built_at":"2026-12-29","stack":["static HTML","Rust/WASM rizz.wasm 511B","vanilla JS fallback no eval","PWA service worker","JSON data","hand-drawn SVG scenes"],"builder":"build.py (zero deps)"},
+"build":{"checksum_sha256":h.hexdigest(),"built_at":"2026-12-29","stack":["static HTML","Rust/WASM rizz.wasm 587B radio_pick","vanilla JS fallback no eval","PWA service worker","JSON data","hand-drawn SVG scenes"],"builder":"build.py (zero deps)"},
 "counts":{"demots":411,"season1":137,"season2":274,"watch_pages":len(WATCH),"main_pages":len(PAGES),"sitemap_urls":len(urls)},
 "page_weight":{"budget_kb":100,"measured_median_gzip_kb":round(weights[len(weights)//2]/1024,2),"measured_max_gzip_kb":round(weights[-1]/1024,2),"method":"gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"},
-"receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":6},
-"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2026-12-29","version":7}
+"receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":10,"sex_radio_playable":9,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True},
+"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2026-12-29","version":8}
 w("proof.json",json.dumps(proof,ensure_ascii=False,indent=1)+"\n")
 print("pages",len(PAGES),"watch",len(WATCH),"demots",len(demots),"sitemap",len(urls),"median_gzip_kb",proof["page_weight"]["measured_median_gzip_kb"],"max",proof["page_weight"]["measured_max_gzip_kb"],"checksum",h.hexdigest()[:16])

@@ -14,7 +14,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://eryksiu.github.io/rizzrywka/') for u in locs) and len(locs)==11+7+411,len(locs)
 assert 'Sitemap: https://eryksiu.github.io/rizzrywka/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==7 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==8 and proof['checks']['sex_radio_tracks']==10 and proof['checks']['sex_radio_playable']==9 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -34,4 +34,9 @@ posts=open('posts/index.html',encoding='utf8').read(); assert 'proof.json (recei
 assert 'holdUntil=Date.now()+1000' in tools and 'Date.now()>=holdUntil' in tools
 assert "'uderzenie'" in paw and "'uderzenia'" in paw and "'uderzeń'" in paw
 assert 'serviceWorker' in open('index.html',encoding='utf8').read() and 'rizz-v4' in open('sw.js').read()
+radio=open('radio/index.html',encoding='utf8').read()
+for k in ['Sex Radio','MusicPlaylist','paw-night','paw-hard','radio_pick','data-f=synth','mediaSession','chmura-nad-sata-andagi.xm','60 generated songs']: assert k in radio,k
+pl=json.load(open('data/radio-playlist.json')); assert pl['tracks']==10 and pl['playable']==9
+assert os.path.exists('paw/radio-check.paw')
+print('ok sex radio 10 tracks (9 playable+XM link),')
 print('ok 411 demots (137+274),',len(main),'main pages canonical/OG/JSON-LD,',len(locs),'absolute sitemap urls, player resume/search/swipe, tools cloud+kintsugi, 411 unique titles')

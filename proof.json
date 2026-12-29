@@ -12,11 +12,11 @@
  ],
  "sitemap_url": "https://eryksiu.github.io/rizzrywka/sitemap.xml",
  "build": {
-  "checksum_sha256": "3b476811757a16189a97f4a40a347cccd7b7bd9a3b3228a00dfc9f90c3e8d08f",
+  "checksum_sha256": "f52dca33d8adc85f9393bf55c425eb3aafb6b33b0a97194d78f44bc2deb2f6d2",
   "built_at": "2026-12-29",
   "stack": [
    "static HTML",
-   "Rust/WASM rizz.wasm 511B",
+   "Rust/WASM rizz.wasm 587B radio_pick",
    "vanilla JS fallback no eval",
    "PWA service worker",
    "JSON data",
@@ -34,13 +34,13 @@
  },
  "page_weight": {
   "budget_kb": 100,
-  "measured_median_gzip_kb": 2.36,
-  "measured_max_gzip_kb": 3.94,
+  "measured_median_gzip_kb": 2.43,
+  "measured_max_gzip_kb": 6.34,
   "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
  },
  "receipts": {
-  "files": 460,
-  "bytes": 1246093,
+  "files": 464,
+  "bytes": 1270893,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -48,19 +48,19 @@
    },
    ".css": {
     "files": 1,
-    "bytes": 2552
+    "bytes": 2795
    },
    ".html": {
     "files": 439,
-    "bytes": 1089160
+    "bytes": 1097341
    },
    ".js": {
     "files": 1,
     "bytes": 508
    },
    ".json": {
-    "files": 5,
-    "bytes": 75133
+    "files": 6,
+    "bytes": 75903
    },
    ".lock": {
     "files": 1,
@@ -68,15 +68,19 @@
    },
    ".md": {
     "files": 4,
-    "bytes": 2461
+    "bytes": 2510
+   },
+   ".paw": {
+    "files": 2,
+    "bytes": 2418
    },
    ".py": {
     "files": 2,
-    "bytes": 39627
+    "bytes": 49037
    },
    ".rs": {
-    "files": 1,
-    "bytes": 499
+    "files": 2,
+    "bytes": 4152
    },
    ".toml": {
     "files": 1,
@@ -88,7 +92,7 @@
    },
    ".wasm": {
     "files": 1,
-    "bytes": 511
+    "bytes": 587
    },
    ".webmanifest": {
     "files": 1,
@@ -147,12 +151,16 @@
   "series_svg_plot": true,
   "js_fallback": true,
   "sex_radio": true,
-  "sex_radio_tracks": 6
+  "sex_radio_tracks": 10,
+  "sex_radio_playable": 9,
+  "sex_radio_builtin_synth": 4,
+  "sex_radio_shuffle_rust_wasm": true,
+  "sex_radio_playlist_json": true
  },
  "proof_urls": [
   "https://eryksiu.github.io/rizzrywka/",
   "https://eryksiu.github.io/rizzrywka/rizzrywka/demotplayer/"
  ],
  "updated_at": "2026-12-29",
- "version": 7
+ "version": 8
 }

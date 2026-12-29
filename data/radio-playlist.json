@@ -1,0 +1,20 @@
+{
+ "name": "Sex Radio",
+ "tracks": 10,
+ "playable": 9,
+ "link_only": 1,
+ "sources": [
+  "bedwars sounds/menu.ogg+battle.ogg hotlink",
+  "paw-rhythm pass-songs.js MIT synth x3",
+  "paw-rhythm audio.js MIT builtin synth x4",
+  "templeos-paw chmura-nad-sata-andagi.xm link only"
+ ],
+ "excluded": [
+  "templeos-paw 60 generated songs provenance unverified",
+  "12 WAV SFX pack",
+  "paw-rhythm 15 hitsound specs",
+  "snake rhythm modes mechanics no melody",
+  "vendored Converse sound"
+ ],
+ "engine": "Rust/WASM radio_pick shuffle, JS fallback, PawLang paw/radio-check.paw"
+}

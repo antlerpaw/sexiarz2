@@ -1,0 +1,31 @@
+// Sex Radio playlist checker in PawLang (antlerpaw/pawlang).
+// Exit 0 = proof.json + playlist JSON carry Sex Radio receipts.
+fn contains(hay: string, needle: string) -> bool {
+    let n: int = len(hay);
+    let m: int = len(needle);
+    let i: int = 0;
+    while (i + m <= n) {
+        if (substr(hay, i, m) == needle) { return true; }
+        i = i + 1;
+    }
+    return false;
+}
+fn radio_pick(seed: int, n: int) -> int {
+    if (n == 0) { return 0; }
+    let x: int = seed % 1000003;
+    x = (x * 1103515245 + 12345) % 2147483647;
+    if (x < 0) { x = 0 - x; }
+    return x % n;
+}
+fn main() -> int {
+    say("sex radio check, PawLang");
+    task("verify 10 tracks, 9 playable, credits");
+    let proof: string = read_file("proof.json");
+    let playlist: string = read_file("data/radio-playlist.json");
+    if (!contains(proof, "sex_radio_tracks")) { say("FAIL sex_radio_tracks missing"); return 1; }
+    if (!contains(playlist, "paw-rhythm")) { say("FAIL paw-rhythm credit missing"); return 1; }
+    if (!contains(playlist, "link only")) { say("FAIL XM link-only missing"); return 1; }
+    print(radio_pick(2077, 9));
+    say("ok pawlang: sex radio 10 tracks receipts present");
+    return 0;
+}

@@ -12,11 +12,11 @@
  ],
  "sitemap_url": "https://antlerpaw.github.io/sexiarz2/sitemap.xml",
  "build": {
-  "checksum_sha256": "4e02c44834d55e4aa95b4e9a76b4867758e47a3a3979fff2323fd34ec520cea6",
+  "checksum_sha256": "7c03669b11b7fca401283962deaaa85ccd1ab99a4e581007a7a5dc1dcba44192",
   "built_at": "2026-12-29",
   "stack": [
    "static HTML",
-   "Rust/WASM rizz.wasm 587B radio_pick",
+   "Rust/WASM rizz.wasm 47 exports: search/filter/nav/stamps/tier/plural/face/cloud/viz/drum/XM-math/kintsugi, JS DOM glue + fallback",
    "vanilla JS fallback no eval",
    "PWA service worker",
    "JSON data",
@@ -35,12 +35,12 @@
  "page_weight": {
   "budget_kb": 100,
   "measured_median_gzip_kb": 2.45,
-  "measured_max_gzip_kb": 10.37,
+  "measured_max_gzip_kb": 11.52,
   "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
  },
  "receipts": {
   "files": 472,
-  "bytes": 3325470,
+  "bytes": 3370675,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -52,7 +52,7 @@
    },
    ".html": {
     "files": 439,
-    "bytes": 1106705
+    "bytes": 1117803
    },
    ".js": {
     "files": 1,
@@ -60,7 +60,7 @@
    },
    ".json": {
     "files": 7,
-    "bytes": 76936
+    "bytes": 77033
    },
    ".lock": {
     "files": 1,
@@ -68,7 +68,7 @@
    },
    ".md": {
     "files": 6,
-    "bytes": 9254
+    "bytes": 9901
    },
    ".paw": {
     "files": 2,
@@ -76,15 +76,15 @@
    },
    ".py": {
     "files": 2,
-    "bytes": 63420
+    "bytes": 67446
    },
    ".rs": {
     "files": 3,
-    "bytes": 8550
+    "bytes": 14050
    },
    ".toml": {
     "files": 1,
-    "bytes": 127
+    "bytes": 168
    },
    ".txt": {
     "files": 1,
@@ -92,7 +92,7 @@
    },
    ".wasm": {
     "files": 1,
-    "bytes": 587
+    "bytes": 24383
    },
    ".wav": {
     "files": 3,
@@ -117,7 +117,7 @@
    "manifest": "manifest.webmanifest",
    "icons": 0,
    "icons_note": "honest: no icons yet, install prompt may not fire",
-   "service_worker": "sw.js rizz-v6",
+   "service_worker": "sw.js rizz-v7",
    "registered": true,
    "precache": [
     "./",
@@ -176,5 +176,5 @@
   "https://antlerpaw.github.io/sexiarz2/rizzrywka/demotplayer/"
  ],
  "updated_at": "2026-12-29",
- "version": 10
+ "version": 11
 }

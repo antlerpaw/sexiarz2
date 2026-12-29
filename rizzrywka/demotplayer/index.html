@@ -12,22 +12,57 @@
 <p class=wasm id=wasm>Silnik: JS fallback (Rust/WASM ładuje się…)</p><p><a id=permalink href="#">Permalink tego demota</a> · strzałki klawiatury · swipe na telefonie</p></div>
 <noscript><p>Player wymaga JS; katalog: <a href="../../data/demots411.json">demots411.json</a></p></noscript>
 <script>
+const F={demot_index:(s,n)=>n?((s^0x9e3779b9)>>>0)%n:0,radio_pick:(s,n)=>n?((s^0x85ebca6b)>>>0)%n:0,
+shuffle_avoid:(s,n,c)=>n<=1?0:(((s^0x85ebca6b)>>>0)%n==c?(((s^0x85ebca6b)>>>0)%n+1)%n:((s^0x85ebca6b)>>>0)%n),
+wrap_index:(c,d,n)=>n?((c+d)%n+n)%n:0,clamp_index:(c,n)=>n?Math.min(c,n-1):0,cycle_next:(c,n)=>n?(c+1)%n:0,
+swipe_dir:dx=>dx>40?-1:dx<-40?1:0,progress_pct:(p,n)=>n?Math.floor(p*100/n):0,
+demot_match:(s,w,ok)=>(!w||s==w)&&ok?1:0,kind_match:(f,k)=>!f||f==k?1:0,
+stamp_add:(m,i)=>m|(1<<i),stamp_has:(m,i)=>(m>>i)&1,stamp_count:m=>{let c=0;while(m){c+=m&1;m>>>=1}return c},
+tier_code:n=>n>=13?3:n>=7?2:n>=3?1:0,plural_code:n=>n==1?0:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?1:2),
+face_code:h=>h>=8?3:h>=4?2:h>=1?1:0,bloom_count:h=>Math.min(h,12),remaining:(h,g)=>Math.max(0,g-h),
+cloud_phase:n=>n>=10?3:n>=7?2:n>=4?1:0,cloud_done:n=>n>=10?1:0,hold_active:(a,b)=>a>=b?1:0,
+viz_bar:(t,n,p)=>p?30+Math.abs(Math.sin(t/280+n))*(90+((n*37)%50)):18+((n*13)%22),viz_is_gold:n=>n%3?0:1,
+elapsed_pct:(now,st,d)=>d?Math.min(100,Math.floor(Math.max(0,now-st)*100/d)):0,
+drum_voice:c=>({107:1,115:2,104:4,79:12,116:16,84:48}[c]||0),tom_freq:(st,b)=>[196,165,131,98][Math.floor(st/16)%4]*(b?1.5:1),
+root_index:st=>Math.floor(st/16)%4,step_time_ms:(st,ms)=>st*ms,track_dur_ms:(n,ms)=>n*ms,vol_gain_milli:(v,d)=>d?v*1000/d:0,
+xm_row_dur_ms:(t,b)=>b?t*2500/b:0,xm_rate_milli:(n,r,f)=>1000*Math.pow(2,(n-49+r+f/128)/12),
+xm_gain_milli:(c,v)=>c*v*2400/4096,xm_vol_column:v=>v>=16&&v<=80?v-16:-1,xm_break_row:f=>(f>>4)*10+(f&15),
+xm_is_note_off:n=>n==97?1:0,xm_loop_on:t=>t&3?1:0,fit_scale_milli:(w,h,mw,mh)=>w&&h?Math.min(mw*1000/w,mh*1000/h):0,
+center_offset:(c,sc)=>(c-sc)/2,search:(h,n)=>!n||h.includes(n)?1:0};
+let W=F,wasmOk=false;
+async function loadWasm(){const D=[];if(typeof WebAssembly=='undefined')D.push('no-wasm-api');
+else for(const u of['../../rizz.wasm','../../rizz.wasm?v=7']){try{
+const r=await fetch(u,u.includes('?')?{cache:'reload'}:undefined);
+if(!r.ok){D.push((u.includes('?')?'v7':'plain')+':http'+r.status);continue}
+const b=await r.arrayBuffer(),m=new Uint8Array(b);
+if(b.byteLength<8||m[0]||m[1]!=97||m[2]!=115||m[3]!=109){D.push('magic:'+[...m.slice(0,4)].map(x=>x.toString(16)).join('.')+'/'+b.byteLength+'B');continue}
+const{instance}=await WebAssembly.instantiate(b),x=instance.exports;
+if(!x.wrap_index||!x.search_match||!x.buf_ptr){D.push('no-export');continue}
+const enc=new TextEncoder();
+W=Object.assign({},F,x,{search:(h,n)=>{const hb=enc.encode(h),nb=enc.encode(n);
+if(hb.length+nb.length>x.buf_cap())return F.search(h,n);
+const mem=new Uint8Array(x.memory.buffer);mem.set(hb,x.buf_ptr());mem.set(nb,x.buf_ptr()+hb.length);
+return x.search_match(hb.length,nb.length)}});
+wasmOk=true;document.getElementById('wasm').textContent='Silnik: Rust/WASM (47 eksportów, cała czysta logika) + JS fallback';
+if(window.onWasm)onWasm();return}catch(e){D.push((e&&e.name||'err')+':'+String(e&&e.message||e).slice(0,60))}}
+document.getElementById('wasm').textContent='Silnik: JS fallback (WASM niedostępny, wszystko działa dalej) [diag: '+D.join(' | ')+']'}
+loadWasm();
+</script><script>
 let D=[],V=[],i=0;const $=id=>document.getElementById(id);
-function filt(){const s=+$('season').value,q=$('q').value.toLowerCase();V=D.filter(d=>(!s||d.season==s)&&(!q||(d.title+' '+d.punch).toLowerCase().includes(q)));i=Math.min(i,Math.max(0,V.length-1));show()}
+function filt(){const s=+$('season').value,q=$('q').value.toLowerCase();V=D.filter(d=>W.demot_match(d.season,s,W.search((d.title+' '+d.punch).toLowerCase(),q)));i=W.clamp_index(i,V.length);show()}
 function show(){if(!V.length){$('cap').textContent='Brak wyników';$('punch').textContent='Zmień szukanie, róże poczekają.';$('count').textContent='0 / 0';return}
 const d=V[i];$('face').textContent=d.icon;$('cap').textContent=d.title;$('punch').textContent=d.punch;
-$('prog').max=V.length;$('prog').value=i+1;$('count').textContent=(i+1)+' / '+V.length+' · sezon '+d.season+' · #'+d.n+' / 411';
+$('prog').max=V.length;$('prog').value=W.progress_value?W.progress_value(i):i+1;$('count').textContent=(i+1)+' / '+V.length+' · sezon '+d.season+' · #'+d.n+' / 411';
 $('permalink').href='../demot/'+d.slug+'/';localStorage.rizz411=d.slug;history.replaceState(null,'','#'+d.slug)}
-function move(x){if(V.length){i=(i+x+V.length)%V.length;show()}}
+function move(x){if(V.length){i=W.wrap_index(i,x,V.length);show()}}
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
-let wasmPick=null;
-async function loadWasm(){const D=[];if(typeof WebAssembly=='undefined')D.push('no-wasm-api');else for(const u of['../../rizz.wasm','../../rizz.wasm?v=6']){try{const r=await fetch(u,u.includes('?')?{cache:'reload'}:undefined);if(!r.ok){D.push((u.includes('?')?'v6':'plain')+':http'+r.status);continue}const b=await r.arrayBuffer(),m=new Uint8Array(b);if(b.byteLength<8||m[0]||m[1]!=97||m[2]!=115||m[3]!=109){D.push('magic:'+[...m.slice(0,4)].map(x=>x.toString(16)).join('.')+'/'+b.byteLength+'B');continue}const{instance}=await WebAssembly.instantiate(b);if(!instance.exports.demot_index){D.push('no-export');continue}wasmPick=(s,n)=>instance.exports.demot_index(s,n);$('wasm').textContent='Silnik: Rust/WASM (rizz.wasm, demot_index) + JS fallback';return}catch(e){D.push((e&&e.name||'err')+':'+String(e&&e.message||e).slice(0,60))}}$('wasm').textContent='Silnik: JS fallback (WASM niedostępny, losowanie działa dalej) [diag: '+D.join(' | ')+']'}loadWasm();
-$('rand').onclick=()=>{if(V.length){const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;i=wasmPick?wasmPick(seed,V.length):Math.floor(Math.random()*V.length);show()}};
+window.onWasm=()=>filt();
+$('rand').onclick=()=>{if(V.length){const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;i=W.shuffle_avoid(seed,V.length,i);show()}};
 $('season').onchange=()=>{i=0;filt()};$('q').oninput=()=>{i=0;filt()};
 $('share').onclick=()=>{const u=location.href;navigator.share?navigator.share({title:document.title,url:u}):navigator.clipboard&&navigator.clipboard.writeText(u)};
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='ArrowRight')move(1);if(e.key=='ArrowLeft')move(-1)});
 let tx=null;$('player').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-$('player').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)move(dx<0?1:-1);tx=null},{passive:true});
+$('player').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;const sd=W.swipe_dir(dx);if(sd)move(sd);tx=null},{passive:true});
 fetch('../../data/demots411.json').then(r=>r.json()).then(d=>{D=d;const s=new URLSearchParams(location.search).get('season');if(s)$('season').value=s;
 const want=location.hash.slice(1)||localStorage.rizz411;filt();const k=V.findIndex(x=>x.slug==want);if(k>=0){i=k;show()}});
 </script></main>

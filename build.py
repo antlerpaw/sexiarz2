@@ -33,6 +33,49 @@ canvas{max-width:100%;height:auto;background:#111;border:8px solid #c2183f;borde
 .scene{width:100%;max-width:760px;height:auto;border:4px solid #f2b134;border-radius:24px;background:#17030b}.ep{border-left:6px solid #c2183f;padding-left:14px;margin:14px 0}.wasm{color:#ffd6de;font-size:14px}.drum{font-size:96px;background:none;min-width:160px;min-height:160px;border-radius:50%}.drum:active{transform:scale(.94)}.bloom{font-size:34px;letter-spacing:4px;min-height:44px}@media(prefers-reduced-motion:reduce){.drum:active{transform:none}}.playlist{list-style:none;padding:0;text-align:left}.playlist li{margin:8px 0}.track{width:100%;text-align:left;background:#2b0714;border:2px solid #c2183f}.track.active{background:#c2183f;border-color:#f2b134}#viz{width:100%;border-width:4px}@media(max-width:600px){.face{font-size:76px}button{flex:1}header{position:static}nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}main{padding-top:24px}}"""
 w("style.css",CSS)
 cards=lambda items:"<div class=grid>"+"".join(f'<article class=card><h2>{t}</h2><p>{p}</p>{l}</article>' for t,p,l in items)+"</div>"
+
+# --- Shared Rust/WASM glue: W = WASM exports (pure logic), JS identical fallback ---
+# JS keeps only DOM/WebAudio/localStorage. Loader: plain then ?v=7 cache reload,
+# magic-byte check, diag codes in engine line, honest fallback (phone root-cause hunt).
+def wasm_glue(pre,engine_id,label):
+ return """<script>
+const F={demot_index:(s,n)=>n?((s^0x9e3779b9)>>>0)%n:0,radio_pick:(s,n)=>n?((s^0x85ebca6b)>>>0)%n:0,
+shuffle_avoid:(s,n,c)=>n<=1?0:(((s^0x85ebca6b)>>>0)%n==c?(((s^0x85ebca6b)>>>0)%n+1)%n:((s^0x85ebca6b)>>>0)%n),
+wrap_index:(c,d,n)=>n?((c+d)%n+n)%n:0,clamp_index:(c,n)=>n?Math.min(c,n-1):0,cycle_next:(c,n)=>n?(c+1)%n:0,
+swipe_dir:dx=>dx>40?-1:dx<-40?1:0,progress_pct:(p,n)=>n?Math.floor(p*100/n):0,
+demot_match:(s,w,ok)=>(!w||s==w)&&ok?1:0,kind_match:(f,k)=>!f||f==k?1:0,
+stamp_add:(m,i)=>m|(1<<i),stamp_has:(m,i)=>(m>>i)&1,stamp_count:m=>{let c=0;while(m){c+=m&1;m>>>=1}return c},
+tier_code:n=>n>=13?3:n>=7?2:n>=3?1:0,plural_code:n=>n==1?0:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?1:2),
+face_code:h=>h>=8?3:h>=4?2:h>=1?1:0,bloom_count:h=>Math.min(h,12),remaining:(h,g)=>Math.max(0,g-h),
+cloud_phase:n=>n>=10?3:n>=7?2:n>=4?1:0,cloud_done:n=>n>=10?1:0,hold_active:(a,b)=>a>=b?1:0,
+viz_bar:(t,n,p)=>p?30+Math.abs(Math.sin(t/280+n))*(90+((n*37)%50)):18+((n*13)%22),viz_is_gold:n=>n%3?0:1,
+elapsed_pct:(now,st,d)=>d?Math.min(100,Math.floor(Math.max(0,now-st)*100/d)):0,
+drum_voice:c=>({107:1,115:2,104:4,79:12,116:16,84:48}[c]||0),tom_freq:(st,b)=>[196,165,131,98][Math.floor(st/16)%4]*(b?1.5:1),
+root_index:st=>Math.floor(st/16)%4,step_time_ms:(st,ms)=>st*ms,track_dur_ms:(n,ms)=>n*ms,vol_gain_milli:(v,d)=>d?v*1000/d:0,
+xm_row_dur_ms:(t,b)=>b?t*2500/b:0,xm_rate_milli:(n,r,f)=>1000*Math.pow(2,(n-49+r+f/128)/12),
+xm_gain_milli:(c,v)=>c*v*2400/4096,xm_vol_column:v=>v>=16&&v<=80?v-16:-1,xm_break_row:f=>(f>>4)*10+(f&15),
+xm_is_note_off:n=>n==97?1:0,xm_loop_on:t=>t&3?1:0,fit_scale_milli:(w,h,mw,mh)=>w&&h?Math.min(mw*1000/w,mh*1000/h):0,
+center_offset:(c,sc)=>(c-sc)/2,search:(h,n)=>!n||h.includes(n)?1:0};
+let W=F,wasmOk=false;
+async function loadWasm(){const D=[];if(typeof WebAssembly=='undefined')D.push('no-wasm-api');
+else for(const u of['PRErizz.wasm','PRErizz.wasm?v=7']){try{
+const r=await fetch(u,u.includes('?')?{cache:'reload'}:undefined);
+if(!r.ok){D.push((u.includes('?')?'v7':'plain')+':http'+r.status);continue}
+const b=await r.arrayBuffer(),m=new Uint8Array(b);
+if(b.byteLength<8||m[0]||m[1]!=97||m[2]!=115||m[3]!=109){D.push('magic:'+[...m.slice(0,4)].map(x=>x.toString(16)).join('.')+'/'+b.byteLength+'B');continue}
+const{instance}=await WebAssembly.instantiate(b),x=instance.exports;
+if(!x.wrap_index||!x.search_match||!x.buf_ptr){D.push('no-export');continue}
+const enc=new TextEncoder();
+W=Object.assign({},F,x,{search:(h,n)=>{const hb=enc.encode(h),nb=enc.encode(n);
+if(hb.length+nb.length>x.buf_cap())return F.search(h,n);
+const mem=new Uint8Array(x.memory.buffer);mem.set(hb,x.buf_ptr());mem.set(nb,x.buf_ptr()+hb.length);
+return x.search_match(hb.length,nb.length)}});
+wasmOk=true;document.getElementById('EID').textContent='LABEL: Rust/WASM (47 eksportów, cała czysta logika) + JS fallback';
+if(window.onWasm)onWasm();return}catch(e){D.push((e&&e.name||'err')+':'+String(e&&e.message||e).slice(0,60))}}
+document.getElementById('EID').textContent='LABEL: JS fallback (WASM niedostępny, wszystko działa dalej) [diag: '+D.join(' | ')+']'}
+loadWasm();
+</script>""".replace('PRE',pre).replace('EID',engine_id).replace('LABEL',label)
+
 PAGES={}
 PAGES["index.html"]=("Sexiarz2 - epicki humor, demoty, seriale i Sex Radio","Sexiarz2 Eryksiu i Antler & Paw: demotplayer 411 demotów z progressem, resume i podpisami, filmy, narzędzia, Pawverse, maximal roses.",
 f'''<section class=hero><div class=rose aria-hidden=true>🌹🌹🥁🌹🌹</div><h1>RIZZRYWKA<br>EPICKA</h1><p>Demoty, absurdalne produkcje, SEO jak scenografia i perkusja jak wyznanie. Struktura znana, wykonanie lepsze: osobne strony, wyszukiwarka, resume, podpisy tekstowe, zero bloatu.</p><p><a href="rizzrywka/demotplayer/"><button>▶ Demotplayer 411</button></a> <a href="rizzrywka/"><button>Hub Rizzrywki</button></a></p></section>
@@ -47,26 +90,26 @@ PLAYER='''<h1>Demotplayer 411 🥁🌹</h1>
 <div class=row><button id=prev aria-label="Poprzedni demot">← Wstecz</button><button id=rand>Losuj</button><button id=next aria-label="Następny demot">Dalej →</button></div>
 <p class=wasm id=wasm>Silnik: JS fallback (Rust/WASM ładuje się…)</p><p><a id=permalink href="#">Permalink tego demota</a> · strzałki klawiatury · swipe na telefonie</p></div>
 <noscript><p>Player wymaga JS; katalog: <a href="../../data/demots411.json">demots411.json</a></p></noscript>
-<script>
+WASMGLUE_PLAYER<script>
 let D=[],V=[],i=0;const $=id=>document.getElementById(id);
-function filt(){const s=+$('season').value,q=$('q').value.toLowerCase();V=D.filter(d=>(!s||d.season==s)&&(!q||(d.title+' '+d.punch).toLowerCase().includes(q)));i=Math.min(i,Math.max(0,V.length-1));show()}
+function filt(){const s=+$('season').value,q=$('q').value.toLowerCase();V=D.filter(d=>W.demot_match(d.season,s,W.search((d.title+' '+d.punch).toLowerCase(),q)));i=W.clamp_index(i,V.length);show()}
 function show(){if(!V.length){$('cap').textContent='Brak wyników';$('punch').textContent='Zmień szukanie, róże poczekają.';$('count').textContent='0 / 0';return}
 const d=V[i];$('face').textContent=d.icon;$('cap').textContent=d.title;$('punch').textContent=d.punch;
-$('prog').max=V.length;$('prog').value=i+1;$('count').textContent=(i+1)+' / '+V.length+' · sezon '+d.season+' · #'+d.n+' / 411';
+$('prog').max=V.length;$('prog').value=W.progress_value?W.progress_value(i):i+1;$('count').textContent=(i+1)+' / '+V.length+' · sezon '+d.season+' · #'+d.n+' / 411';
 $('permalink').href='../demot/'+d.slug+'/';localStorage.rizz411=d.slug;history.replaceState(null,'','#'+d.slug)}
-function move(x){if(V.length){i=(i+x+V.length)%V.length;show()}}
+function move(x){if(V.length){i=W.wrap_index(i,x,V.length);show()}}
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
-let wasmPick=null;
-async function loadWasm(){const D=[];if(typeof WebAssembly=='undefined')D.push('no-wasm-api');else for(const u of['../../rizz.wasm','../../rizz.wasm?v=6']){try{const r=await fetch(u,u.includes('?')?{cache:'reload'}:undefined);if(!r.ok){D.push((u.includes('?')?'v6':'plain')+':http'+r.status);continue}const b=await r.arrayBuffer(),m=new Uint8Array(b);if(b.byteLength<8||m[0]||m[1]!=97||m[2]!=115||m[3]!=109){D.push('magic:'+[...m.slice(0,4)].map(x=>x.toString(16)).join('.')+'/'+b.byteLength+'B');continue}const{instance}=await WebAssembly.instantiate(b);if(!instance.exports.demot_index){D.push('no-export');continue}wasmPick=(s,n)=>instance.exports.demot_index(s,n);$('wasm').textContent='Silnik: Rust/WASM (rizz.wasm, demot_index) + JS fallback';return}catch(e){D.push((e&&e.name||'err')+':'+String(e&&e.message||e).slice(0,60))}}$('wasm').textContent='Silnik: JS fallback (WASM niedostępny, losowanie działa dalej) [diag: '+D.join(' | ')+']'}loadWasm();
-$('rand').onclick=()=>{if(V.length){const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;i=wasmPick?wasmPick(seed,V.length):Math.floor(Math.random()*V.length);show()}};
+window.onWasm=()=>filt();
+$('rand').onclick=()=>{if(V.length){const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;i=W.shuffle_avoid(seed,V.length,i);show()}};
 $('season').onchange=()=>{i=0;filt()};$('q').oninput=()=>{i=0;filt()};
 $('share').onclick=()=>{const u=location.href;navigator.share?navigator.share({title:document.title,url:u}):navigator.clipboard&&navigator.clipboard.writeText(u)};
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='ArrowRight')move(1);if(e.key=='ArrowLeft')move(-1)});
 let tx=null;$('player').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-$('player').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)move(dx<0?1:-1);tx=null},{passive:true});
+$('player').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;const sd=W.swipe_dir(dx);if(sd)move(sd);tx=null},{passive:true});
 fetch('../../data/demots411.json').then(r=>r.json()).then(d=>{D=d;const s=new URLSearchParams(location.search).get('season');if(s)$('season').value=s;
 const want=location.hash.slice(1)||localStorage.rizz411;filt();const k=V.findIndex(x=>x.slug==want);if(k>=0){i=k;show()}});
 </script>'''
+PLAYER=PLAYER.replace('WASMGLUE_PLAYER',wasm_glue('../../','wasm','Silnik'))
 PAGES["rizzrywka/demotplayer/index.html"]=("Demotplayer 411 - progress, resume, search | Rizzrywka","Demotplayer Eryksiu: 411 demotów (137+274), progress, resume, losowanie, szukanie po tytule, klawiatura i swipe.",PLAYER)
 
 def svg_scene(kind,title):
@@ -113,14 +156,15 @@ TOOLS='''<h1>Narzędzia 🛠🌹</h1>
 <button id=drawk>Napraw złotem</button><a id=dl download="kintsugi-demot.png"><button type=button>Eksport PNG</button></a></div>
 <canvas id=kc width=900 height=700 role=img aria-label="Podgląd naprawionego demota ze złotą rysą"></canvas></section>
 '''+cards([("Format Lab","Werdykt Werbla, Wyznanie zza Perkusji, Pojedynek Poroże vs Łapa, Lista Hańby i Chwały, Instrukcja Przetrwania. Każdy szablon: setup/punchline, transcript, alt text, moderacja przed publish.",'<button id=formatbtn>Losuj szablon</button><p id=formatout aria-live=polite></p>'),("Generator rizzu","Twoje oczy jak title tag, nie mogę przestać klikać.",'<button id=rizzbtn>Generuj rizz</button><p id=rizzout aria-live=polite></p>'),("Stamp sitemap","Każdy żart pieczątka, każda pieczątka następny feeling.",'<a href="../sitemap.xml">Otwórz sitemap.xml (429 URL)</a><p id=sitemapstamp aria-live=polite></p>')])+'''
-<script>
+<p class=wasm id=wasmtools>Silnik narzędzi: JS fallback (Rust/WASM ładuje się…)</p>
+WASMGLUE_TOOLS<script>
 const $=id=>document.getElementById(id);let ct=null,n=0,holdUntil=0;
 function stampShow(){$('stamp').textContent=localStorage.cloudStamp?'🍩 bumpy sata andagi stamp zdobyty (resume: tak, nadal nic nie robisz świetnie)':''}
 stampShow();
 $('cloudstart').onclick=()=>{clearInterval(ct);n=0;$('cloudprog').value=0;$('cloudtxt').textContent='czekasz...';
 ct=setInterval(()=>{n++;$('cloudprog').value=n;
-if(Date.now()>=holdUntil)$('cloudtxt').textContent=n<4?'czekasz...':n<7?'nadal czekasz. epicko.':n<10?'nic się nie wydarzyło.':'gratulacje. to był żart. bumpy sata andagi stamp 🍩';
-if(n>=10){clearInterval(ct);ct=null;localStorage.cloudStamp='1';stampShow()}},1000)};
+if(W.hold_active(Date.now(),holdUntil))$('cloudtxt').textContent=['czekasz...','nadal czekasz. epicko.','nic się nie wydarzyło.','gratulacje. to był żart. bumpy sata andagi stamp 🍩'][W.cloud_phase(n)];
+if(W.cloud_done(n)){clearInterval(ct);ct=null;localStorage.cloudStamp='1';stampShow()}},1000)};
 $('cloudtap').onclick=()=>{const f=$('cloudface');f.classList.remove('wobble');void f.offsetWidth;f.classList.add('wobble');
 if(ct){holdUntil=Date.now()+1000;$('cloudtxt').textContent='ojej. chmura zauważyła'}};
 function drawK(){const c=$('kc'),x=c.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,900,700);
@@ -130,16 +174,17 @@ x.strokeStyle='#ffd97a';x.lineWidth=3;x.beginPath();x.moveTo(360,260);x.lineTo(5
 x.fillStyle='#fff3e0';x.font='bold 54px system-ui';x.textAlign='center';
 x.fillText($('capin').value||'KINTSUGI RIZZ',450,665);$('dl').href=c.toDataURL('image/png')};
 const f=$('up').files[0];
-if(f){const im=new Image();im.onload=()=>{const r=Math.min(740/im.width,520/im.height);
-x.drawImage(im,(900-im.width*r)/2,40,im.width*r,im.height*r);URL.revokeObjectURL(im.src);done()};
+if(f){const im=new Image();im.onload=()=>{const r=W.fit_scale_milli(im.width,im.height,740,520)/1000;
+x.drawImage(im,W.center_offset(900,im.width*r),40,im.width*r,im.height*r);URL.revokeObjectURL(im.src);done()};
 im.src=URL.createObjectURL(f)}else{x.font='160px system-ui';x.textAlign='center';x.fillText('🌹',450,360);done()}}
 $('drawk').onclick=drawK;$('capin').oninput=drawK;drawK();
 const FMT=['Werdykt Werbla','Wyznanie zza Perkusji','Pojedynek Poroże vs Łapa','Lista Hańby i Chwały','Instrukcja Przetrwania'];let fi=0;
-$('formatbtn').onclick=()=>{$('formatout').textContent=FMT[fi++%FMT.length]+': setup / punchline / transcript / alt text'};
+$('formatbtn').onclick=()=>{$('formatout').textContent=FMT[fi]+': setup / punchline / transcript / alt text';fi=W.cycle_next(fi,FMT.length)};
 const RIZZ=['Twoje oczy jak title tag, nie mogę przestać klikać.','Jesteś canonicalem mojego serca, zero duplikatów.','Twój uśmiech ma lepszy CTR niż demotplayer.','Róże kwitną, a ja dalej nie mam fail state przy tobie.'];let ri=0;
-$('rizzbtn').onclick=()=>{$('rizzout').textContent=RIZZ[ri++%RIZZ.length]};
+$('rizzbtn').onclick=()=>{$('rizzout').textContent=RIZZ[ri];ri=W.cycle_next(ri,RIZZ.length)};
 $('sitemapstamp').textContent=localStorage.cloudStamp?'🍩 bumpy sata andagi stamp: zdobyty':'🍩 bumpy sata andagi stamp: jeszcze nie, ukończ Przerwę na chmurę';
 </script>'''
+TOOLS=TOOLS.replace('WASMGLUE_TOOLS',wasm_glue('../','wasmtools','Silnik narzędzi'))
 PAGES["narzedzia/index.html"]=("Narzędzia - Cloud Intermission, Kintsugi, Format Lab","Narzędzia Rizzrywki: Przerwa na chmurę (10s, stamp, resume), Kintsugi Demot Repair (upload, złota rysa, PNG), Format Lab 5 szablonów.",TOOLS)
 PAGES["posts/index.html"]=("Posts - Rózoziomki piszą","Posty Rizzrywki Eryksiu: SEO, visual kei, swarm i proof.",
 "<h1>Posts 🌹</h1>"+cards([("Search Engines Catalogue Feelings, Humans Collect Them","Rose Drum Radio, odcinek w przygotowaniu. Publikacja po akceptacji.",'<a href="../pawverse/">Rose Drum district</a>'),("Proof nie claims","Jak mierzymy page weight, checksum i canonical, zamiast ogłaszać sukces.",'<a href="../proof.json">proof.json (receipts)</a>'),("411 demotów, zero bloatu","Sezon 1: 137, sezon 2: 274. Player z resume i search.",'<a href="../rizzrywka/demotplayer/">Demotplayer 411</a>')]))
@@ -160,19 +205,21 @@ PAGES["pawverse/index.html"]=("Pawverse - Rose Drum district i profil Eryksiu","
 <p id=lockertxt aria-live=polite></p>
 <p><a href="../narzedzia/#cloud">Przerwa na chmurę (bumpy sata andagi stamp)</a> · <a href="../posts/">Rose Drum Radio / Posts</a> · <a href="../sitemap.xml">Sitemap of Feelings</a></p></section>
 <p><a href="https://antlerpaw.github.io/pawverse/">ENTER PAWVERSE</a> · <a href="../pawverse-profile.json">profil JSON</a> · <a href="../eryksiu/">strona Eryksiu</a></p>
-<script>
+<p class=wasm id=wasmpaw>Silnik districtu: JS fallback (Rust/WASM ładuje się…)</p>
+WASMGLUE_PAW<script>
 const $=id=>document.getElementById(id);let hits=+localStorage.roseDrumHits||0;
 const FACES=['😤','🙂','😊','🤩'];
-function drumShow(){$('bloom').textContent='🌹'.repeat(Math.min(hits,12));
-$('drumface').textContent=FACES[hits>=8?3:hits>=4?2:hits>=1?1:0];
-const u=x=>x==1?'uderzenie':(x%10>=2&&x%10<=4&&!(x%100>=12&&x%100<=14)?'uderzenia':'uderzeń');$('drumcount').textContent=hits+' '+u(hits)+' / 8 do stampa';
-$('lockertxt').textContent=(localStorage.cloudStamp?'🍩 bumpy sata andagi stamp: zdobyty. ':'🍩 bumpy sata andagi stamp: brak. ')+(hits>=8?'🌹 Rose Drum stamp: wylądował w lockerze.':'🌹 Rose Drum stamp: '+(8-hits)+' '+u(8-hits)+' do wylądowania.')}
+function drumShow(){$('bloom').textContent='🌹'.repeat(W.bloom_count(hits));
+$('drumface').textContent=FACES[W.face_code(hits)];
+const u=x=>['uderzenie','uderzenia','uderzeń'][W.plural_code(x)];$('drumcount').textContent=hits+' '+u(hits)+' / 8 do stampa';
+$('lockertxt').textContent=(localStorage.cloudStamp?'🍩 bumpy sata andagi stamp: zdobyty. ':'🍩 bumpy sata andagi stamp: brak. ')+(hits>=8?'🌹 Rose Drum stamp: wylądował w lockerze.':'🌹 Rose Drum stamp: '+W.remaining(hits,8)+' '+u(W.remaining(hits,8))+' do wylądowania.')}
 $('drum').onclick=()=>{hits++;localStorage.roseDrumHits=hits;
 const f=$('drumface');f.classList.remove('wobble');void f.offsetWidth;f.classList.add('wobble');
 $('drumtxt').textContent=hits>=8?'stamp wylądował. róże kwitną, locker dumny.':'bum. róża kwitnie ('+hits+'/8)';
 drumShow()};
 drumShow();
 </script>''')
+PAGES["pawverse/index.html"]=(PAGES["pawverse/index.html"][0],PAGES["pawverse/index.html"][1],PAGES["pawverse/index.html"][2].replace('WASMGLUE_PAW',wasm_glue('../','wasmpaw','Silnik districtu')))
 PAGES["eryksiu/index.html"]=("Eryksiu 🌹 - róże, perkusja, SEO","Eryksiu: maximal roses, early teased red visual kei, Rose Drum, Rizzrywka, Antler & Paw Labs.",
 "<h1>Eryksiu 🌹🥁</h1><p>Maximal roses, visual kei, perkusja. Buduję Rizzrywkę, Rose Drum i Rose Drum Radio. Proof nie claims.</p><p><a href='https://github.com/eryksiu'>github.com/eryksiu</a> · <a href='../rizzrywka/demotplayer/'>demotplayer 411</a></p>")
 
@@ -210,7 +257,7 @@ RADIO=r"""<section class=hero><div class=rose aria-hidden=true>🌹🥁📻🥁�
 <p>Koncept: dosłuchaj utwór do końca = stamp w Music Passie. Tiery: <strong>3 stampy Rose Listener 🌹 · 7 Swarm DJ 🥁 · 13 Sex Radio Legend 📻</strong>. Dziś stampy są <strong>lokalne</strong> (localStorage tej przeglądarki, uczciwie oznaczone, zero fake XP i zero konta). Docelowo Pawverse: stamp potwierdzony przez API verified results (run-id, anti-cheat, zgoda użytkownika) i kosmetyka w Rose Drum district, po głosowaniu DAO i akceptacji ownerów. Music Pass z paw-rhythm (pass-songs.js) to pierwowzór: utwory passowe grają już w tym radiu.</p>
 <h2>Credits / rights</h2>
 <p><strong>Eryksiu original tracks: credit Eryksiu 🌹🥁.</strong> Antler &amp; Paw Labs DAO. paw-rhythm MIT z atrybucją w playliście JSON. bedwars i XM hotlink bez rehostu, XM credit pedał (pedalator tracker). Żadnego wholesale importu audio, żadnego autoplay, moderacja i proof przed claims.</p>
-<script>
+WASMGLUE_RADIO<script>
 const T=[
 {id:"eryksiu-rose-double-kick",t:"Rose Double Kick",p:"Eryksiu original drum synth",k:"drum",bpm:"172bpm",step:87,c:"original Eryksiu, visual kei drummer style, WAV download w inventory",kick:"k.k.k.kk.k.k.kkkk.k.k.kk.k.k.kkkk.k.k.kk.k.k.kkkkkkkkkkkkkkkk...",snare:"....s.......s.......s.......s.......s.......s.......s.......s...",hat:"h.h.h.hOh.h.h.h.h.h.h.hOh.h.h.h.h.h.h.hOh.h.h.h.hOhOhOhOhOhOhOhh",tom:"........................................................ttttTTTT",roots:[73.42, 58.27, 87.31, 65.41]},
 {id:"eryksiu-teased-red-tom-fill",t:"Teased Red Tom Fill",p:"Eryksiu original drum synth",k:"drum",bpm:"150bpm",step:100,c:"original Eryksiu, visual kei drummer style, WAV download w inventory",kick:"k.....k.k.......k.....k...k.....k.....k.k.......k.k...k.k.k.k.k.",snare:"....s.......s.......s.......s.......s.......s.......s.......s...",hat:"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",tom:"..............t...............tt..............ttt....ttttTTTTtt.",roots:[82.41, 65.41, 98, 73.42]},
@@ -225,29 +272,29 @@ const T=[
 {id:"paw-practice",t:"Paw Rhythm Practice",p:"paw-rhythm builtin synth",k:"synth",bpm:"120bpm",step:250,w:"sine",c:"audio.js MIT",m:[523.25,0,659.25,0,783.99,0,659.25,0,587.33,0,659.25,0,523.25,0,0,0]},
 {id:"paw-hard",t:"Paw Rhythm Hard",p:"paw-rhythm builtin synth",k:"synth",bpm:"120bpm",step:250,w:"triangle",c:"audio.js MIT",m:[659.25,783.99,880,783.99,659.25,587.33,659.25,783.99,1046.5,880,783.99,659.25,587.33,659.25,523.25,587.33]},
 {id:"chmura-xm",t:"Chmura nad Sata Andagi (XM gra!)",p:"templeos-paw tracker, pedalator tracker",k:"xm",bpm:"120bpm XM 7ch",u:"https://raw.githubusercontent.com/antlerpaw/templeos-paw/main/play/chmura-nad-sata-andagi.xm",c:"credit pedał, hotlink fetch, player XM Eryksiu"}];
-let i=0,audio=null,ctx=null,gain=null,timers=[],raf=null,playing=false,loopOn=false,filter="all",wasmPick=null,startAt=0,dur=0;
+let i=0,audio=null,ctx=null,gain=null,timers=[],raf=null,playing=false,loopOn=false,filter=0,startAt=0,dur=0;const KIND={drum:1,ogg:2,synth:3,xm:4};
 const $=id=>document.getElementById(id);
 if(localStorage.sexRadioVol)$('vol').value=localStorage.sexRadioVol;
 const want=location.hash.slice(1)||localStorage.sexRadioTrack;const wi=T.findIndex(x=>x.id==want);if(wi>=0)i=wi;
-async function loadWasm(){const D=[];if(typeof WebAssembly=='undefined')D.push('no-wasm-api');else for(const u of['../rizz.wasm','../rizz.wasm?v=6']){try{const r=await fetch(u,u.includes('?')?{cache:'reload'}:undefined);if(!r.ok){D.push((u.includes('?')?'v6':'plain')+':http'+r.status);continue}const b=await r.arrayBuffer(),m=new Uint8Array(b);if(b.byteLength<8||m[0]||m[1]!=97||m[2]!=115||m[3]!=109){D.push('magic:'+[...m.slice(0,4)].map(x=>x.toString(16)).join('.')+'/'+b.byteLength+'B');continue}const{instance}=await WebAssembly.instantiate(b);if(!instance.exports.radio_pick){D.push('no-export');continue}wasmPick=(s,n)=>instance.exports.radio_pick(s,n);$('engine').textContent='Silnik shuffle: Rust/WASM radio_pick + JS fallback. PawLang: paw/radio-check.paw pilnuje playlisty.';return}catch(e){D.push((e&&e.name||'err')+':'+String(e&&e.message||e).slice(0,60))}}$('engine').textContent='Silnik shuffle: JS fallback (WASM niedostępny, shuffle działa dalej) [diag: '+D.join(' | ')+']'}loadWasm();
-function render(){const q=$('q').value.toLowerCase();$('list').innerHTML='';
-T.forEach((x,j)=>{if(filter!="all"&&x.k!=filter)return;if(q&&!(x.t+' '+x.p).toLowerCase().includes(q))return;
+window.onWasm=()=>{render();renderPass()};
+function passMask(){let p={};try{p=JSON.parse(localStorage.sexRadioPass||'{}')}catch(e){}let m=0;T.forEach((x,j)=>{if(p[x.id])m=W.stamp_add(m,j)});return m}
+function render(){const q=$('q').value.toLowerCase();$('list').innerHTML='';const pm=passMask();
+T.forEach((x,j)=>{if(!W.kind_match(filter,KIND[x.k]))return;if(!W.search((x.t+' '+x.p).toLowerCase(),q))return;
 const li=document.createElement('li');const b=document.createElement('button');b.className='track'+(j==i?' active':'');
-let pass={};try{pass=JSON.parse(localStorage.sexRadioPass||'{}')}catch(e){}
-b.textContent=(j==i&&playing?'▶ ':'')+(pass[x.id]?'🎟️ ':'')+x.t+' · '+x.p+' · '+x.bpm;b.setAttribute('aria-label','Graj '+x.t);
+b.textContent=(j==i&&playing?'▶ ':'')+(W.stamp_has(pm,j)?'🎟️ ':'')+x.t+' · '+x.p+' · '+x.bpm;b.setAttribute('aria-label','Graj '+x.t);
 b.onclick=()=>{i=j;play()};li.appendChild(b);$('list').appendChild(li)});
 if(!$('list').children.length)$('list').innerHTML='<li>Brak wyników, róże poczekają 🌹</li>'}
 function viz(){const c=$('viz'),g=c.getContext('2d');const draw=t=>{g.fillStyle='#17030b';g.fillRect(0,0,720,180);
-for(let n=0;n<36;n++){const h=playing?30+Math.abs(Math.sin(t/280+n))*(90+((n*37)%50)):18+((n*13)%22);
-g.fillStyle=n%3?'#c2183f':'#f2b134';g.fillRect(12+n*19,170-h,13,h);g.beginPath();g.arc(18+n*19,164-h,8,0,7);g.fillStyle='#ff4d6d';g.fill()}
-if(playing&&dur)$('rprog').value=Math.min(100,(performance.now()-startAt)/dur*100);
+for(let n=0;n<36;n++){const h=W.viz_bar(Math.floor(t),n,playing?1:0);
+g.fillStyle=W.viz_is_gold(n)?'#f2b134':'#c2183f';g.fillRect(12+n*19,170-h,13,h);g.beginPath();g.arc(18+n*19,164-h,8,0,7);g.fillStyle='#ff4d6d';g.fill()}
+if(playing&&dur)$('rprog').value=W.elapsed_pct(Math.floor(performance.now()),Math.floor(startAt),Math.floor(dur));
 raf=requestAnimationFrame(draw)};cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
 function stop(keep){timers.forEach(clearTimeout);timers=[];if(audio){audio.pause();audio=null}
 if(ctx){ctx.close();ctx=null;gain=null}playing=false;if(!keep){$('now').textContent='Stop. Wybierz utwór 🌹';$('rprog').value=0}render();viz()}
-function advance(){if(loopOn){play();return}i=(i+1)%T.length;play()}
+function advance(){if(loopOn){play();return}i=W.cycle_next(i,T.length);play()}
 function stamp(id){try{const p=JSON.parse(localStorage.sexRadioPass||'{}');p[id]=(p[id]||0)+1;localStorage.sexRadioPass=JSON.stringify(p)}catch(e){}renderPass()}
-function renderPass(){let p={};try{p=JSON.parse(localStorage.sexRadioPass||'{}')}catch(e){}const n=T.filter(x=>p[x.id]).length;
-const tier=n>=13?'Sex Radio Legend 📻':n>=7?'Swarm DJ 🥁':n>=3?'Rose Listener 🌹':'zbieraj stampy';
+function renderPass(){const n=W.stamp_count(passMask());
+const tier=['zbieraj stampy','Rose Listener 🌹','Swarm DJ 🥁','Sex Radio Legend 📻'][W.tier_code(n)];
 $('pass').textContent='Music Pass: '+n+'/13 stampów (lokalne, localStorage, zero fake XP) - tier: '+tier+'. Dosłuchaj utwór do końca, żeby zdobyć stamp.'}
 function finish(x){stamp(x.id);advance()}
 
@@ -308,30 +355,30 @@ while(pos<m.order.length&&guard++<256){
 const pat=m.patterns[m.order[pos]];if(!pat)break;
 let jumpTo=-1,breakRow=-1;
 for(let r=0;r<pat.rows;r++){
-const rowDur=tempo*2.5/bpm;
+const rowDur=W.xm_row_dur_ms(tempo,bpm)/1000;
 for(let c=0;c<m.channels;c++){const cell=pat.cells[r][c],ch=chan[c];
 if(cell.inst)ch.inst=cell.inst;
-if(cell.vol>=0x10&&cell.vol<=0x50)ch.vol=cell.vol-0x10;
-if(cell.note===97)stopChan(ch,t);
+const vc=W.xm_vol_column(cell.vol);if(vc>=0)ch.vol=vc;
+if(W.xm_is_note_off(cell.note))stopChan(ch,t);
 else if(cell.note>0&&cell.note<97&&ch.inst>0){
 const inst=m.insts[ch.inst-1];
 if(inst&&inst.samples.length){const si=Math.min(inst.map[cell.note-1]||0,inst.samples.length-1);
 const smp=inst.samples[si];stopChan(ch,t);
 const src=myCtx.createBufferSource();src.buffer=buffers[ch.inst-1][si];
-src.playbackRate.value=Math.pow(2,(cell.note-49+smp.rel+smp.ft/128)/12);
-if(smp.type&3){src.loop=true;src.loopStart=smp.loop/44100;
+src.playbackRate.value=W.xm_rate_milli(cell.note,smp.rel,smp.ft)/1000;
+if(W.xm_loop_on(smp.type)){src.loop=true;src.loopStart=smp.loop/44100;
 src.loopEnd=(smp.loop+smp.loopLen)/44100}
 const g=myCtx.createGain();
-g.gain.value=(ch.vol/64)*(smp.vol/64)*2.4;
+g.gain.value=W.xm_gain_milli(ch.vol,smp.vol)/1000;
 src.connect(g);g.connect(gain);src.start(t);
-if(!(smp.type&3))src.stop(t+smp.data.length/44100/src.playbackRate.value+0.1);
+if(!W.xm_loop_on(smp.type))src.stop(t+smp.data.length/44100/src.playbackRate.value+0.1);
 ch.src=src;ch.g=g}}
-else if(cell.vol>=0x10&&cell.vol<=0x50&&ch.g&&ch.src){
+else if(vc>=0&&ch.g&&ch.src){
 const inst=m.insts[ch.inst-1];
 if(inst&&inst.samples.length)ch.g.gain.setValueAtTime(
-(ch.vol/64)*(inst.samples[0].vol/64)*2.4,t)}
+W.xm_gain_milli(ch.vol,inst.samples[0].vol)/1000,t)}
 if(cell.fx===0x0f){if(cell.fxp<32)tempo=cell.fxp||tempo;else bpm=cell.fxp}
-if(cell.fx===0x0d)breakRow=(cell.fxp>>4)*10+(cell.fxp&15);
+if(cell.fx===0x0d)breakRow=W.xm_break_row(cell.fxp);
 if(cell.fx===0x0b)jumpTo=cell.fxp}
 t+=rowDur;
 if(breakRow>=0||jumpTo>=0)break}
@@ -347,43 +394,44 @@ viz()}
 function play(){stop(true);const x=T[i];localStorage.sexRadioTrack=x.id;history.replaceState(null,'','#'+x.id);
 playing=true;startAt=performance.now();$('now').textContent='▶ '+x.t+' ('+x.p+', '+x.bpm+') - '+x.c;render();
 if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:'Antler & Paw Labs',album:'Sex Radio'});
-navigator.mediaSession.setActionHandler('nexttrack',advance);navigator.mediaSession.setActionHandler('previoustrack',()=>{i=(i-1+T.length)%T.length;play()});
+navigator.mediaSession.setActionHandler('nexttrack',advance);navigator.mediaSession.setActionHandler('previoustrack',()=>{i=W.wrap_index(i,-1,T.length);play()});
 navigator.mediaSession.setActionHandler('pause',()=>stop())}
 if(x.k=='ogg'){audio=new Audio(x.u);audio.loop=loopOn;audio.volume=$('vol').value/100;dur=0;
 audio.ontimeupdate=()=>{if(audio.duration)$('rprog').value=audio.currentTime/audio.duration*100};
 audio.onended=()=>finish(x);audio.play().catch(()=>{$('now').textContent='OGG zablokowane przez przeglądarkę, kliknij Play jeszcze raz.';playing=false;render()});viz();return}
-ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=$('vol').value/300;gain.connect(ctx.destination);
+ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=W.vol_gain_milli(+$('vol').value,300)/1000;gain.connect(ctx.destination);
 if(x.k=='xm'){dur=64000;$('now').textContent='Ładuję XM hotlinkiem…';playXM(x);viz();return}
-if(x.k=='drum'){dur=128*x.step;const nb=ctx.createBuffer(1,ctx.sampleRate*.4,ctx.sampleRate),nd=nb.getChannelData(0);
+if(x.k=='drum'){dur=W.track_dur_ms(128,x.step);const nb=ctx.createBuffer(1,ctx.sampleRate*.4,ctx.sampleRate),nd=nb.getChannelData(0);
 for(let n=0;n<nd.length;n++)nd[n]=Math.random()*2-1;
 const env=(t,a,d)=>{const e=ctx.createGain();e.gain.setValueAtTime(a,t);e.gain.exponentialRampToValueAtTime(.01,t+d);e.connect(gain);return e};
 const tone=(t,f0,f1,d,a,type)=>{const o=ctx.createOscillator();o.type=type||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);o.connect(env(t,a,d));o.start(t);o.stop(t+d+.05)};
 const noise=(t,d,a,hp)=>{const src=ctx.createBufferSource();src.buffer=nb;const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=hp;src.connect(f);f.connect(env(t,a,d));src.start(t);src.stop(t+d+.05)};
-for(let s2=0;s2<128;s2++){const p=s2%64,t=ctx.currentTime+s2*x.step/1000;
-if(x.kick[p]=='k')tone(t,150,48,.22,.95);
-if(x.snare[p]=='s'){noise(t,.16,.55,1200);tone(t,190,150,.09,.3)}
-if(x.hat[p]!='.')noise(t,x.hat[p]=='O'?.35:.05,.2,7000);
-if(x.tom[p]!='.'){const tf=[196,165,131,98][Math.floor(p/16)%4]*(x.tom[p]=='T'?1.5:1);tone(t,tf,tf*.8,.3,.65)}
-if(s2%2==0)tone(t,x.roots[Math.floor(p/16)%4],x.roots[Math.floor(p/16)%4],x.step/520,.3,'sawtooth')}
+for(let s2=0;s2<128;s2++){const p=s2%64,t=ctx.currentTime+W.step_time_ms(s2,x.step)/1000;
+if(W.drum_voice(x.kick.charCodeAt(p))&1)tone(t,150,48,.22,.95);
+if(W.drum_voice(x.snare.charCodeAt(p))&2){noise(t,.16,.55,1200);tone(t,190,150,.09,.3)}
+const hv=W.drum_voice(x.hat.charCodeAt(p));if(hv&4)noise(t,hv&8?.35:.05,.2,7000);
+const tv=W.drum_voice(x.tom.charCodeAt(p));if(tv&16){const tf=W.tom_freq(p,tv&32?1:0);tone(t,tf,tf*.8,.3,.65)}
+if(s2%2==0){const rf=x.roots[W.root_index(p)];tone(t,rf,rf,x.step/520,.3,'sawtooth')}}
 timers.push(setTimeout(()=>finish(x),dur+300));viz();return}
-dur=x.m.length*x.step;
+dur=W.track_dur_ms(x.m.length,x.step);
 x.m.forEach((f,j)=>{if(!f)return;const o=ctx.createOscillator(),e=ctx.createGain();o.type=x.w;o.frequency.value=f;
-const t=ctx.currentTime+j*x.step/1000;e.gain.setValueAtTime(.9,t);e.gain.exponentialRampToValueAtTime(.01,t+x.step/900);
+const t=ctx.currentTime+W.step_time_ms(j,x.step)/1000;e.gain.setValueAtTime(.9,t);e.gain.exponentialRampToValueAtTime(.01,t+x.step/900);
 o.connect(e);e.connect(gain);o.start(t);o.stop(t+x.step/800)});
 timers.push(setTimeout(()=>finish(x),dur+300));viz()}
 $('play').onclick=play;$('stop').onclick=()=>stop();
-$('next').onclick=advance;$('prev').onclick=()=>{i=(i-1+T.length)%T.length;play()};
-$('shuffle').onclick=()=>{const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;let j=wasmPick?wasmPick(seed,13):Math.floor(Math.random()*13);i=j;play()};
+$('next').onclick=advance;$('prev').onclick=()=>{i=W.wrap_index(i,-1,T.length);play()};
+$('shuffle').onclick=()=>{const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;i=W.shuffle_avoid(seed,T.length,i);play()};
 $('loop').onclick=()=>{loopOn=!loopOn;$('loop').textContent='🔁 Loop: '+(loopOn?'on':'off');$('loop').setAttribute('aria-pressed',loopOn);if(audio)audio.loop=loopOn};
-$('vol').oninput=()=>{localStorage.sexRadioVol=$('vol').value;if(audio)audio.volume=$('vol').value/100;if(gain)gain.gain.value=$('vol').value/300};
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+$('vol').oninput=()=>{localStorage.sexRadioVol=$('vol').value;if(audio)audio.volume=$('vol').value/100;if(gain)gain.gain.value=W.vol_gain_milli(+$('vol').value,300)/1000};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=KIND[b.dataset.f]||0;render()});
 $('q').oninput=render;
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;
 if(e.code=='Space'){e.preventDefault();playing?stop():play()}
-if(e.key=='ArrowRight')advance();if(e.key=='ArrowLeft'){i=(i-1+T.length)%T.length;play()}});
+if(e.key=='ArrowRight')advance();if(e.key=='ArrowLeft'){i=W.wrap_index(i,-1,T.length);play()}});
 render();viz();renderPass();
 </script>"""
 
+RADIO=RADIO.replace('WASMGLUE_RADIO',wasm_glue('../','engine','Silnik shuffle'))
 PAGES["radio/index.html"]=("Sex Radio - Antler & Paw code music, synth tracker OGG | Rizzrywka","Sex Radio Eryksiu: cała muzyka Antler & Paw w kodzie - bedwars OGG, paw-rhythm synth WebAudio Music Pass i builtin, templeos-paw XM tracker. Playlist 13 (3 własne Eryksiu), shuffle Rust/WASM, credits DAO, no autoplay.",RADIO)
 w("data/music-pass.json",json.dumps({"name":"Music Pass","status":"local stamps live, Pawverse verified = proposal DAO vote","tiers":{"3":"Rose Listener","7":"Swarm DJ","13":"Sex Radio Legend"},"tracks":13,"stamp_rule":"finish track naturally, localStorage sexRadioPass","verified_future":"Pawverse API verified results run-id anti-cheat consent, Rose Drum district cosmetics, no fake XP, no money without Lena+DAO","origin":"paw-rhythm pass-songs.js Music Pass"},ensure_ascii=False,indent=1)+"\n")
 w("data/radio-playlist.json",json.dumps({"name":"Sex Radio","tracks":13,"playable":13,"own_eryksiu":3,"link_only":0,"xm_playable":1,"music_pass":"local stamps localStorage, Pawverse verified proposal, no fake XP","sources":["Eryksiu original drum synth x3 WebAudio + WAV rust/src/bin/make-radio-wav.rs credit Eryksiu","bedwars sounds/menu.ogg+battle.ogg hotlink","paw-rhythm pass-songs.js MIT synth x3","paw-rhythm audio.js MIT builtin synth x4","templeos-paw chmura-nad-sata-andagi.xm playable original XM player Eryksiu, hotlink fetch, credit pedalator tracker"],"excluded":["templeos-paw 60 generated songs provenance unverified","12 WAV SFX pack","paw-rhythm 15 hitsound specs","snake rhythm modes mechanics no melody","vendored Converse sound"],"engine":"Rust/WASM radio_pick shuffle, JS fallback, PawLang paw/radio-check.paw"},ensure_ascii=False,indent=1)+"\n")
@@ -421,7 +469,7 @@ for idx,d in enumerate(demots):
 urls=[""]+[p.replace("index.html","") for p in PAGES if p!="index.html"]+[f"rizzrywka/watch/{s}/" for s,_,_ in WATCH]+[f"rizzrywka/demot/{d['slug']}/" for d in demots]
 w("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(f"<url><loc>{BASE}/{u}</loc></url>" for u in urls)+"\n</urlset>\n")
 w("robots.txt",f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-w("sw.js","const C='rizz-v6';const A=['./','rizzrywka/','rizzrywka/demotplayer/','radio/','rizz.wasm','style.css','data/demots411.json','manifest.webmanifest','pawverse/','narzedzia/'];addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.allSettled(A.map(u=>c.add(u)))).then(()=>skipWaiting())));addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>clients.claim())));addEventListener('fetch',e=>{if(e.request.method!='GET')return;const u=new URL(e.request.url);const nf=e.request.mode=='navigate'||u.pathname.endsWith('.wasm')||u.pathname.endsWith('/');e.respondWith(nf?fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(C).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||(e.request.mode=='navigate'?caches.match('./'):Response.error()))):caches.match(e.request).then(r=>r||fetch(e.request)))})\n")
+w("sw.js","const C='rizz-v7';const A=['./','rizzrywka/','rizzrywka/demotplayer/','radio/','rizz.wasm','style.css','data/demots411.json','manifest.webmanifest','pawverse/','narzedzia/'];addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.allSettled(A.map(u=>c.add(u)))).then(()=>skipWaiting())));addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>clients.claim())));addEventListener('fetch',e=>{if(e.request.method!='GET')return;const u=new URL(e.request.url);const nf=e.request.mode=='navigate'||u.pathname.endsWith('.wasm')||u.pathname.endsWith('/');e.respondWith(nf?fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(C).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||(e.request.mode=='navigate'?caches.match('./'):Response.error()))):caches.match(e.request).then(r=>r||fetch(e.request)))})\n")
 # proof: gzip page weight incl css+data amortised note, checksum over site files
 files=[]
 for dp,dn,fn in os.walk(ROOT):
@@ -434,14 +482,14 @@ for f in sorted(files):
 assets={}
 for f in files:
  ext=os.path.splitext(f)[1] or '(none)';a=assets.setdefault(ext,{"files":0,"bytes":0});a["files"]+=1;a["bytes"]+=os.path.getsize(os.path.join(ROOT,f))
-bundle={"files":len(files),"bytes":sum(os.path.getsize(os.path.join(ROOT,f)) for f in files),"by_ext":dict(sorted(assets.items())),"runtime":"static HTML + vanilla JS, zero dependencies, no build deps","tests":"python3 test.py","pwa":{"manifest":"manifest.webmanifest","icons":0,"icons_note":"honest: no icons yet, install prompt may not fire","service_worker":"sw.js rizz-v6","registered":True,"precache":["./","rizzrywka/","rizzrywka/demotplayer/","radio/","rizz.wasm","style.css","data/demots411.json","manifest.webmanifest","pawverse/","narzedzia/"],"offline_fallback":"cached home","offline_verified":"code+test only, real device unverified"}}
+bundle={"files":len(files),"bytes":sum(os.path.getsize(os.path.join(ROOT,f)) for f in files),"by_ext":dict(sorted(assets.items())),"runtime":"static HTML + vanilla JS, zero dependencies, no build deps","tests":"python3 test.py","pwa":{"manifest":"manifest.webmanifest","icons":0,"icons_note":"honest: no icons yet, install prompt may not fire","service_worker":"sw.js rizz-v7","registered":True,"precache":["./","rizzrywka/","rizzrywka/demotplayer/","radio/","rizz.wasm","style.css","data/demots411.json","manifest.webmanifest","pawverse/","narzedzia/"],"offline_fallback":"cached home","offline_verified":"code+test only, real device unverified"}}
 weights=sorted(len(gzip.compress(open(os.path.join(ROOT,p),'rb').read()))+len(gzip.compress(CSS.encode())) for p in PAGES)
 proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decision_refs":["#1866","#1867"],
 "canonical_urls":[BASE+"/","https://github.com/antlerpaw/sexiarz2"],"sitemap_url":BASE+"/sitemap.xml",
-"build":{"checksum_sha256":h.hexdigest(),"built_at":"2026-12-29","stack":["static HTML","Rust/WASM rizz.wasm 587B radio_pick","vanilla JS fallback no eval","PWA service worker","JSON data","hand-drawn SVG scenes"],"builder":"build.py (zero deps)"},
+"build":{"checksum_sha256":h.hexdigest(),"built_at":"2026-12-29","stack":["static HTML","Rust/WASM rizz.wasm 47 exports: search/filter/nav/stamps/tier/plural/face/cloud/viz/drum/XM-math/kintsugi, JS DOM glue + fallback","vanilla JS fallback no eval","PWA service worker","JSON data","hand-drawn SVG scenes"],"builder":"build.py (zero deps)"},
 "counts":{"demots":411,"season1":137,"season2":274,"watch_pages":len(WATCH),"main_pages":len(PAGES),"sitemap_urls":len(urls)},
 "page_weight":{"budget_kb":100,"measured_median_gzip_kb":round(weights[len(weights)//2]/1024,2),"measured_max_gzip_kb":round(weights[-1]/1024,2),"method":"gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"},
 "receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True},
-"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2026-12-29","version":10}
+"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2026-12-29","version":11}
 w("proof.json",json.dumps(proof,ensure_ascii=False,indent=1)+"\n")
 print("pages",len(PAGES),"watch",len(WATCH),"demots",len(demots),"sitemap",len(urls),"median_gzip_kb",proof["page_weight"]["measured_median_gzip_kb"],"max",proof["page_weight"]["measured_max_gzip_kb"],"checksum",h.hexdigest()[:16])

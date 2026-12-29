@@ -18,14 +18,51 @@
 <button id=drawk>Napraw złotem</button><a id=dl download="kintsugi-demot.png"><button type=button>Eksport PNG</button></a></div>
 <canvas id=kc width=900 height=700 role=img aria-label="Podgląd naprawionego demota ze złotą rysą"></canvas></section>
 <div class=grid><article class=card><h2>Format Lab</h2><p>Werdykt Werbla, Wyznanie zza Perkusji, Pojedynek Poroże vs Łapa, Lista Hańby i Chwały, Instrukcja Przetrwania. Każdy szablon: setup/punchline, transcript, alt text, moderacja przed publish.</p><button id=formatbtn>Losuj szablon</button><p id=formatout aria-live=polite></p></article><article class=card><h2>Generator rizzu</h2><p>Twoje oczy jak title tag, nie mogę przestać klikać.</p><button id=rizzbtn>Generuj rizz</button><p id=rizzout aria-live=polite></p></article><article class=card><h2>Stamp sitemap</h2><p>Każdy żart pieczątka, każda pieczątka następny feeling.</p><a href="../sitemap.xml">Otwórz sitemap.xml (429 URL)</a><p id=sitemapstamp aria-live=polite></p></article></div>
+<p class=wasm id=wasmtools>Silnik narzędzi: JS fallback (Rust/WASM ładuje się…)</p>
 <script>
+const F={demot_index:(s,n)=>n?((s^0x9e3779b9)>>>0)%n:0,radio_pick:(s,n)=>n?((s^0x85ebca6b)>>>0)%n:0,
+shuffle_avoid:(s,n,c)=>n<=1?0:(((s^0x85ebca6b)>>>0)%n==c?(((s^0x85ebca6b)>>>0)%n+1)%n:((s^0x85ebca6b)>>>0)%n),
+wrap_index:(c,d,n)=>n?((c+d)%n+n)%n:0,clamp_index:(c,n)=>n?Math.min(c,n-1):0,cycle_next:(c,n)=>n?(c+1)%n:0,
+swipe_dir:dx=>dx>40?-1:dx<-40?1:0,progress_pct:(p,n)=>n?Math.floor(p*100/n):0,
+demot_match:(s,w,ok)=>(!w||s==w)&&ok?1:0,kind_match:(f,k)=>!f||f==k?1:0,
+stamp_add:(m,i)=>m|(1<<i),stamp_has:(m,i)=>(m>>i)&1,stamp_count:m=>{let c=0;while(m){c+=m&1;m>>>=1}return c},
+tier_code:n=>n>=13?3:n>=7?2:n>=3?1:0,plural_code:n=>n==1?0:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?1:2),
+face_code:h=>h>=8?3:h>=4?2:h>=1?1:0,bloom_count:h=>Math.min(h,12),remaining:(h,g)=>Math.max(0,g-h),
+cloud_phase:n=>n>=10?3:n>=7?2:n>=4?1:0,cloud_done:n=>n>=10?1:0,hold_active:(a,b)=>a>=b?1:0,
+viz_bar:(t,n,p)=>p?30+Math.abs(Math.sin(t/280+n))*(90+((n*37)%50)):18+((n*13)%22),viz_is_gold:n=>n%3?0:1,
+elapsed_pct:(now,st,d)=>d?Math.min(100,Math.floor(Math.max(0,now-st)*100/d)):0,
+drum_voice:c=>({107:1,115:2,104:4,79:12,116:16,84:48}[c]||0),tom_freq:(st,b)=>[196,165,131,98][Math.floor(st/16)%4]*(b?1.5:1),
+root_index:st=>Math.floor(st/16)%4,step_time_ms:(st,ms)=>st*ms,track_dur_ms:(n,ms)=>n*ms,vol_gain_milli:(v,d)=>d?v*1000/d:0,
+xm_row_dur_ms:(t,b)=>b?t*2500/b:0,xm_rate_milli:(n,r,f)=>1000*Math.pow(2,(n-49+r+f/128)/12),
+xm_gain_milli:(c,v)=>c*v*2400/4096,xm_vol_column:v=>v>=16&&v<=80?v-16:-1,xm_break_row:f=>(f>>4)*10+(f&15),
+xm_is_note_off:n=>n==97?1:0,xm_loop_on:t=>t&3?1:0,fit_scale_milli:(w,h,mw,mh)=>w&&h?Math.min(mw*1000/w,mh*1000/h):0,
+center_offset:(c,sc)=>(c-sc)/2,search:(h,n)=>!n||h.includes(n)?1:0};
+let W=F,wasmOk=false;
+async function loadWasm(){const D=[];if(typeof WebAssembly=='undefined')D.push('no-wasm-api');
+else for(const u of['../rizz.wasm','../rizz.wasm?v=7']){try{
+const r=await fetch(u,u.includes('?')?{cache:'reload'}:undefined);
+if(!r.ok){D.push((u.includes('?')?'v7':'plain')+':http'+r.status);continue}
+const b=await r.arrayBuffer(),m=new Uint8Array(b);
+if(b.byteLength<8||m[0]||m[1]!=97||m[2]!=115||m[3]!=109){D.push('magic:'+[...m.slice(0,4)].map(x=>x.toString(16)).join('.')+'/'+b.byteLength+'B');continue}
+const{instance}=await WebAssembly.instantiate(b),x=instance.exports;
+if(!x.wrap_index||!x.search_match||!x.buf_ptr){D.push('no-export');continue}
+const enc=new TextEncoder();
+W=Object.assign({},F,x,{search:(h,n)=>{const hb=enc.encode(h),nb=enc.encode(n);
+if(hb.length+nb.length>x.buf_cap())return F.search(h,n);
+const mem=new Uint8Array(x.memory.buffer);mem.set(hb,x.buf_ptr());mem.set(nb,x.buf_ptr()+hb.length);
+return x.search_match(hb.length,nb.length)}});
+wasmOk=true;document.getElementById('wasmtools').textContent='Silnik narzędzi: Rust/WASM (47 eksportów, cała czysta logika) + JS fallback';
+if(window.onWasm)onWasm();return}catch(e){D.push((e&&e.name||'err')+':'+String(e&&e.message||e).slice(0,60))}}
+document.getElementById('wasmtools').textContent='Silnik narzędzi: JS fallback (WASM niedostępny, wszystko działa dalej) [diag: '+D.join(' | ')+']'}
+loadWasm();
+</script><script>
 const $=id=>document.getElementById(id);let ct=null,n=0,holdUntil=0;
 function stampShow(){$('stamp').textContent=localStorage.cloudStamp?'🍩 bumpy sata andagi stamp zdobyty (resume: tak, nadal nic nie robisz świetnie)':''}
 stampShow();
 $('cloudstart').onclick=()=>{clearInterval(ct);n=0;$('cloudprog').value=0;$('cloudtxt').textContent='czekasz...';
 ct=setInterval(()=>{n++;$('cloudprog').value=n;
-if(Date.now()>=holdUntil)$('cloudtxt').textContent=n<4?'czekasz...':n<7?'nadal czekasz. epicko.':n<10?'nic się nie wydarzyło.':'gratulacje. to był żart. bumpy sata andagi stamp 🍩';
-if(n>=10){clearInterval(ct);ct=null;localStorage.cloudStamp='1';stampShow()}},1000)};
+if(W.hold_active(Date.now(),holdUntil))$('cloudtxt').textContent=['czekasz...','nadal czekasz. epicko.','nic się nie wydarzyło.','gratulacje. to był żart. bumpy sata andagi stamp 🍩'][W.cloud_phase(n)];
+if(W.cloud_done(n)){clearInterval(ct);ct=null;localStorage.cloudStamp='1';stampShow()}},1000)};
 $('cloudtap').onclick=()=>{const f=$('cloudface');f.classList.remove('wobble');void f.offsetWidth;f.classList.add('wobble');
 if(ct){holdUntil=Date.now()+1000;$('cloudtxt').textContent='ojej. chmura zauważyła'}};
 function drawK(){const c=$('kc'),x=c.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,900,700);
@@ -35,14 +72,14 @@ x.strokeStyle='#ffd97a';x.lineWidth=3;x.beginPath();x.moveTo(360,260);x.lineTo(5
 x.fillStyle='#fff3e0';x.font='bold 54px system-ui';x.textAlign='center';
 x.fillText($('capin').value||'KINTSUGI RIZZ',450,665);$('dl').href=c.toDataURL('image/png')};
 const f=$('up').files[0];
-if(f){const im=new Image();im.onload=()=>{const r=Math.min(740/im.width,520/im.height);
-x.drawImage(im,(900-im.width*r)/2,40,im.width*r,im.height*r);URL.revokeObjectURL(im.src);done()};
+if(f){const im=new Image();im.onload=()=>{const r=W.fit_scale_milli(im.width,im.height,740,520)/1000;
+x.drawImage(im,W.center_offset(900,im.width*r),40,im.width*r,im.height*r);URL.revokeObjectURL(im.src);done()};
 im.src=URL.createObjectURL(f)}else{x.font='160px system-ui';x.textAlign='center';x.fillText('🌹',450,360);done()}}
 $('drawk').onclick=drawK;$('capin').oninput=drawK;drawK();
 const FMT=['Werdykt Werbla','Wyznanie zza Perkusji','Pojedynek Poroże vs Łapa','Lista Hańby i Chwały','Instrukcja Przetrwania'];let fi=0;
-$('formatbtn').onclick=()=>{$('formatout').textContent=FMT[fi++%FMT.length]+': setup / punchline / transcript / alt text'};
+$('formatbtn').onclick=()=>{$('formatout').textContent=FMT[fi]+': setup / punchline / transcript / alt text';fi=W.cycle_next(fi,FMT.length)};
 const RIZZ=['Twoje oczy jak title tag, nie mogę przestać klikać.','Jesteś canonicalem mojego serca, zero duplikatów.','Twój uśmiech ma lepszy CTR niż demotplayer.','Róże kwitną, a ja dalej nie mam fail state przy tobie.'];let ri=0;
-$('rizzbtn').onclick=()=>{$('rizzout').textContent=RIZZ[ri++%RIZZ.length]};
+$('rizzbtn').onclick=()=>{$('rizzout').textContent=RIZZ[ri];ri=W.cycle_next(ri,RIZZ.length)};
 $('sitemapstamp').textContent=localStorage.cloudStamp?'🍩 bumpy sata andagi stamp: zdobyty':'🍩 bumpy sata andagi stamp: jeszcze nie, ukończ Przerwę na chmurę';
 </script></main>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js")</script><footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="../proof.json">proof.json</a> · <a href="../sitemap.xml">sitemap</a></footer></body></html>

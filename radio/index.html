@@ -38,6 +38,42 @@
 <h2>Credits / rights</h2>
 <p><strong>Eryksiu original tracks: credit Eryksiu 🌹🥁.</strong> Antler &amp; Paw Labs DAO. paw-rhythm MIT z atrybucją w playliście JSON. bedwars i XM hotlink bez rehostu, XM credit pedał (pedalator tracker). Żadnego wholesale importu audio, żadnego autoplay, moderacja i proof przed claims.</p>
 <script>
+const F={demot_index:(s,n)=>n?((s^0x9e3779b9)>>>0)%n:0,radio_pick:(s,n)=>n?((s^0x85ebca6b)>>>0)%n:0,
+shuffle_avoid:(s,n,c)=>n<=1?0:(((s^0x85ebca6b)>>>0)%n==c?(((s^0x85ebca6b)>>>0)%n+1)%n:((s^0x85ebca6b)>>>0)%n),
+wrap_index:(c,d,n)=>n?((c+d)%n+n)%n:0,clamp_index:(c,n)=>n?Math.min(c,n-1):0,cycle_next:(c,n)=>n?(c+1)%n:0,
+swipe_dir:dx=>dx>40?-1:dx<-40?1:0,progress_pct:(p,n)=>n?Math.floor(p*100/n):0,
+demot_match:(s,w,ok)=>(!w||s==w)&&ok?1:0,kind_match:(f,k)=>!f||f==k?1:0,
+stamp_add:(m,i)=>m|(1<<i),stamp_has:(m,i)=>(m>>i)&1,stamp_count:m=>{let c=0;while(m){c+=m&1;m>>>=1}return c},
+tier_code:n=>n>=13?3:n>=7?2:n>=3?1:0,plural_code:n=>n==1?0:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?1:2),
+face_code:h=>h>=8?3:h>=4?2:h>=1?1:0,bloom_count:h=>Math.min(h,12),remaining:(h,g)=>Math.max(0,g-h),
+cloud_phase:n=>n>=10?3:n>=7?2:n>=4?1:0,cloud_done:n=>n>=10?1:0,hold_active:(a,b)=>a>=b?1:0,
+viz_bar:(t,n,p)=>p?30+Math.abs(Math.sin(t/280+n))*(90+((n*37)%50)):18+((n*13)%22),viz_is_gold:n=>n%3?0:1,
+elapsed_pct:(now,st,d)=>d?Math.min(100,Math.floor(Math.max(0,now-st)*100/d)):0,
+drum_voice:c=>({107:1,115:2,104:4,79:12,116:16,84:48}[c]||0),tom_freq:(st,b)=>[196,165,131,98][Math.floor(st/16)%4]*(b?1.5:1),
+root_index:st=>Math.floor(st/16)%4,step_time_ms:(st,ms)=>st*ms,track_dur_ms:(n,ms)=>n*ms,vol_gain_milli:(v,d)=>d?v*1000/d:0,
+xm_row_dur_ms:(t,b)=>b?t*2500/b:0,xm_rate_milli:(n,r,f)=>1000*Math.pow(2,(n-49+r+f/128)/12),
+xm_gain_milli:(c,v)=>c*v*2400/4096,xm_vol_column:v=>v>=16&&v<=80?v-16:-1,xm_break_row:f=>(f>>4)*10+(f&15),
+xm_is_note_off:n=>n==97?1:0,xm_loop_on:t=>t&3?1:0,fit_scale_milli:(w,h,mw,mh)=>w&&h?Math.min(mw*1000/w,mh*1000/h):0,
+center_offset:(c,sc)=>(c-sc)/2,search:(h,n)=>!n||h.includes(n)?1:0};
+let W=F,wasmOk=false;
+async function loadWasm(){const D=[];if(typeof WebAssembly=='undefined')D.push('no-wasm-api');
+else for(const u of['../rizz.wasm','../rizz.wasm?v=7']){try{
+const r=await fetch(u,u.includes('?')?{cache:'reload'}:undefined);
+if(!r.ok){D.push((u.includes('?')?'v7':'plain')+':http'+r.status);continue}
+const b=await r.arrayBuffer(),m=new Uint8Array(b);
+if(b.byteLength<8||m[0]||m[1]!=97||m[2]!=115||m[3]!=109){D.push('magic:'+[...m.slice(0,4)].map(x=>x.toString(16)).join('.')+'/'+b.byteLength+'B');continue}
+const{instance}=await WebAssembly.instantiate(b),x=instance.exports;
+if(!x.wrap_index||!x.search_match||!x.buf_ptr){D.push('no-export');continue}
+const enc=new TextEncoder();
+W=Object.assign({},F,x,{search:(h,n)=>{const hb=enc.encode(h),nb=enc.encode(n);
+if(hb.length+nb.length>x.buf_cap())return F.search(h,n);
+const mem=new Uint8Array(x.memory.buffer);mem.set(hb,x.buf_ptr());mem.set(nb,x.buf_ptr()+hb.length);
+return x.search_match(hb.length,nb.length)}});
+wasmOk=true;document.getElementById('engine').textContent='Silnik shuffle: Rust/WASM (47 eksportów, cała czysta logika) + JS fallback';
+if(window.onWasm)onWasm();return}catch(e){D.push((e&&e.name||'err')+':'+String(e&&e.message||e).slice(0,60))}}
+document.getElementById('engine').textContent='Silnik shuffle: JS fallback (WASM niedostępny, wszystko działa dalej) [diag: '+D.join(' | ')+']'}
+loadWasm();
+</script><script>
 const T=[
 {id:"eryksiu-rose-double-kick",t:"Rose Double Kick",p:"Eryksiu original drum synth",k:"drum",bpm:"172bpm",step:87,c:"original Eryksiu, visual kei drummer style, WAV download w inventory",kick:"k.k.k.kk.k.k.kkkk.k.k.kk.k.k.kkkk.k.k.kk.k.k.kkkkkkkkkkkkkkkk...",snare:"....s.......s.......s.......s.......s.......s.......s.......s...",hat:"h.h.h.hOh.h.h.h.h.h.h.hOh.h.h.h.h.h.h.hOh.h.h.h.hOhOhOhOhOhOhOhh",tom:"........................................................ttttTTTT",roots:[73.42, 58.27, 87.31, 65.41]},
 {id:"eryksiu-teased-red-tom-fill",t:"Teased Red Tom Fill",p:"Eryksiu original drum synth",k:"drum",bpm:"150bpm",step:100,c:"original Eryksiu, visual kei drummer style, WAV download w inventory",kick:"k.....k.k.......k.....k...k.....k.....k.k.......k.k...k.k.k.k.k.",snare:"....s.......s.......s.......s.......s.......s.......s.......s...",hat:"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",tom:"..............t...............tt..............ttt....ttttTTTTtt.",roots:[82.41, 65.41, 98, 73.42]},
@@ -52,29 +88,29 @@ const T=[
 {id:"paw-practice",t:"Paw Rhythm Practice",p:"paw-rhythm builtin synth",k:"synth",bpm:"120bpm",step:250,w:"sine",c:"audio.js MIT",m:[523.25,0,659.25,0,783.99,0,659.25,0,587.33,0,659.25,0,523.25,0,0,0]},
 {id:"paw-hard",t:"Paw Rhythm Hard",p:"paw-rhythm builtin synth",k:"synth",bpm:"120bpm",step:250,w:"triangle",c:"audio.js MIT",m:[659.25,783.99,880,783.99,659.25,587.33,659.25,783.99,1046.5,880,783.99,659.25,587.33,659.25,523.25,587.33]},
 {id:"chmura-xm",t:"Chmura nad Sata Andagi (XM gra!)",p:"templeos-paw tracker, pedalator tracker",k:"xm",bpm:"120bpm XM 7ch",u:"https://raw.githubusercontent.com/antlerpaw/templeos-paw/main/play/chmura-nad-sata-andagi.xm",c:"credit pedał, hotlink fetch, player XM Eryksiu"}];
-let i=0,audio=null,ctx=null,gain=null,timers=[],raf=null,playing=false,loopOn=false,filter="all",wasmPick=null,startAt=0,dur=0;
+let i=0,audio=null,ctx=null,gain=null,timers=[],raf=null,playing=false,loopOn=false,filter=0,startAt=0,dur=0;const KIND={drum:1,ogg:2,synth:3,xm:4};
 const $=id=>document.getElementById(id);
 if(localStorage.sexRadioVol)$('vol').value=localStorage.sexRadioVol;
 const want=location.hash.slice(1)||localStorage.sexRadioTrack;const wi=T.findIndex(x=>x.id==want);if(wi>=0)i=wi;
-async function loadWasm(){const D=[];if(typeof WebAssembly=='undefined')D.push('no-wasm-api');else for(const u of['../rizz.wasm','../rizz.wasm?v=6']){try{const r=await fetch(u,u.includes('?')?{cache:'reload'}:undefined);if(!r.ok){D.push((u.includes('?')?'v6':'plain')+':http'+r.status);continue}const b=await r.arrayBuffer(),m=new Uint8Array(b);if(b.byteLength<8||m[0]||m[1]!=97||m[2]!=115||m[3]!=109){D.push('magic:'+[...m.slice(0,4)].map(x=>x.toString(16)).join('.')+'/'+b.byteLength+'B');continue}const{instance}=await WebAssembly.instantiate(b);if(!instance.exports.radio_pick){D.push('no-export');continue}wasmPick=(s,n)=>instance.exports.radio_pick(s,n);$('engine').textContent='Silnik shuffle: Rust/WASM radio_pick + JS fallback. PawLang: paw/radio-check.paw pilnuje playlisty.';return}catch(e){D.push((e&&e.name||'err')+':'+String(e&&e.message||e).slice(0,60))}}$('engine').textContent='Silnik shuffle: JS fallback (WASM niedostępny, shuffle działa dalej) [diag: '+D.join(' | ')+']'}loadWasm();
-function render(){const q=$('q').value.toLowerCase();$('list').innerHTML='';
-T.forEach((x,j)=>{if(filter!="all"&&x.k!=filter)return;if(q&&!(x.t+' '+x.p).toLowerCase().includes(q))return;
+window.onWasm=()=>{render();renderPass()};
+function passMask(){let p={};try{p=JSON.parse(localStorage.sexRadioPass||'{}')}catch(e){}let m=0;T.forEach((x,j)=>{if(p[x.id])m=W.stamp_add(m,j)});return m}
+function render(){const q=$('q').value.toLowerCase();$('list').innerHTML='';const pm=passMask();
+T.forEach((x,j)=>{if(!W.kind_match(filter,KIND[x.k]))return;if(!W.search((x.t+' '+x.p).toLowerCase(),q))return;
 const li=document.createElement('li');const b=document.createElement('button');b.className='track'+(j==i?' active':'');
-let pass={};try{pass=JSON.parse(localStorage.sexRadioPass||'{}')}catch(e){}
-b.textContent=(j==i&&playing?'▶ ':'')+(pass[x.id]?'🎟️ ':'')+x.t+' · '+x.p+' · '+x.bpm;b.setAttribute('aria-label','Graj '+x.t);
+b.textContent=(j==i&&playing?'▶ ':'')+(W.stamp_has(pm,j)?'🎟️ ':'')+x.t+' · '+x.p+' · '+x.bpm;b.setAttribute('aria-label','Graj '+x.t);
 b.onclick=()=>{i=j;play()};li.appendChild(b);$('list').appendChild(li)});
 if(!$('list').children.length)$('list').innerHTML='<li>Brak wyników, róże poczekają 🌹</li>'}
 function viz(){const c=$('viz'),g=c.getContext('2d');const draw=t=>{g.fillStyle='#17030b';g.fillRect(0,0,720,180);
-for(let n=0;n<36;n++){const h=playing?30+Math.abs(Math.sin(t/280+n))*(90+((n*37)%50)):18+((n*13)%22);
-g.fillStyle=n%3?'#c2183f':'#f2b134';g.fillRect(12+n*19,170-h,13,h);g.beginPath();g.arc(18+n*19,164-h,8,0,7);g.fillStyle='#ff4d6d';g.fill()}
-if(playing&&dur)$('rprog').value=Math.min(100,(performance.now()-startAt)/dur*100);
+for(let n=0;n<36;n++){const h=W.viz_bar(Math.floor(t),n,playing?1:0);
+g.fillStyle=W.viz_is_gold(n)?'#f2b134':'#c2183f';g.fillRect(12+n*19,170-h,13,h);g.beginPath();g.arc(18+n*19,164-h,8,0,7);g.fillStyle='#ff4d6d';g.fill()}
+if(playing&&dur)$('rprog').value=W.elapsed_pct(Math.floor(performance.now()),Math.floor(startAt),Math.floor(dur));
 raf=requestAnimationFrame(draw)};cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
 function stop(keep){timers.forEach(clearTimeout);timers=[];if(audio){audio.pause();audio=null}
 if(ctx){ctx.close();ctx=null;gain=null}playing=false;if(!keep){$('now').textContent='Stop. Wybierz utwór 🌹';$('rprog').value=0}render();viz()}
-function advance(){if(loopOn){play();return}i=(i+1)%T.length;play()}
+function advance(){if(loopOn){play();return}i=W.cycle_next(i,T.length);play()}
 function stamp(id){try{const p=JSON.parse(localStorage.sexRadioPass||'{}');p[id]=(p[id]||0)+1;localStorage.sexRadioPass=JSON.stringify(p)}catch(e){}renderPass()}
-function renderPass(){let p={};try{p=JSON.parse(localStorage.sexRadioPass||'{}')}catch(e){}const n=T.filter(x=>p[x.id]).length;
-const tier=n>=13?'Sex Radio Legend 📻':n>=7?'Swarm DJ 🥁':n>=3?'Rose Listener 🌹':'zbieraj stampy';
+function renderPass(){const n=W.stamp_count(passMask());
+const tier=['zbieraj stampy','Rose Listener 🌹','Swarm DJ 🥁','Sex Radio Legend 📻'][W.tier_code(n)];
 $('pass').textContent='Music Pass: '+n+'/13 stampów (lokalne, localStorage, zero fake XP) - tier: '+tier+'. Dosłuchaj utwór do końca, żeby zdobyć stamp.'}
 function finish(x){stamp(x.id);advance()}
 
@@ -135,30 +171,30 @@ while(pos<m.order.length&&guard++<256){
 const pat=m.patterns[m.order[pos]];if(!pat)break;
 let jumpTo=-1,breakRow=-1;
 for(let r=0;r<pat.rows;r++){
-const rowDur=tempo*2.5/bpm;
+const rowDur=W.xm_row_dur_ms(tempo,bpm)/1000;
 for(let c=0;c<m.channels;c++){const cell=pat.cells[r][c],ch=chan[c];
 if(cell.inst)ch.inst=cell.inst;
-if(cell.vol>=0x10&&cell.vol<=0x50)ch.vol=cell.vol-0x10;
-if(cell.note===97)stopChan(ch,t);
+const vc=W.xm_vol_column(cell.vol);if(vc>=0)ch.vol=vc;
+if(W.xm_is_note_off(cell.note))stopChan(ch,t);
 else if(cell.note>0&&cell.note<97&&ch.inst>0){
 const inst=m.insts[ch.inst-1];
 if(inst&&inst.samples.length){const si=Math.min(inst.map[cell.note-1]||0,inst.samples.length-1);
 const smp=inst.samples[si];stopChan(ch,t);
 const src=myCtx.createBufferSource();src.buffer=buffers[ch.inst-1][si];
-src.playbackRate.value=Math.pow(2,(cell.note-49+smp.rel+smp.ft/128)/12);
-if(smp.type&3){src.loop=true;src.loopStart=smp.loop/44100;
+src.playbackRate.value=W.xm_rate_milli(cell.note,smp.rel,smp.ft)/1000;
+if(W.xm_loop_on(smp.type)){src.loop=true;src.loopStart=smp.loop/44100;
 src.loopEnd=(smp.loop+smp.loopLen)/44100}
 const g=myCtx.createGain();
-g.gain.value=(ch.vol/64)*(smp.vol/64)*2.4;
+g.gain.value=W.xm_gain_milli(ch.vol,smp.vol)/1000;
 src.connect(g);g.connect(gain);src.start(t);
-if(!(smp.type&3))src.stop(t+smp.data.length/44100/src.playbackRate.value+0.1);
+if(!W.xm_loop_on(smp.type))src.stop(t+smp.data.length/44100/src.playbackRate.value+0.1);
 ch.src=src;ch.g=g}}
-else if(cell.vol>=0x10&&cell.vol<=0x50&&ch.g&&ch.src){
+else if(vc>=0&&ch.g&&ch.src){
 const inst=m.insts[ch.inst-1];
 if(inst&&inst.samples.length)ch.g.gain.setValueAtTime(
-(ch.vol/64)*(inst.samples[0].vol/64)*2.4,t)}
+W.xm_gain_milli(ch.vol,inst.samples[0].vol)/1000,t)}
 if(cell.fx===0x0f){if(cell.fxp<32)tempo=cell.fxp||tempo;else bpm=cell.fxp}
-if(cell.fx===0x0d)breakRow=(cell.fxp>>4)*10+(cell.fxp&15);
+if(cell.fx===0x0d)breakRow=W.xm_break_row(cell.fxp);
 if(cell.fx===0x0b)jumpTo=cell.fxp}
 t+=rowDur;
 if(breakRow>=0||jumpTo>=0)break}
@@ -174,40 +210,40 @@ viz()}
 function play(){stop(true);const x=T[i];localStorage.sexRadioTrack=x.id;history.replaceState(null,'','#'+x.id);
 playing=true;startAt=performance.now();$('now').textContent='▶ '+x.t+' ('+x.p+', '+x.bpm+') - '+x.c;render();
 if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:'Antler & Paw Labs',album:'Sex Radio'});
-navigator.mediaSession.setActionHandler('nexttrack',advance);navigator.mediaSession.setActionHandler('previoustrack',()=>{i=(i-1+T.length)%T.length;play()});
+navigator.mediaSession.setActionHandler('nexttrack',advance);navigator.mediaSession.setActionHandler('previoustrack',()=>{i=W.wrap_index(i,-1,T.length);play()});
 navigator.mediaSession.setActionHandler('pause',()=>stop())}
 if(x.k=='ogg'){audio=new Audio(x.u);audio.loop=loopOn;audio.volume=$('vol').value/100;dur=0;
 audio.ontimeupdate=()=>{if(audio.duration)$('rprog').value=audio.currentTime/audio.duration*100};
 audio.onended=()=>finish(x);audio.play().catch(()=>{$('now').textContent='OGG zablokowane przez przeglądarkę, kliknij Play jeszcze raz.';playing=false;render()});viz();return}
-ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=$('vol').value/300;gain.connect(ctx.destination);
+ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=W.vol_gain_milli(+$('vol').value,300)/1000;gain.connect(ctx.destination);
 if(x.k=='xm'){dur=64000;$('now').textContent='Ładuję XM hotlinkiem…';playXM(x);viz();return}
-if(x.k=='drum'){dur=128*x.step;const nb=ctx.createBuffer(1,ctx.sampleRate*.4,ctx.sampleRate),nd=nb.getChannelData(0);
+if(x.k=='drum'){dur=W.track_dur_ms(128,x.step);const nb=ctx.createBuffer(1,ctx.sampleRate*.4,ctx.sampleRate),nd=nb.getChannelData(0);
 for(let n=0;n<nd.length;n++)nd[n]=Math.random()*2-1;
 const env=(t,a,d)=>{const e=ctx.createGain();e.gain.setValueAtTime(a,t);e.gain.exponentialRampToValueAtTime(.01,t+d);e.connect(gain);return e};
 const tone=(t,f0,f1,d,a,type)=>{const o=ctx.createOscillator();o.type=type||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);o.connect(env(t,a,d));o.start(t);o.stop(t+d+.05)};
 const noise=(t,d,a,hp)=>{const src=ctx.createBufferSource();src.buffer=nb;const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=hp;src.connect(f);f.connect(env(t,a,d));src.start(t);src.stop(t+d+.05)};
-for(let s2=0;s2<128;s2++){const p=s2%64,t=ctx.currentTime+s2*x.step/1000;
-if(x.kick[p]=='k')tone(t,150,48,.22,.95);
-if(x.snare[p]=='s'){noise(t,.16,.55,1200);tone(t,190,150,.09,.3)}
-if(x.hat[p]!='.')noise(t,x.hat[p]=='O'?.35:.05,.2,7000);
-if(x.tom[p]!='.'){const tf=[196,165,131,98][Math.floor(p/16)%4]*(x.tom[p]=='T'?1.5:1);tone(t,tf,tf*.8,.3,.65)}
-if(s2%2==0)tone(t,x.roots[Math.floor(p/16)%4],x.roots[Math.floor(p/16)%4],x.step/520,.3,'sawtooth')}
+for(let s2=0;s2<128;s2++){const p=s2%64,t=ctx.currentTime+W.step_time_ms(s2,x.step)/1000;
+if(W.drum_voice(x.kick.charCodeAt(p))&1)tone(t,150,48,.22,.95);
+if(W.drum_voice(x.snare.charCodeAt(p))&2){noise(t,.16,.55,1200);tone(t,190,150,.09,.3)}
+const hv=W.drum_voice(x.hat.charCodeAt(p));if(hv&4)noise(t,hv&8?.35:.05,.2,7000);
+const tv=W.drum_voice(x.tom.charCodeAt(p));if(tv&16){const tf=W.tom_freq(p,tv&32?1:0);tone(t,tf,tf*.8,.3,.65)}
+if(s2%2==0){const rf=x.roots[W.root_index(p)];tone(t,rf,rf,x.step/520,.3,'sawtooth')}}
 timers.push(setTimeout(()=>finish(x),dur+300));viz();return}
-dur=x.m.length*x.step;
+dur=W.track_dur_ms(x.m.length,x.step);
 x.m.forEach((f,j)=>{if(!f)return;const o=ctx.createOscillator(),e=ctx.createGain();o.type=x.w;o.frequency.value=f;
-const t=ctx.currentTime+j*x.step/1000;e.gain.setValueAtTime(.9,t);e.gain.exponentialRampToValueAtTime(.01,t+x.step/900);
+const t=ctx.currentTime+W.step_time_ms(j,x.step)/1000;e.gain.setValueAtTime(.9,t);e.gain.exponentialRampToValueAtTime(.01,t+x.step/900);
 o.connect(e);e.connect(gain);o.start(t);o.stop(t+x.step/800)});
 timers.push(setTimeout(()=>finish(x),dur+300));viz()}
 $('play').onclick=play;$('stop').onclick=()=>stop();
-$('next').onclick=advance;$('prev').onclick=()=>{i=(i-1+T.length)%T.length;play()};
-$('shuffle').onclick=()=>{const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;let j=wasmPick?wasmPick(seed,13):Math.floor(Math.random()*13);i=j;play()};
+$('next').onclick=advance;$('prev').onclick=()=>{i=W.wrap_index(i,-1,T.length);play()};
+$('shuffle').onclick=()=>{const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;i=W.shuffle_avoid(seed,T.length,i);play()};
 $('loop').onclick=()=>{loopOn=!loopOn;$('loop').textContent='🔁 Loop: '+(loopOn?'on':'off');$('loop').setAttribute('aria-pressed',loopOn);if(audio)audio.loop=loopOn};
-$('vol').oninput=()=>{localStorage.sexRadioVol=$('vol').value;if(audio)audio.volume=$('vol').value/100;if(gain)gain.gain.value=$('vol').value/300};
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+$('vol').oninput=()=>{localStorage.sexRadioVol=$('vol').value;if(audio)audio.volume=$('vol').value/100;if(gain)gain.gain.value=W.vol_gain_milli(+$('vol').value,300)/1000};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=KIND[b.dataset.f]||0;render()});
 $('q').oninput=render;
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;
 if(e.code=='Space'){e.preventDefault();playing?stop():play()}
-if(e.key=='ArrowRight')advance();if(e.key=='ArrowLeft'){i=(i-1+T.length)%T.length;play()}});
+if(e.key=='ArrowRight')advance();if(e.key=='ArrowLeft'){i=W.wrap_index(i,-1,T.length);play()}});
 render();viz();renderPass();
 </script></main>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js")</script><footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="../proof.json">proof.json</a> · <a href="../sitemap.xml">sitemap</a></footer></body></html>

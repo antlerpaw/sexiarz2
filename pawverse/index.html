@@ -15,13 +15,50 @@
 <p id=lockertxt aria-live=polite></p>
 <p><a href="../narzedzia/#cloud">Przerwa na chmurę (bumpy sata andagi stamp)</a> · <a href="../posts/">Rose Drum Radio / Posts</a> · <a href="../sitemap.xml">Sitemap of Feelings</a></p></section>
 <p><a href="https://antlerpaw.github.io/pawverse/">ENTER PAWVERSE</a> · <a href="../pawverse-profile.json">profil JSON</a> · <a href="../eryksiu/">strona Eryksiu</a></p>
+<p class=wasm id=wasmpaw>Silnik districtu: JS fallback (Rust/WASM ładuje się…)</p>
 <script>
+const F={demot_index:(s,n)=>n?((s^0x9e3779b9)>>>0)%n:0,radio_pick:(s,n)=>n?((s^0x85ebca6b)>>>0)%n:0,
+shuffle_avoid:(s,n,c)=>n<=1?0:(((s^0x85ebca6b)>>>0)%n==c?(((s^0x85ebca6b)>>>0)%n+1)%n:((s^0x85ebca6b)>>>0)%n),
+wrap_index:(c,d,n)=>n?((c+d)%n+n)%n:0,clamp_index:(c,n)=>n?Math.min(c,n-1):0,cycle_next:(c,n)=>n?(c+1)%n:0,
+swipe_dir:dx=>dx>40?-1:dx<-40?1:0,progress_pct:(p,n)=>n?Math.floor(p*100/n):0,
+demot_match:(s,w,ok)=>(!w||s==w)&&ok?1:0,kind_match:(f,k)=>!f||f==k?1:0,
+stamp_add:(m,i)=>m|(1<<i),stamp_has:(m,i)=>(m>>i)&1,stamp_count:m=>{let c=0;while(m){c+=m&1;m>>>=1}return c},
+tier_code:n=>n>=13?3:n>=7?2:n>=3?1:0,plural_code:n=>n==1?0:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?1:2),
+face_code:h=>h>=8?3:h>=4?2:h>=1?1:0,bloom_count:h=>Math.min(h,12),remaining:(h,g)=>Math.max(0,g-h),
+cloud_phase:n=>n>=10?3:n>=7?2:n>=4?1:0,cloud_done:n=>n>=10?1:0,hold_active:(a,b)=>a>=b?1:0,
+viz_bar:(t,n,p)=>p?30+Math.abs(Math.sin(t/280+n))*(90+((n*37)%50)):18+((n*13)%22),viz_is_gold:n=>n%3?0:1,
+elapsed_pct:(now,st,d)=>d?Math.min(100,Math.floor(Math.max(0,now-st)*100/d)):0,
+drum_voice:c=>({107:1,115:2,104:4,79:12,116:16,84:48}[c]||0),tom_freq:(st,b)=>[196,165,131,98][Math.floor(st/16)%4]*(b?1.5:1),
+root_index:st=>Math.floor(st/16)%4,step_time_ms:(st,ms)=>st*ms,track_dur_ms:(n,ms)=>n*ms,vol_gain_milli:(v,d)=>d?v*1000/d:0,
+xm_row_dur_ms:(t,b)=>b?t*2500/b:0,xm_rate_milli:(n,r,f)=>1000*Math.pow(2,(n-49+r+f/128)/12),
+xm_gain_milli:(c,v)=>c*v*2400/4096,xm_vol_column:v=>v>=16&&v<=80?v-16:-1,xm_break_row:f=>(f>>4)*10+(f&15),
+xm_is_note_off:n=>n==97?1:0,xm_loop_on:t=>t&3?1:0,fit_scale_milli:(w,h,mw,mh)=>w&&h?Math.min(mw*1000/w,mh*1000/h):0,
+center_offset:(c,sc)=>(c-sc)/2,search:(h,n)=>!n||h.includes(n)?1:0};
+let W=F,wasmOk=false;
+async function loadWasm(){const D=[];if(typeof WebAssembly=='undefined')D.push('no-wasm-api');
+else for(const u of['../rizz.wasm','../rizz.wasm?v=7']){try{
+const r=await fetch(u,u.includes('?')?{cache:'reload'}:undefined);
+if(!r.ok){D.push((u.includes('?')?'v7':'plain')+':http'+r.status);continue}
+const b=await r.arrayBuffer(),m=new Uint8Array(b);
+if(b.byteLength<8||m[0]||m[1]!=97||m[2]!=115||m[3]!=109){D.push('magic:'+[...m.slice(0,4)].map(x=>x.toString(16)).join('.')+'/'+b.byteLength+'B');continue}
+const{instance}=await WebAssembly.instantiate(b),x=instance.exports;
+if(!x.wrap_index||!x.search_match||!x.buf_ptr){D.push('no-export');continue}
+const enc=new TextEncoder();
+W=Object.assign({},F,x,{search:(h,n)=>{const hb=enc.encode(h),nb=enc.encode(n);
+if(hb.length+nb.length>x.buf_cap())return F.search(h,n);
+const mem=new Uint8Array(x.memory.buffer);mem.set(hb,x.buf_ptr());mem.set(nb,x.buf_ptr()+hb.length);
+return x.search_match(hb.length,nb.length)}});
+wasmOk=true;document.getElementById('wasmpaw').textContent='Silnik districtu: Rust/WASM (47 eksportów, cała czysta logika) + JS fallback';
+if(window.onWasm)onWasm();return}catch(e){D.push((e&&e.name||'err')+':'+String(e&&e.message||e).slice(0,60))}}
+document.getElementById('wasmpaw').textContent='Silnik districtu: JS fallback (WASM niedostępny, wszystko działa dalej) [diag: '+D.join(' | ')+']'}
+loadWasm();
+</script><script>
 const $=id=>document.getElementById(id);let hits=+localStorage.roseDrumHits||0;
 const FACES=['😤','🙂','😊','🤩'];
-function drumShow(){$('bloom').textContent='🌹'.repeat(Math.min(hits,12));
-$('drumface').textContent=FACES[hits>=8?3:hits>=4?2:hits>=1?1:0];
-const u=x=>x==1?'uderzenie':(x%10>=2&&x%10<=4&&!(x%100>=12&&x%100<=14)?'uderzenia':'uderzeń');$('drumcount').textContent=hits+' '+u(hits)+' / 8 do stampa';
-$('lockertxt').textContent=(localStorage.cloudStamp?'🍩 bumpy sata andagi stamp: zdobyty. ':'🍩 bumpy sata andagi stamp: brak. ')+(hits>=8?'🌹 Rose Drum stamp: wylądował w lockerze.':'🌹 Rose Drum stamp: '+(8-hits)+' '+u(8-hits)+' do wylądowania.')}
+function drumShow(){$('bloom').textContent='🌹'.repeat(W.bloom_count(hits));
+$('drumface').textContent=FACES[W.face_code(hits)];
+const u=x=>['uderzenie','uderzenia','uderzeń'][W.plural_code(x)];$('drumcount').textContent=hits+' '+u(hits)+' / 8 do stampa';
+$('lockertxt').textContent=(localStorage.cloudStamp?'🍩 bumpy sata andagi stamp: zdobyty. ':'🍩 bumpy sata andagi stamp: brak. ')+(hits>=8?'🌹 Rose Drum stamp: wylądował w lockerze.':'🌹 Rose Drum stamp: '+W.remaining(hits,8)+' '+u(W.remaining(hits,8))+' do wylądowania.')}
 $('drum').onclick=()=>{hits++;localStorage.roseDrumHits=hits;
 const f=$('drumface');f.classList.remove('wobble');void f.offsetWidth;f.classList.add('wobble');
 $('drumtxt').textContent=hits>=8?'stamp wylądował. róże kwitną, locker dumny.':'bum. róża kwitnie ('+hits+'/8)';

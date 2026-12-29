@@ -14,7 +14,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==10 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==11 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -31,11 +31,11 @@ for k in ['ojej. chmura zauważyła','bumpy sata andagi stamp zdobyty','id=forma
 css=open('style.css',encoding='utf8').read()
 for k in ['scroll-margin-top','header{position:static}','overflow-x:auto','.drum{']: assert k in css,k
 posts=open('posts/index.html',encoding='utf8').read(); assert 'proof.json (receipts)' in posts
-assert 'holdUntil=Date.now()+1000' in tools and 'Date.now()>=holdUntil' in tools
+assert 'holdUntil=Date.now()+1000' in tools and 'W.hold_active(Date.now(),holdUntil)' in tools
 assert "'uderzenie'" in paw and "'uderzenia'" in paw and "'uderzeń'" in paw
-assert 'serviceWorker' in open('index.html',encoding='utf8').read() and 'rizz-v6' in open('sw.js').read() and 'rizz.wasm' in open('sw.js').read() and "mode=='navigate'" in open('sw.js').read()
+assert 'serviceWorker' in open('index.html',encoding='utf8').read() and 'rizz-v7' in open('sw.js').read() and 'rizz.wasm' in open('sw.js').read() and "mode=='navigate'" in open('sw.js').read()
 radio=open('radio/index.html',encoding='utf8').read()
-for k in ['loadWasm','rizz.wasm?v=6','diag:','WASM niedostępny, shuffle działa dalej','Sex Radio','MusicPlaylist','paw-night','paw-hard','radio_pick','data-f=synth','mediaSession','chmura-nad-sata-andagi.xm','parseXM','playXM','data-f=xm','Music Pass','sexRadioPass','pedalator tracker','60 generated songs','eryksiu-rose-double-kick','eryksiu-teased-red-tom-fill','eryksiu-velvet-rose-half-time','data-f=drum','make-radio-wav.rs']: assert k in radio,k
+for k in ['loadWasm','W.shuffle_avoid','W.kind_match','W.search','W.stamp_count','W.tier_code','W.viz_bar','W.drum_voice','W.xm_rate_milli','47 eksportów','rizz.wasm?v=7','diag:','WASM niedostępny, wszystko działa dalej','Sex Radio','MusicPlaylist','paw-night','paw-hard','radio_pick','data-f=synth','mediaSession','chmura-nad-sata-andagi.xm','parseXM','playXM','data-f=xm','Music Pass','sexRadioPass','pedalator tracker','60 generated songs','eryksiu-rose-double-kick','eryksiu-teased-red-tom-fill','eryksiu-velvet-rose-half-time','data-f=drum','make-radio-wav.rs']: assert k in radio,k
 pl=json.load(open('data/radio-playlist.json')); assert pl['tracks']==13 and pl['playable']==13 and pl['xm_playable']==1 and pl['own_eryksiu']==3
 assert os.path.exists('paw/radio-check.paw')
 assert all(__import__('os').path.getsize(f'radio/eryksiu-{n}.wav')>400000 for n in ['rose-double-kick','teased-red-tom-fill','velvet-rose-half-time'])
@@ -45,3 +45,14 @@ for k in ['Sex Radio','Thirteen playable tracks','index.html','credits only','no
 assert 'LORE-EN.md' in open('README.md',encoding='utf8').read()
 print('ok sex radio 13 tracks (13 playable incl XM player, 3 Eryksiu original drum WAV, Music Pass local stamps),')
 print('ok 411 demots (137+274),',len(main),'main pages canonical/OG/JSON-LD,',len(locs),'absolute sitemap urls, player resume/search/swipe, tools cloud+kintsugi, 411 unique titles')
+
+# WASM core: every pure-logic page carries glue + W calls, fallback present
+for p,ks in [('rizzrywka/demotplayer/index.html',['W.demot_match','W.search','W.wrap_index','W.swipe_dir','W.shuffle_avoid']),
+ ('narzedzia/index.html',['W.cloud_phase','W.fit_scale_milli','W.cycle_next']),
+ ('pawverse/index.html',['W.face_code','W.plural_code','W.bloom_count','W.remaining'])]:
+ s2=open(p,encoding='utf8').read()
+ for k in ks+['loadWasm','JS fallback','diag:']: assert k in s2,(p,k)
+import subprocess
+out=subprocess.run(['node','-e',"const fs=require('fs');WebAssembly.instantiate(fs.readFileSync('rizz.wasm')).then(({instance:e})=>{const x=e.exports;const enc=new TextEncoder();let h=enc.encode('rose drum'),n=enc.encode('drum');const m=new Uint8Array(x.memory.buffer);m.set(h,x.buf_ptr());m.set(n,x.buf_ptr()+h.length);console.log(Object.keys(x).length,x.search_match(h.length,n.length),x.wrap_index(0,-1,13),x.tier_code(13),x.plural_code(2),x.xm_rate_milli(61,0,0),x.stamp_count(x.stamp_add(0,3)))})"],capture_output=True,text=True)
+assert out.stdout.split()==['47','1','12','3','1','2000','1'],out.stdout+out.stderr
+print('ok WASM core 47 exports, search/wrap/tier/plural/xm/stamp verified in node')

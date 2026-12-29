@@ -57,7 +57,7 @@ $('permalink').href='../demot/'+d.slug+'/';localStorage.rizz411=d.slug;history.r
 function move(x){if(V.length){i=(i+x+V.length)%V.length;show()}}
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 let wasmPick=null;
-fetch('../../rizz.wasm').then(r=>r.arrayBuffer()).then(b=>WebAssembly.instantiate(b)).then(({instance})=>{wasmPick=(seed,len)=>instance.exports.demot_index(seed,len);$('wasm').textContent='Silnik: Rust/WASM (rizz.wasm, demot_index) + JS fallback'}).catch(()=>{$('wasm').textContent='Silnik: JS fallback (WASM niedostępny)'});
+async function loadWasm(){for(const u of['../../rizz.wasm?v=5','../../rizz.wasm']){try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)continue;const b=await r.arrayBuffer(),m=new Uint8Array(b);if(b.byteLength<8||m[0]!==0||m[1]!==97||m[2]!==115||m[3]!==109)continue;const{instance}=await WebAssembly.instantiate(b);wasmPick=(seed,len)=>instance.exports.demot_index(seed,len);$('wasm').textContent='Silnik: Rust/WASM (rizz.wasm, demot_index) + JS fallback';return}catch(e){}}$('wasm').textContent='Silnik: JS fallback (WASM niedostępny, losowanie działa dalej)'}loadWasm();
 $('rand').onclick=()=>{if(V.length){const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;i=wasmPick?wasmPick(seed,V.length):Math.floor(Math.random()*V.length);show()}};
 $('season').onchange=()=>{i=0;filt()};$('q').oninput=()=>{i=0;filt()};
 $('share').onclick=()=>{const u=location.href;navigator.share?navigator.share({title:document.title,url:u}):navigator.clipboard&&navigator.clipboard.writeText(u)};
@@ -229,7 +229,7 @@ let i=0,audio=null,ctx=null,gain=null,timers=[],raf=null,playing=false,loopOn=fa
 const $=id=>document.getElementById(id);
 if(localStorage.sexRadioVol)$('vol').value=localStorage.sexRadioVol;
 const want=location.hash.slice(1)||localStorage.sexRadioTrack;const wi=T.findIndex(x=>x.id==want);if(wi>=0)i=wi;
-fetch('../rizz.wasm').then(r=>r.arrayBuffer()).then(b=>WebAssembly.instantiate(b)).then(({instance})=>{if(instance.exports.radio_pick){wasmPick=(s,n)=>instance.exports.radio_pick(s,n);$('engine').textContent='Silnik shuffle: Rust/WASM radio_pick + JS fallback. PawLang: paw/radio-check.paw pilnuje playlisty.'}}).catch(()=>{});
+async function loadWasm(){for(const u of['../rizz.wasm?v=5','../rizz.wasm']){try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)continue;const b=await r.arrayBuffer(),m=new Uint8Array(b);if(b.byteLength<8||m[0]!==0||m[1]!==97||m[2]!==115||m[3]!==109)continue;const{instance}=await WebAssembly.instantiate(b);if(instance.exports.radio_pick){wasmPick=(s,n)=>instance.exports.radio_pick(s,n);$('engine').textContent='Silnik shuffle: Rust/WASM radio_pick + JS fallback. PawLang: paw/radio-check.paw pilnuje playlisty.';return}}catch(e){}}$('engine').textContent='Silnik shuffle: JS fallback (WASM niedostępny, shuffle działa dalej)'}loadWasm();
 function render(){const q=$('q').value.toLowerCase();$('list').innerHTML='';
 T.forEach((x,j)=>{if(filter!="all"&&x.k!=filter)return;if(q&&!(x.t+' '+x.p).toLowerCase().includes(q))return;
 const li=document.createElement('li');const b=document.createElement('button');b.className='track'+(j==i?' active':'');
@@ -421,7 +421,7 @@ for idx,d in enumerate(demots):
 urls=[""]+[p.replace("index.html","") for p in PAGES if p!="index.html"]+[f"rizzrywka/watch/{s}/" for s,_,_ in WATCH]+[f"rizzrywka/demot/{d['slug']}/" for d in demots]
 w("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(f"<url><loc>{BASE}/{u}</loc></url>" for u in urls)+"\n</urlset>\n")
 w("robots.txt",f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-w("sw.js","const C='rizz-v4';const A=['./','rizzrywka/','rizzrywka/demotplayer/','style.css','data/demots411.json','manifest.webmanifest','pawverse/','narzedzia/'];addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>skipWaiting())));addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x))))));addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>caches.match('./')))))\n")
+w("sw.js","const C='rizz-v5';const A=['./','rizzrywka/','rizzrywka/demotplayer/','radio/','rizz.wasm','style.css','data/demots411.json','manifest.webmanifest','pawverse/','narzedzia/'];addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>skipWaiting())));addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x))))));addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>e.request.mode=='navigate'?caches.match('./'):Response.error())))))\n")
 # proof: gzip page weight incl css+data amortised note, checksum over site files
 files=[]
 for dp,dn,fn in os.walk(ROOT):
@@ -434,7 +434,7 @@ for f in sorted(files):
 assets={}
 for f in files:
  ext=os.path.splitext(f)[1] or '(none)';a=assets.setdefault(ext,{"files":0,"bytes":0});a["files"]+=1;a["bytes"]+=os.path.getsize(os.path.join(ROOT,f))
-bundle={"files":len(files),"bytes":sum(os.path.getsize(os.path.join(ROOT,f)) for f in files),"by_ext":dict(sorted(assets.items())),"runtime":"static HTML + vanilla JS, zero dependencies, no build deps","tests":"python3 test.py","pwa":{"manifest":"manifest.webmanifest","icons":0,"icons_note":"honest: no icons yet, install prompt may not fire","service_worker":"sw.js rizz-v4","registered":True,"precache":["./","rizzrywka/","rizzrywka/demotplayer/","style.css","data/demots411.json","manifest.webmanifest","pawverse/","narzedzia/"],"offline_fallback":"cached home","offline_verified":"code+test only, real device unverified"}}
+bundle={"files":len(files),"bytes":sum(os.path.getsize(os.path.join(ROOT,f)) for f in files),"by_ext":dict(sorted(assets.items())),"runtime":"static HTML + vanilla JS, zero dependencies, no build deps","tests":"python3 test.py","pwa":{"manifest":"manifest.webmanifest","icons":0,"icons_note":"honest: no icons yet, install prompt may not fire","service_worker":"sw.js rizz-v5","registered":True,"precache":["./","rizzrywka/","rizzrywka/demotplayer/","radio/","rizz.wasm","style.css","data/demots411.json","manifest.webmanifest","pawverse/","narzedzia/"],"offline_fallback":"cached home","offline_verified":"code+test only, real device unverified"}}
 weights=sorted(len(gzip.compress(open(os.path.join(ROOT,p),'rb').read()))+len(gzip.compress(CSS.encode())) for p in PAGES)
 proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decision_refs":["#1866","#1867"],
 "canonical_urls":[BASE+"/","https://github.com/antlerpaw/sexiarz2"],"sitemap_url":BASE+"/sitemap.xml",

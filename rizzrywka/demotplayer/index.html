@@ -21,7 +21,7 @@ $('permalink').href='../demot/'+d.slug+'/';localStorage.rizz411=d.slug;history.r
 function move(x){if(V.length){i=(i+x+V.length)%V.length;show()}}
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 let wasmPick=null;
-fetch('../../rizz.wasm').then(r=>r.arrayBuffer()).then(b=>WebAssembly.instantiate(b)).then(({instance})=>{wasmPick=(seed,len)=>instance.exports.demot_index(seed,len);$('wasm').textContent='Silnik: Rust/WASM (rizz.wasm, demot_index) + JS fallback'}).catch(()=>{$('wasm').textContent='Silnik: JS fallback (WASM niedostępny)'});
+async function loadWasm(){for(const u of['../../rizz.wasm?v=5','../../rizz.wasm']){try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)continue;const b=await r.arrayBuffer(),m=new Uint8Array(b);if(b.byteLength<8||m[0]!==0||m[1]!==97||m[2]!==115||m[3]!==109)continue;const{instance}=await WebAssembly.instantiate(b);wasmPick=(seed,len)=>instance.exports.demot_index(seed,len);$('wasm').textContent='Silnik: Rust/WASM (rizz.wasm, demot_index) + JS fallback';return}catch(e){}}$('wasm').textContent='Silnik: JS fallback (WASM niedostępny, losowanie działa dalej)'}loadWasm();
 $('rand').onclick=()=>{if(V.length){const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;i=wasmPick?wasmPick(seed,V.length):Math.floor(Math.random()*V.length);show()}};
 $('season').onchange=()=>{i=0;filt()};$('q').oninput=()=>{i=0;filt()};
 $('share').onclick=()=>{const u=location.href;navigator.share?navigator.share({title:document.title,url:u}):navigator.clipboard&&navigator.clipboard.writeText(u)};

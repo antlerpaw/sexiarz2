@@ -12,7 +12,7 @@
  ],
  "sitemap_url": "https://antlerpaw.github.io/sexiarz2/sitemap.xml",
  "build": {
-  "checksum_sha256": "9aa80c0648bcfdc69f5c8d7bb0a456fe6e501ee38df7375d4db3aa89406f672b",
+  "checksum_sha256": "b1d7d6db38ea6c409db932c56e007a3220dc06a905e427c4577ff22ee8ac9bb7",
   "built_at": "2026-12-29",
   "stack": [
    "static HTML",
@@ -35,12 +35,12 @@
  "page_weight": {
   "budget_kb": 100,
   "measured_median_gzip_kb": 2.45,
-  "measured_max_gzip_kb": 10.07,
+  "measured_max_gzip_kb": 10.2,
   "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
  },
  "receipts": {
   "files": 470,
-  "bytes": 3024969,
+  "bytes": 3026449,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -52,15 +52,15 @@
    },
    ".html": {
     "files": 439,
-    "bytes": 1105395
+    "bytes": 1105965
    },
    ".js": {
     "files": 1,
-    "bytes": 508
+    "bytes": 574
    },
    ".json": {
     "files": 7,
-    "bytes": 76850
+    "bytes": 76880
    },
    ".lock": {
     "files": 1,
@@ -76,7 +76,7 @@
    },
    ".py": {
     "files": 2,
-    "bytes": 61211
+    "bytes": 62025
    },
    ".rs": {
     "files": 3,
@@ -113,12 +113,14 @@
    "manifest": "manifest.webmanifest",
    "icons": 0,
    "icons_note": "honest: no icons yet, install prompt may not fire",
-   "service_worker": "sw.js rizz-v4",
+   "service_worker": "sw.js rizz-v5",
    "registered": true,
    "precache": [
     "./",
     "rizzrywka/",
     "rizzrywka/demotplayer/",
+    "radio/",
+    "rizz.wasm",
     "style.css",
     "data/demots411.json",
     "manifest.webmanifest",

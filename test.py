@@ -40,5 +40,8 @@ pl=json.load(open('data/radio-playlist.json')); assert pl['tracks']==13 and pl['
 assert os.path.exists('paw/radio-check.paw')
 assert all(__import__('os').path.getsize(f'radio/eryksiu-{n}.wav')>400000 for n in ['rose-double-kick','teased-red-tom-fill','velvet-rose-half-time'])
 mp=json.load(open('data/music-pass.json')); assert mp['tracks']==13 and 'no fake XP' in mp['verified_future']
+lore=open('LORE-EN.md',encoding='utf8').read()
+for k in ['Sex Radio','Thirteen playable tracks','index.html','credits only','no game before the theme','Hand-drawn only','pex i senis']: assert k in lore,k
+assert 'LORE-EN.md' in open('README.md',encoding='utf8').read()
 print('ok sex radio 13 tracks (13 playable incl XM player, 3 Eryksiu original drum WAV, Music Pass local stamps),')
 print('ok 411 demots (137+274),',len(main),'main pages canonical/OG/JSON-LD,',len(locs),'absolute sitemap urls, player resume/search/swipe, tools cloud+kintsugi, 411 unique titles')

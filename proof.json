@@ -12,8 +12,8 @@
  ],
  "sitemap_url": "https://antlerpaw.github.io/sexiarz2/sitemap.xml",
  "build": {
-  "checksum_sha256": "7c03669b11b7fca401283962deaaa85ccd1ab99a4e581007a7a5dc1dcba44192",
-  "built_at": "2026-12-29",
+  "checksum_sha256": "dcad0856766b723f6edabcca54cd0b664b857ed16047f68537bddb5cdaa95fb2",
+  "built_at": "2026-12-30",
   "stack": [
    "static HTML",
    "Rust/WASM rizz.wasm 47 exports: search/filter/nav/stamps/tier/plural/face/cloud/viz/drum/XM-math/kintsugi, JS DOM glue + fallback",
@@ -39,20 +39,20 @@
   "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
  },
  "receipts": {
-  "files": 472,
-  "bytes": 3370675,
+  "files": 474,
+  "bytes": 3485941,
   "by_ext": {
-   "(none)": {
-    "files": 1,
-    "bytes": 13
-   },
    ".css": {
     "files": 1,
     "bytes": 2795
    },
+   ".gitignore": {
+    "files": 1,
+    "bytes": 13
+   },
    ".html": {
     "files": 439,
-    "bytes": 1117803
+    "bytes": 1223134
    },
    ".js": {
     "files": 1,
@@ -74,9 +74,13 @@
     "files": 2,
     "bytes": 2435
    },
+   ".png": {
+    "files": 2,
+    "bytes": 9217
+   },
    ".py": {
     "files": 2,
-    "bytes": 67446
+    "bytes": 67998
    },
    ".rs": {
     "files": 3,
@@ -100,7 +104,7 @@
    },
    ".webmanifest": {
     "files": 1,
-    "bytes": 169
+    "bytes": 335
    },
    ".xml": {
     "files": 1,
@@ -115,8 +119,8 @@
   "tests": "python3 test.py",
   "pwa": {
    "manifest": "manifest.webmanifest",
-   "icons": 0,
-   "icons_note": "honest: no icons yet, install prompt may not fire",
+   "icons": 2,
+   "icons_note": "code-drawn rose icon-192.png + icon-512.png, zero AI graphics",
    "service_worker": "sw.js rizz-v7",
    "registered": true,
    "precache": [
@@ -169,12 +173,15 @@
   "sex_radio_own_wav_rust": true,
   "sex_radio_builtin_synth": 4,
   "sex_radio_shuffle_rust_wasm": true,
-  "sex_radio_playlist_json": true
+  "sex_radio_playlist_json": true,
+  "canonical_directory_url": true,
+  "og_image": true,
+  "theme_color": true
  },
  "proof_urls": [
   "https://antlerpaw.github.io/sexiarz2/",
   "https://antlerpaw.github.io/sexiarz2/rizzrywka/demotplayer/"
  ],
- "updated_at": "2026-12-29",
- "version": 11
+ "updated_at": "2026-12-30",
+ "version": 12
 }

@@ -12,11 +12,11 @@ def page(path,title,desc,body,depth=None,ld="WebPage"):
  d=path.count('/') if depth is None else depth
  pre="../"*d
  nav="".join(f'<a href="{pre}{u or "./"}">{t}</a>' for u,t in NAV)
- canon=f"{BASE}/{path}"
+ canon=f"{BASE}/"+path.removesuffix("index.html")
  return f'''<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{canon}"><meta property="og:type" content="website"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="{pre}style.css"><link rel="manifest" href="{pre}manifest.webmanifest">
+<link rel="canonical" href="{canon}"><meta property="og:type" content="website"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#c2183f"><meta property="og:image" content="{BASE}/icon-512.png"><meta name="twitter:image" content="{BASE}/icon-512.png">
+<link rel="stylesheet" href="{pre}style.css"><link rel="manifest" href="{pre}manifest.webmanifest"><link rel="icon" href="{pre}icon-192.png">
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":ld,"name":title,"description":desc,"url":canon,"inLanguage":"pl"},ensure_ascii=False)}</script></head>
 <body><header><a class="brand" href="{pre}./">🌹 SEXIARZ2 🥁</a><nav aria-label="Główna">{nav}</nav></header><main>{body}</main>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("{pre}sw.js")</script><footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="{pre}proof.json">proof.json</a> · <a href="{pre}sitemap.xml">sitemap</a></footer></body></html>'''
@@ -490,6 +490,6 @@ proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decisio
 "counts":{"demots":411,"season1":137,"season2":274,"watch_pages":len(WATCH),"main_pages":len(PAGES),"sitemap_urls":len(urls)},
 "page_weight":{"budget_kb":100,"measured_median_gzip_kb":round(weights[len(weights)//2]/1024,2),"measured_max_gzip_kb":round(weights[-1]/1024,2),"method":"gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"},
 "receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True},
-"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2026-12-29","version":11}
+"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2026-12-29","version":12}
 w("proof.json",json.dumps(proof,ensure_ascii=False,indent=1)+"\n")
 print("pages",len(PAGES),"watch",len(WATCH),"demots",len(demots),"sitemap",len(urls),"median_gzip_kb",proof["page_weight"]["measured_median_gzip_kb"],"max",proof["page_weight"]["measured_max_gzip_kb"],"checksum",h.hexdigest()[:16])

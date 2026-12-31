@@ -14,7 +14,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==14 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==15 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -59,6 +59,18 @@ for u in ['https://antlerpaw.github.io/sexiarz2/','https://antlerpaw.github.io/s
 assert '411 demotów' in ll and '429 absolutnych' in ll and '13 grywalnych' in ll and 'zero AI graphics' in ll
 assert 'llms.txt' in open('build.py',encoding='utf8').read() and proof['checks']['llms_txt_discovery']
 assert 'llms.txt' not in sm
+
+import xml.etree.ElementTree as ET
+_feed=ET.parse('feed.xml').getroot()
+assert _feed.tag=='rss' and _feed.get('version')=='2.0'
+_items=_feed.findall('./channel/item'); assert len(_items)==6,len(_items)
+_guids=[i.findtext('guid') for i in _items]; assert len(set(_guids))==6
+for i in _items:
+ assert i.findtext('link').startswith('https://antlerpaw.github.io/sexiarz2/'),i.findtext('link')
+ assert i.findtext('pubDate')=='Thu, 31 Dec 2026 00:00:00 +0100'
+assert 'feed.xml' in open('build.py',encoding='utf8').read() and proof['checks']['rss_feed']
+assert 'feed.xml' not in sm and '../feed.xml' in open('posts/index.html',encoding='utf8').read()
+assert '](https://antlerpaw.github.io/sexiarz2/feed.xml)' in ll
 print('ok sex radio 13 tracks (13 playable incl XM player, 3 Eryksiu original drum WAV, Music Pass local stamps),')
 for p in main:
  s=open(p,encoding='utf8').read(); assert 'index.html"' not in s.split('</head>')[0].split('canonical')[1].split('>')[0],p; assert 'og:image' in s and 'theme-color' in s,p

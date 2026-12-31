@@ -19,6 +19,7 @@
 - [proof.json](https://antlerpaw.github.io/sexiarz2/proof.json): checksum buildu, liczniki i receipts zamiast claims.
 - [Demoty JSON](https://antlerpaw.github.io/sexiarz2/data/demots411.json): dane 411 demotów używane przez player.
 - [Playlista radia JSON](https://antlerpaw.github.io/sexiarz2/data/radio-playlist.json): 13 utworów Sex Radio z kredytami.
+- [Feed RSS](https://antlerpaw.github.io/sexiarz2/feed.xml): najnowsze posty i działy Sexiarz2 w RSS 2.0.
 
 ## Zasady cytowania
 - Grafiki wyłącznie ręcznie rysowane w kodzie, zero AI graphics.

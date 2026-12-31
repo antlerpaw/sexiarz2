@@ -187,7 +187,7 @@ $('sitemapstamp').textContent=localStorage.cloudStamp?'🍩 bumpy sata andagi st
 TOOLS=TOOLS.replace('WASMGLUE_TOOLS',wasm_glue('../','wasmtools','Silnik narzędzi'))
 PAGES["narzedzia/index.html"]=("Narzędzia - Cloud Intermission, Kintsugi, Format Lab","Narzędzia Rizzrywki: Przerwa na chmurę (10s, stamp, resume), Kintsugi Demot Repair (upload, złota rysa, PNG), Format Lab 5 szablonów.",TOOLS)
 PAGES["posts/index.html"]=("Posts - Rózoziomki piszą","Posty Rizzrywki Eryksiu: SEO, visual kei, swarm i proof.",
-"<h1>Posts 🌹</h1>"+cards([("Search Engines Catalogue Feelings, Humans Collect Them","Rose Drum Radio, odcinek w przygotowaniu. Publikacja po akceptacji.",'<a href="../pawverse/">Rose Drum district</a>'),("Proof nie claims","Jak mierzymy page weight, checksum i canonical, zamiast ogłaszać sukces.",'<a href="../proof.json">proof.json (receipts)</a>'),("411 demotów, zero bloatu","Sezon 1: 137, sezon 2: 274. Player z resume i search.",'<a href="../rizzrywka/demotplayer/">Demotplayer 411</a>')]))
+"<h1>Posts 🌹</h1><p>Subskrybuj przez <a href=\"../feed.xml\">feed RSS</a> - posty i nowe działy bez odświeżania strony.</p>"+cards([("Search Engines Catalogue Feelings, Humans Collect Them","Rose Drum Radio, odcinek w przygotowaniu. Publikacja po akceptacji.",'<a href="../pawverse/">Rose Drum district</a>'),("Proof nie claims","Jak mierzymy page weight, checksum i canonical, zamiast ogłaszać sukces.",'<a href="../proof.json">proof.json (receipts)</a>'),("411 demotów, zero bloatu","Sezon 1: 137, sezon 2: 274. Player z resume i search.",'<a href="../rizzrywka/demotplayer/">Demotplayer 411</a>')]))
 PAGES["rozoziomki/index.html"]=("Rózoziomki - drużyna róż","Rózoziomki: cwel buduje, Osaka chmura, pedał registry, debil telefon, Eryksiu róże i SEO.",
 "<h1>Rózoziomki 🌹🐾</h1><p>cwel buduje, Osaka chmura, pedał registry, debil telefon, Eryksiu róże, perkusja i SEO CEO. Project talk w #gadka, proof zamiast claims.</p>")
 PAGES["wsparcie/index.html"]=("Wsparcie Rizzrywki","Wsparcie Rizzrywki Eryksiu: najpierw traffic proof, potem supporter stamp pack. Bez obietnic milionów.",
@@ -491,12 +491,27 @@ w("llms.txt",f"""# Sexiarz2
 - [proof.json]({BASE}/proof.json): checksum buildu, liczniki i receipts zamiast claims.
 - [Demoty JSON]({BASE}/data/demots411.json): dane 411 demotów używane przez player.
 - [Playlista radia JSON]({BASE}/data/radio-playlist.json): 13 utworów Sex Radio z kredytami.
+- [Feed RSS]({BASE}/feed.xml): najnowsze posty i działy Sexiarz2 w RSS 2.0.
 
 ## Zasady cytowania
 - Grafiki wyłącznie ręcznie rysowane w kodzie, zero AI graphics.
 - Utwory radia mają kredyty w playliście JSON; hotlinkowane utwory nie są rehostowane.
 - Liczby (411 demotów, 429 URL-i, 13 utworów) weryfikuje proof.json i test.py w repozytorium https://github.com/antlerpaw/sexiarz2
 """)
+# feed.xml: RSS 2.0 for readers/search; curated items, absolute links/guids,
+# counts proof-backed, fixed pubDate so rebuilds stay byte-idempotent.
+FEED_ITEMS=[("Proof nie claims","Jak mierzymy page weight, checksum i canonical, zamiast ogłaszać sukces.","posts/","proof-nie-claims"),
+("411 demotów, zero bloatu","Sezon 1: 137, sezon 2: 274. Player z resume, search, klawiaturą i swipe.","rizzrywka/demotplayer/","demotplayer-411"),
+("Sex Radio: 13 grywalnych utworów","3 oryginalne tracki perkusyjne Eryksiu, player XM w JS, Music Pass ze stampami lokalnie.","radio/","sex-radio-13"),
+("Filmy i seriale z fabułą","Funny Swarm Haram, GNUśni Kosmici i inne serie z obrazami hand-drawn i finałem.","rizzrywka/filmy/","filmy-seriale"),
+("Search Engines Catalogue Feelings, Humans Collect Them","Rose Drum Radio, odcinek w przygotowaniu. Publikacja po akceptacji.","posts/","rose-drum-radio"),
+("llms.txt: mapa dla AI i wyszukiwarki","Kuratorowana mapa Sexiarz2 z absolutnymi linkami i zasadami cytowania.","llms.txt","llms-txt")]
+w("feed.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n'
+ f"<title>Sexiarz2 - posty i działy</title><link>{BASE}/</link><description>Epicki humor, demoty, seriale i Sex Radio Eryksiu i Antler &amp; Paw. Maximal roses, hand-drawn only, proof nie claims.</description>"
+ f"<language>pl</language><atom:link href=\"{BASE}/feed.xml\" rel=\"self\" type=\"application/rss+xml\"/>"
+ f"<image><url>{BASE}/icon-512.png</url><title>Sexiarz2</title><link>{BASE}/</link></image>\n"
+ +"\n".join(f"<item><title>{html.escape(t)}</title><link>{BASE}/{u}</link><guid isPermaLink=\"false\">{BASE}/feed.xml#{g}</guid><pubDate>Thu, 31 Dec 2026 00:00:00 +0100</pubDate><description>{html.escape(d)}</description></item>" for t,d,u,g in FEED_ITEMS)
+ +"\n</channel></rss>\n")
 # Branded 404: GitHub Pages serves this at any depth, so every link/asset is
 # absolute under /sexiarz2/ (relative paths would break on deep dead URLs).
 w("404.html",f"""<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -529,7 +544,7 @@ proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decisio
 "build":{"checksum_sha256":h.hexdigest(),"built_at":"2026-12-31","stack":["static HTML","Rust/WASM rizz.wasm 47 exports: search/filter/nav/stamps/tier/plural/face/cloud/viz/drum/XM-math/kintsugi, JS DOM glue + fallback","vanilla JS fallback no eval","PWA service worker","JSON data","hand-drawn SVG scenes"],"builder":"build.py (zero deps)"},
 "counts":{"demots":411,"season1":137,"season2":274,"watch_pages":len(WATCH),"main_pages":len(PAGES),"sitemap_urls":len(urls)},
 "page_weight":{"budget_kb":100,"measured_median_gzip_kb":round(weights[len(weights)//2]/1024,2),"measured_max_gzip_kb":round(weights[-1]/1024,2),"method":"gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"},
-"receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True},
-"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2026-12-31","version":14}
+"receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True,"rss_feed":True},
+"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2026-12-31","version":15}
 w("proof.json",json.dumps(proof,ensure_ascii=False,indent=1)+"\n")
 print("pages",len(PAGES),"watch",len(WATCH),"demots",len(demots),"sitemap",len(urls),"median_gzip_kb",proof["page_weight"]["measured_median_gzip_kb"],"max",proof["page_weight"]["measured_max_gzip_kb"],"checksum",h.hexdigest()[:16])

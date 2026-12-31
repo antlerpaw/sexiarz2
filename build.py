@@ -2,8 +2,12 @@
 """Zero-dep static builder: separate pages, canonical/OG/JSON-LD, sitemap, proof.
 Original content only; mirrors public structure, no wholesale media import."""
 import json, hashlib, gzip, os, html
+from validate_data import validate_demots
 BASE="https://antlerpaw.github.io/sexiarz2"
 ROOT=os.path.dirname(os.path.abspath(__file__))
+with open(os.path.join(ROOT,"data/demots411.json"),encoding="utf8") as _data_file:
+ _dem=json.load(_data_file)
+validate_demots(_dem)
 def w(p,s):
  os.makedirs(os.path.join(ROOT,os.path.dirname(p)) or ROOT,exist_ok=True)
  open(os.path.join(ROOT,p),'w',encoding='utf8').write(s)
@@ -454,7 +458,6 @@ ACT=["czeka epicko","budzi agentów","kwitnie na beat","zbiera stampy","indeksuj
 TWIST=["i nic się nie dzieje","a proof rośnie","bez jednego bloatu","na jednym thumbie","w portrait i landscape","offline też","z wielkim finałem","shape, nie tylko color","moderacja przed publish","resume po reloadzie","swipe i strzałki","maximal roses, czytelnie"]
 PUNCH=["proof, nie claims - róża ma receipts","nic się nie wydarzyło. gratulacje, to był żart","zero bloatu, a finał jak solo perkusji","jeden kciuk, zero wymówek","offline też działa, chmura potwierdza","kształt, nie tylko kolor - jak fryzura visual kei","tapnij werbel, róże same zakwitną","moderacja przed publish, humor po","maximal roses, ale kontrast czytelny z kosmosu","stamp zdobyty, chmura udaje że nie płacze","canonical absolutny, żart względnie dobry","sitemap ma 429 URL-i, ten demot ma jeden cel"]
 ICONS=["🌹","🥁","☁️","🍩","🐾","✨","🔥","🏆","👁️","💋"]
-_dem=json.load(open(os.path.join(ROOT,"data/demots411.json")))
 for _i,_d in enumerate(_dem):
  _d["title"]=f"{SUBJ[_i%12]} {ACT[(_i//12)%12]}: {TWIST[(_i//144)%12]}" if _i>=144 else f"{SUBJ[_i%12]} {ACT[(_i//12)%12]}"
  _d["punch"]=PUNCH[_i%12]+(" · sezon 2, róże dojrzalsze" if _d["season"]==2 and _i%3==0 else "")

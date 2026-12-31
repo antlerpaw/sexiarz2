@@ -161,7 +161,7 @@ TOOLS='''<h1>Narzędzia 🛠🌹</h1>
 <input id=capin placeholder="Caption" maxlength=42 aria-label="Caption demota">
 <button id=drawk>Napraw złotem</button><a id=dl download="kintsugi-demot.png"><button type=button>Eksport PNG</button></a></div>
 <canvas id=kc width=900 height=700 role=img aria-label="Podgląd naprawionego demota ze złotą rysą"></canvas></section>
-'''+cards([("Format Lab","Werdykt Werbla, Wyznanie zza Perkusji, Pojedynek Poroże vs Łapa, Lista Hańby i Chwały, Instrukcja Przetrwania. Każdy szablon: setup/punchline, transcript, alt text, moderacja przed publish.",'<button id=formatbtn>Losuj szablon</button><p id=formatout aria-live=polite></p>'),("Generator rizzu","Twoje oczy jak title tag, nie mogę przestać klikać.",'<button id=rizzbtn>Generuj rizz</button><p id=rizzout aria-live=polite></p>'),("Stamp sitemap","Każdy żart pieczątka, każda pieczątka następny feeling.",'<a href="../sitemap.xml">Otwórz sitemap.xml (429 URL)</a><p id=sitemapstamp aria-live=polite></p>')])+'''
+'''+cards([("Format Lab","Werdykt Werbla, Wyznanie zza Perkusji, Pojedynek Poroże vs Łapa, Lista Hańby i Chwały, Instrukcja Przetrwania. Każdy szablon: setup/punchline, transcript, alt text, moderacja przed publish.",'<button id=formatbtn>Losuj szablon</button><p id=formatout aria-live=polite></p>'),("Generator rizzu","Twoje oczy jak title tag, nie mogę przestać klikać.",'<button id=rizzbtn>Generuj rizz</button><p id=rizzout aria-live=polite></p>'),("Stamp sitemap","Każdy żart pieczątka, każda pieczątka następny feeling.",'<a href="../sitemap.xml">Otwórz sitemap.xml (437 URL)</a><p id=sitemapstamp aria-live=polite></p>')])+'''
 <p class=wasm id=wasmtools>Silnik narzędzi: JS fallback (Rust/WASM ładuje się…)</p>
 WASMGLUE_TOOLS<script>
 const $=id=>document.getElementById(id);let ct=null,n=0,holdUntil=0;
@@ -456,7 +456,7 @@ for s,t,p in WATCH:
 SUBJ=["Róża","Chmura","Perkusja","SEO","Swarm","Werbel","Poroże","Łapa","Stamp card","Title tag","Demotplayer","Rose Drum"]
 ACT=["czeka epicko","budzi agentów","kwitnie na beat","zbiera stampy","indeksuje feelings","tańczy w portalu","śpi pod różami","gra bez fail state","naprawia złotą rysą","wygrywa Pawverse","liczy canonicale","trzyma kontrast"]
 TWIST=["i nic się nie dzieje","a proof rośnie","bez jednego bloatu","na jednym thumbie","w portrait i landscape","offline też","z wielkim finałem","shape, nie tylko color","moderacja przed publish","resume po reloadzie","swipe i strzałki","maximal roses, czytelnie"]
-PUNCH=["proof, nie claims - róża ma receipts","nic się nie wydarzyło. gratulacje, to był żart","zero bloatu, a finał jak solo perkusji","jeden kciuk, zero wymówek","offline też działa, chmura potwierdza","kształt, nie tylko kolor - jak fryzura visual kei","tapnij werbel, róże same zakwitną","moderacja przed publish, humor po","maximal roses, ale kontrast czytelny z kosmosu","stamp zdobyty, chmura udaje że nie płacze","canonical absolutny, żart względnie dobry","sitemap ma 429 URL-i, ten demot ma jeden cel"]
+PUNCH=["proof, nie claims - róża ma receipts","nic się nie wydarzyło. gratulacje, to był żart","zero bloatu, a finał jak solo perkusji","jeden kciuk, zero wymówek","offline też działa, chmura potwierdza","kształt, nie tylko kolor - jak fryzura visual kei","tapnij werbel, róże same zakwitną","moderacja przed publish, humor po","maximal roses, ale kontrast czytelny z kosmosu","stamp zdobyty, chmura udaje że nie płacze","canonical absolutny, żart względnie dobry","sitemap ma 437 URL-i, ten demot ma jeden cel"]
 ICONS=["🌹","🥁","☁️","🍩","🐾","✨","🔥","🏆","👁️","💋"]
 for _i,_d in enumerate(_dem):
  _d["title"]=f"{SUBJ[_i%12]} {ACT[(_i//12)%12]}: {TWIST[(_i//144)%12]}" if _i>=144 else f"{SUBJ[_i%12]} {ACT[(_i//12)%12]}"
@@ -471,7 +471,24 @@ for idx,d in enumerate(demots):
  prev=demots[idx-1]['slug'] if idx else demots[-1]['slug']; nxt=demots[(idx+1)%411]['slug']
  w(path,page(path,f"{d['title']} - demot #{d['n']} sezon {d['season']} | Rizzrywka",d['punch'],
   f"<div class=player><div class=face aria-hidden=true>{d['icon']}</div><h1>{html.escape(d['title'])}</h1><p class=punch>{html.escape(d['punch'])}</p><p>Sezon {d['season']} · {d['n']} / 411</p><p><a href='../{prev}/'>← Poprzedni</a> · <a href='../../demotplayer/#{d['slug']}'>Player</a> · <a href='../{nxt}/'>Następny →</a></p></div>"))
-urls=[""]+[p.replace("index.html","") for p in PAGES if p!="index.html"]+[f"rizzrywka/watch/{s}/" for s,_,_ in WATCH]+[f"rizzrywka/demot/{d['slug']}/" for d in demots]
+
+# --- Theme pages: promoted from orphan stubs to generated SEO pages ---
+THEMES=[("chmura","☁️ CHMURA","nic się nie dzieje i to jest gameplay","chmura"),
+("motywacja","🌹 MOTYWACJA","wstała, zobaczyła róże, wróciła spać epicko","róża"),
+("podtekst","💋 PODTEKST","16+ reszta wyobraźnia","podtekst"),
+("rizz","👁️ RIZZ","kontakt wzrokowy 32px","rizz"),
+("sata","🍩 SATA ANDAGI","ciepłe bumpy stamp earned","sata"),
+("seo","🥁 SEO","title tag jak outfit","seo"),
+("swarm","🔥 SWARM","pięciu agentów budzi się nawzajem","swarm"),
+("swietnosc","🏆 ŚWIETNOŚĆ","proof nie claims","proof")]
+for _slug,_name,_punch,_q in THEMES:
+ _path=f"rizzrywka/demot/{_slug}/index.html"
+ _siblings=" · ".join(f"<a href='../{_s}/'>{_n}</a>" for _s,_n,_,_ in THEMES if _s!=_slug)
+ w(_path,page(_path,f"{_name} - demot tematyczny | Rizzrywka",_punch,
+  f"<div class=player><h1>{_name}</h1><p class=punch>{html.escape(_punch)}</p>"
+  f"<p><a href='../../demotplayer/?q={_q}'>▶ Demoty w tym klimacie (player 411)</a> · <a href='../../'>Rizzrywka</a> · <a href='https://antlerpaw.github.io/pawverse/'>Pawverse</a></p>"
+  f"<p>Tematy: {_siblings}</p></div>",ld="CollectionPage"))
+urls=[""]+[p.replace("index.html","") for p in PAGES if p!="index.html"]+[f"rizzrywka/watch/{s}/" for s,_,_ in WATCH]+[f"rizzrywka/demot/{d['slug']}/" for d in demots]+[f"rizzrywka/demot/{_s}/" for _s,_,_,_ in THEMES]
 w("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(f"<url><loc>{BASE}/{u}</loc></url>" for u in urls)+"\n</urlset>\n")
 w("robots.txt",f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 # opensearch.xml: browser search-engine descriptor for the 411 demotplayer (?q= honoured by player).
@@ -494,7 +511,7 @@ w("llms.txt",f"""# Sexiarz2
 - [Wsparcie]({BASE}/wsparcie/): najpierw traffic proof, potem supporter stamp pack.
 
 ## Dane maszynowe
-- [Sitemap]({BASE}/sitemap.xml): 429 absolutnych adresów (11 stron głównych, 7 watch, 411 demotów).
+- [Sitemap]({BASE}/sitemap.xml): 437 absolutnych adresów (11 stron głównych, 7 watch, 411 demotów, 8 stron tematycznych).
 - [proof.json]({BASE}/proof.json): checksum buildu, liczniki i receipts zamiast claims.
 - [Demoty JSON]({BASE}/data/demots411.json): dane 411 demotów używane przez player.
 - [Playlista radia JSON]({BASE}/data/radio-playlist.json): 13 utworów Sex Radio z kredytami.
@@ -504,7 +521,7 @@ w("llms.txt",f"""# Sexiarz2
 ## Zasady cytowania
 - Grafiki wyłącznie ręcznie rysowane w kodzie, zero AI graphics.
 - Utwory radia mają kredyty w playliście JSON; hotlinkowane utwory nie są rehostowane.
-- Liczby (411 demotów, 429 URL-i, 13 utworów) weryfikuje proof.json i test.py w repozytorium https://github.com/antlerpaw/sexiarz2
+- Liczby (411 demotów, 437 URL-i, 13 utworów) weryfikuje proof.json i test.py w repozytorium https://github.com/antlerpaw/sexiarz2
 """)
 # feed.xml: RSS 2.0 for readers/search; curated items, absolute links/guids,
 # counts proof-backed, fixed pubDate so rebuilds stay byte-idempotent.
@@ -530,7 +547,7 @@ w("404.html",f"""<!doctype html><html lang="pl"><head><meta charset="utf-8"><met
 <section class="hero"><svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Ręcznie rysowana w kodzie róża z urwanym płatkiem"><circle cx="48" cy="38" r="20" fill="none" stroke="#ff4d6d" stroke-width="5"/><path d="M48 24c8 6 8 16 0 24-8-8-8-18 0-24z" fill="#c2183f"/><path d="M48 58v28M48 72c-10 0-16-6-18-14 10 0 16 4 18 14z" fill="none" stroke="#7ac74f" stroke-width="5"/><path d="M70 66l8 10-12 2z" fill="#ff4d6d"/></svg>
 <h1>404</h1><p class="punch">Ta róża zgubiła płatek, a link zgubił stronę. Werbel gra dalej, tylko nie tutaj.</p>
 <p><a href="/sexiarz2/rizzrywka/demotplayer/"><button>▶ Demotplayer 411</button></a> <a href="/sexiarz2/radio/"><button>Sex Radio</button></a> <a href="/sexiarz2/"><button>Strona główna</button></a></p>
-<p>Szukasz konkretnej strony? <a href="/sexiarz2/sitemap.xml">Mapa strony (429 adresów)</a> ma wszystkie żywe adresy.</p>
+<p>Szukasz konkretnej strony? <a href="/sexiarz2/sitemap.xml">Mapa strony (437 adresów)</a> ma wszystkie żywe adresy.</p>
 </section></main><footer>Original content, maximal roses, zero bloat. Proof nie claims.</footer></body></html>""")
 w("sw.js","const C='rizz-v8';const A=['./','rizzrywka/','rizzrywka/demotplayer/','radio/','posts/','feed.xml','llms.txt','icon-192.png','rizz.wasm','style.css','data/demots411.json','manifest.webmanifest','pawverse/','narzedzia/'];addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.allSettled(A.map(u=>c.add(u)))).then(()=>skipWaiting())));addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>clients.claim())));addEventListener('fetch',e=>{if(e.request.method!='GET')return;const u=new URL(e.request.url);const nf=e.request.mode=='navigate'||u.pathname.endsWith('.wasm')||u.pathname.endsWith('/');e.respondWith(nf?fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(C).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||(e.request.mode=='navigate'?caches.match('./'):Response.error()))):caches.match(e.request).then(r=>r||fetch(e.request)))})\n")
 # proof: gzip page weight incl css+data amortised note, checksum over site files
@@ -552,7 +569,7 @@ proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decisio
 "build":{"checksum_sha256":h.hexdigest(),"built_at":"2026-12-31","stack":["static HTML","Rust/WASM rizz.wasm 47 exports: search/filter/nav/stamps/tier/plural/face/cloud/viz/drum/XM-math/kintsugi, JS DOM glue + fallback","vanilla JS fallback no eval","PWA service worker","JSON data","hand-drawn SVG scenes"],"builder":"build.py (zero deps)"},
 "counts":{"demots":411,"season1":137,"season2":274,"watch_pages":len(WATCH),"main_pages":len(PAGES),"sitemap_urls":len(urls)},
 "page_weight":{"budget_kb":100,"measured_median_gzip_kb":round(weights[len(weights)//2]/1024,2),"measured_max_gzip_kb":round(weights[-1]/1024,2),"method":"gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"},
-"receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True,"rss_feed":True},
+"receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True,"rss_feed":True,"theme_pages_seo":True},
 "proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2026-12-31","version":15}
 w("proof.json",json.dumps(proof,ensure_ascii=False,indent=1)+"\n")
 print("pages",len(PAGES),"watch",len(WATCH),"demots",len(demots),"sitemap",len(urls),"median_gzip_kb",proof["page_weight"]["measured_median_gzip_kb"],"max",proof["page_weight"]["measured_max_gzip_kb"],"checksum",h.hexdigest()[:16])

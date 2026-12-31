@@ -11,7 +11,7 @@ for p in main:
 player=open('rizzrywka/demotplayer/index.html',encoding='utf8').read()
 for k in ['demots411.json','localStorage.rizz411','ArrowRight','touchend','season','share']: assert k in player,k
 sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
-assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411,len(locs)
+assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
 proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==15 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
@@ -27,7 +27,7 @@ assert len({d['title'] for d in D})==411
 assert not any('Lena' in d['title']+d['punch'] for d in D)
 paw=open('pawverse/index.html',encoding='utf8').read()
 for k in ['id=drum','roseDrumHits','id=locker','bumpy sata andagi stamp','stamp wylądował','ENTER PAWVERSE','Sitemap of Feelings']: assert k in paw,k
-for k in ['ojej. chmura zauważyła','bumpy sata andagi stamp zdobyty','id=formatbtn','id=rizzbtn','sitemap.xml (429']: assert k in tools,k
+for k in ['ojej. chmura zauważyła','bumpy sata andagi stamp zdobyty','id=formatbtn','id=rizzbtn','sitemap.xml (437']: assert k in tools,k
 css=open('style.css',encoding='utf8').read()
 for k in ['scroll-margin-top','header{position:static}','overflow-x:auto','.drum{']: assert k in css,k
 posts=open('posts/index.html',encoding='utf8').read(); assert 'proof.json (receipts)' in posts
@@ -57,7 +57,7 @@ ll=open('llms.txt',encoding='utf8').read()
 assert ll.startswith('# Sexiarz2\n') and '> Sexiarz2 Eryksiu' in ll
 for u in ['https://antlerpaw.github.io/sexiarz2/','https://antlerpaw.github.io/sexiarz2/rizzrywka/demotplayer/','https://antlerpaw.github.io/sexiarz2/radio/','https://antlerpaw.github.io/sexiarz2/sitemap.xml','https://antlerpaw.github.io/sexiarz2/proof.json']:
  assert f']({u})' in ll,u
-assert '411 demotów' in ll and '429 absolutnych' in ll and '13 grywalnych' in ll and 'zero AI graphics' in ll
+assert '411 demotów' in ll and '437 absolutnych' in ll and '13 grywalnych' in ll and 'zero AI graphics' in ll
 assert 'llms.txt' in open('build.py',encoding='utf8').read() and proof['checks']['llms_txt_discovery']
 assert 'llms.txt' not in sm
 
@@ -94,6 +94,12 @@ for _d in D:
 for _w in os.listdir('rizzrywka/watch'):
  _s=open(f'rizzrywka/watch/{_w}/index.html',encoding='utf8').read()
  for _k in ['og:site_name','og:locale','twitter:title','twitter:description','og:image:width','og:image:alt','twitter:image:alt']: assert _k in _s,(_w,_k)
+
+for _th in ['chmura','motywacja','podtekst','rizz','sata','seo','swarm','swietnosc']:
+ _s=open(f'rizzrywka/demot/{_th}/index.html',encoding='utf8').read()
+ for _k in ['rel="canonical" href="https://antlerpaw.github.io/sexiarz2/rizzrywka/demot/'+_th+'/"','og:site_name','og:locale','twitter:title','twitter:description','og:image:width','og:image:alt','twitter:image:alt','application/ld+json','CollectionPage','demotplayer/?q=']: assert _k in _s,(_th,_k)
+ assert f'https://antlerpaw.github.io/sexiarz2/rizzrywka/demot/{_th}/' in locs,_th
+assert proof['checks']['theme_pages_seo'] and proof['counts']['sitemap_urls']==437
 print('ok sex radio 13 tracks (13 playable incl XM player, 3 Eryksiu original drum WAV, Music Pass local stamps),')
 for p in main:
  s=open(p,encoding='utf8').read(); assert 'index.html"' not in s.split('</head>')[0].split('canonical')[1].split('>')[0],p; assert 'og:image' in s and 'theme-color' in s,p

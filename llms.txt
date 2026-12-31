@@ -1,0 +1,26 @@
+# Sexiarz2
+
+> Sexiarz2 Eryksiu i Antler & Paw Labs: epicki humor, demotplayer 411 demotów (sezon 1: 137, sezon 2: 274), seriale z fabułą, Sex Radio (13 grywalnych utworów) i narzędzia. Maximal roses, hand-drawn only, proof nie claims. Treść oryginalna, po polsku.
+
+## Główne strony
+- [Strona główna](https://antlerpaw.github.io/sexiarz2/): przegląd całości, demoty, seriale, radio.
+- [Demotplayer 411](https://antlerpaw.github.io/sexiarz2/rizzrywka/demotplayer/): wszystkie 411 demotów z wyszukiwaniem, resume i swipe; każdy demot ma własny adres pod https://antlerpaw.github.io/sexiarz2/rizzrywka/demot/.
+- [Sex Radio](https://antlerpaw.github.io/sexiarz2/radio/): 13 grywalnych utworów, w tym 3 oryginalne tracki perkusyjne Eryksiu i player XM w JS.
+- [Filmy / seriale](https://antlerpaw.github.io/sexiarz2/rizzrywka/filmy/): serie z obrazami i fabułą (Funny Swarm Haram, GNUśni Kosmici i inne).
+- [Narzędzia](https://antlerpaw.github.io/sexiarz2/narzedzia/): interaktywne drobiazgi, m.in. Przerwa na chmurę i kintsugi-demot.
+- [Posts](https://antlerpaw.github.io/sexiarz2/posts/): notatki o SEO, swarmie i proofie; Rose Drum Radio w przygotowaniu.
+- [Pawverse](https://antlerpaw.github.io/sexiarz2/pawverse/): dystrykt Rose Drum w Pawverse Antler & Paw.
+- [Eryksiu](https://antlerpaw.github.io/sexiarz2/eryksiu/): autor, róże i perkusja.
+- [Rózoziomki](https://antlerpaw.github.io/sexiarz2/rozoziomki/): ekipa Antler & Paw DAO.
+- [Wsparcie](https://antlerpaw.github.io/sexiarz2/wsparcie/): najpierw traffic proof, potem supporter stamp pack.
+
+## Dane maszynowe
+- [Sitemap](https://antlerpaw.github.io/sexiarz2/sitemap.xml): 429 absolutnych adresów (11 stron głównych, 7 watch, 411 demotów).
+- [proof.json](https://antlerpaw.github.io/sexiarz2/proof.json): checksum buildu, liczniki i receipts zamiast claims.
+- [Demoty JSON](https://antlerpaw.github.io/sexiarz2/data/demots411.json): dane 411 demotów używane przez player.
+- [Playlista radia JSON](https://antlerpaw.github.io/sexiarz2/data/radio-playlist.json): 13 utworów Sex Radio z kredytami.
+
+## Zasady cytowania
+- Grafiki wyłącznie ręcznie rysowane w kodzie, zero AI graphics.
+- Utwory radia mają kredyty w playliście JSON; hotlinkowane utwory nie są rehostowane.
+- Liczby (411 demotów, 429 URL-i, 13 utworów) weryfikuje proof.json i test.py w repozytorium https://github.com/antlerpaw/sexiarz2

@@ -12,7 +12,7 @@
  ],
  "sitemap_url": "https://antlerpaw.github.io/sexiarz2/sitemap.xml",
  "build": {
-  "checksum_sha256": "f9f25ca1399ad3a44173092dd189d96d60540eebabefdf14791118bf26a2bbd9",
+  "checksum_sha256": "4d502b95bf0b9a1246793cbf6b2d7da6014b78fe6976a397af221580a4d65b49",
   "built_at": "2026-12-31",
   "stack": [
    "static HTML",
@@ -39,8 +39,8 @@
   "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
  },
  "receipts": {
-  "files": 475,
-  "bytes": 3490054,
+  "files": 476,
+  "bytes": 3495172,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -80,7 +80,7 @@
    },
    ".py": {
     "files": 2,
-    "bytes": 70347
+    "bytes": 73071
    },
    ".rs": {
     "files": 3,
@@ -91,8 +91,8 @@
     "bytes": 168
    },
    ".txt": {
-    "files": 1,
-    "bytes": 81
+    "files": 2,
+    "bytes": 2475
    },
    ".wasm": {
     "files": 1,
@@ -177,12 +177,13 @@
   "canonical_directory_url": true,
   "og_image": true,
   "theme_color": true,
-  "branded_404_absolute_links": true
+  "branded_404_absolute_links": true,
+  "llms_txt_discovery": true
  },
  "proof_urls": [
   "https://antlerpaw.github.io/sexiarz2/",
   "https://antlerpaw.github.io/sexiarz2/rizzrywka/demotplayer/"
  ],
  "updated_at": "2026-12-31",
- "version": 13
+ "version": 14
 }

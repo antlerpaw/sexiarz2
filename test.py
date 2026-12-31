@@ -88,6 +88,12 @@ assert 'og:image:alt' in open('build.py',encoding='utf8').read()
 for _p in main+['radio/index.html']:
  _s=open(_p,encoding='utf8').read(); _ot=_s.split('property="og:title" content="')[1].split('"')[0]; _od=_s.split('property="og:description" content="')[1].split('"')[0]; assert f'name="twitter:title" content="{_ot}"' in _s and f'name="twitter:description" content="{_od}"' in _s,_p
 assert 'twitter:title' in open('build.py',encoding='utf8').read() and 'twitter:description' in open('build.py',encoding='utf8').read()
+for _d in D:
+ _s=open(f"rizzrywka/demot/{_d['slug']}/index.html",encoding='utf8').read()
+ for _k in ['og:site_name','og:locale','twitter:title','twitter:description','og:image:width','og:image:alt','twitter:image:alt']: assert _k in _s,(_d['slug'],_k)
+for _w in os.listdir('rizzrywka/watch'):
+ _s=open(f'rizzrywka/watch/{_w}/index.html',encoding='utf8').read()
+ for _k in ['og:site_name','og:locale','twitter:title','twitter:description','og:image:width','og:image:alt','twitter:image:alt']: assert _k in _s,(_w,_k)
 print('ok sex radio 13 tracks (13 playable incl XM player, 3 Eryksiu original drum WAV, Music Pass local stamps),')
 for p in main:
  s=open(p,encoding='utf8').read(); assert 'index.html"' not in s.split('</head>')[0].split('canonical')[1].split('>')[0],p; assert 'og:image' in s and 'theme-color' in s,p

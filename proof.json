@@ -12,7 +12,7 @@
  ],
  "sitemap_url": "https://antlerpaw.github.io/sexiarz2/sitemap.xml",
  "build": {
-  "checksum_sha256": "4cf1e0bc1f8d46f29f8b1aeb516d867a145dc1bf7ac51d0764ce25e63901a3d4",
+  "checksum_sha256": "f92e6cb14f1a61f16d627cecea535523537aa81de1df1a7b90e6ac274fb0a96c",
   "built_at": "2026-12-31",
   "stack": [
    "static HTML",
@@ -34,13 +34,13 @@
  },
  "page_weight": {
   "budget_kb": 100,
-  "measured_median_gzip_kb": 2.5,
-  "measured_max_gzip_kb": 11.57,
+  "measured_median_gzip_kb": 2.64,
+  "measured_max_gzip_kb": 11.66,
   "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
  },
  "receipts": {
-  "files": 477,
-  "bytes": 3501043,
+  "files": 478,
+  "bytes": 3764980,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -52,11 +52,11 @@
    },
    ".html": {
     "files": 440,
-    "bytes": 1224825
+    "bytes": 1483267
    },
    ".js": {
     "files": 1,
-    "bytes": 953
+    "bytes": 999
    },
    ".json": {
     "files": 7,
@@ -80,7 +80,7 @@
    },
    ".py": {
     "files": 2,
-    "bytes": 75842
+    "bytes": 79811
    },
    ".rs": {
     "files": 3,
@@ -92,7 +92,7 @@
    },
    ".txt": {
     "files": 2,
-    "bytes": 2582
+    "bytes": 2717
    },
    ".wasm": {
     "files": 1,
@@ -104,11 +104,11 @@
    },
    ".webmanifest": {
     "files": 1,
-    "bytes": 335
+    "bytes": 1146
    },
    ".xml": {
-    "files": 2,
-    "bytes": 38363
+    "files": 3,
+    "bytes": 38897
    },
    ".zip": {
     "files": 1,
@@ -121,7 +121,7 @@
    "manifest": "manifest.webmanifest",
    "icons": 2,
    "icons_note": "code-drawn rose icon-192.png + icon-512.png, zero AI graphics",
-   "service_worker": "sw.js rizz-v7",
+   "service_worker": "sw.js rizz-v8",
    "registered": true,
    "precache": [
     "./",

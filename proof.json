@@ -12,8 +12,8 @@
  ],
  "sitemap_url": "https://antlerpaw.github.io/sexiarz2/sitemap.xml",
  "build": {
-  "checksum_sha256": "dcad0856766b723f6edabcca54cd0b664b857ed16047f68537bddb5cdaa95fb2",
-  "built_at": "2026-12-30",
+  "checksum_sha256": "f9f25ca1399ad3a44173092dd189d96d60540eebabefdf14791118bf26a2bbd9",
+  "built_at": "2026-12-31",
   "stack": [
    "static HTML",
    "Rust/WASM rizz.wasm 47 exports: search/filter/nav/stamps/tier/plural/face/cloud/viz/drum/XM-math/kintsugi, JS DOM glue + fallback",
@@ -34,25 +34,25 @@
  },
  "page_weight": {
   "budget_kb": 100,
-  "measured_median_gzip_kb": 2.45,
-  "measured_max_gzip_kb": 11.52,
+  "measured_median_gzip_kb": 2.5,
+  "measured_max_gzip_kb": 11.57,
   "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
  },
  "receipts": {
-  "files": 474,
-  "bytes": 3485941,
+  "files": 475,
+  "bytes": 3490054,
   "by_ext": {
+   "(none)": {
+    "files": 1,
+    "bytes": 13
+   },
    ".css": {
     "files": 1,
     "bytes": 2795
    },
-   ".gitignore": {
-    "files": 1,
-    "bytes": 13
-   },
    ".html": {
-    "files": 439,
-    "bytes": 1223134
+    "files": 440,
+    "bytes": 1224718
    },
    ".js": {
     "files": 1,
@@ -60,7 +60,7 @@
    },
    ".json": {
     "files": 7,
-    "bytes": 77033
+    "bytes": 77213
    },
    ".lock": {
     "files": 1,
@@ -80,7 +80,7 @@
    },
    ".py": {
     "files": 2,
-    "bytes": 67998
+    "bytes": 70347
    },
    ".rs": {
     "files": 3,
@@ -176,12 +176,13 @@
   "sex_radio_playlist_json": true,
   "canonical_directory_url": true,
   "og_image": true,
-  "theme_color": true
+  "theme_color": true,
+  "branded_404_absolute_links": true
  },
  "proof_urls": [
   "https://antlerpaw.github.io/sexiarz2/",
   "https://antlerpaw.github.io/sexiarz2/rizzrywka/demotplayer/"
  ],
- "updated_at": "2026-12-30",
- "version": 12
+ "updated_at": "2026-12-31",
+ "version": 13
 }

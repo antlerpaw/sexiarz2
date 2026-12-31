@@ -13,10 +13,11 @@ def page(path,title,desc,body,depth=None,ld="WebPage"):
  pre="../"*d
  nav="".join(f'<a href="{pre}{u or "./"}">{t}</a>' for u,t in NAV)
  canon=f"{BASE}/"+path.removesuffix("index.html")
+ feed=f'<link rel="alternate" type="application/rss+xml" title="Sexiarz2 RSS" href="{pre}feed.xml">' if path in ("index.html","posts/index.html") else ""
  return f'''<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}"><meta property="og:type" content="website"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#c2183f"><meta property="og:image" content="{BASE}/icon-512.png"><meta name="twitter:image" content="{BASE}/icon-512.png">
-<link rel="stylesheet" href="{pre}style.css"><link rel="manifest" href="{pre}manifest.webmanifest"><link rel="icon" href="{pre}icon-192.png">
+<link rel="stylesheet" href="{pre}style.css"><link rel="manifest" href="{pre}manifest.webmanifest"><link rel="icon" href="{pre}icon-192.png">{feed}
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":ld,"name":title,"description":desc,"url":canon,"inLanguage":"pl"},ensure_ascii=False)}</script></head>
 <body><header><a class="brand" href="{pre}./">🌹 SEXIARZ2 🥁</a><nav aria-label="Główna">{nav}</nav></header><main>{body}</main>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("{pre}sw.js")</script><footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="{pre}proof.json">proof.json</a> · <a href="{pre}sitemap.xml">sitemap</a></footer></body></html>'''

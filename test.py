@@ -70,6 +70,8 @@ for i in _items:
  assert i.findtext('pubDate')=='Thu, 31 Dec 2026 00:00:00 +0100'
 assert 'feed.xml' in open('build.py',encoding='utf8').read() and proof['checks']['rss_feed']
 assert 'feed.xml' not in sm and '../feed.xml' in open('posts/index.html',encoding='utf8').read()
+assert '<link rel="alternate" type="application/rss+xml" title="Sexiarz2 RSS" href="feed.xml">' in open('index.html',encoding='utf8').read()
+assert '<link rel="alternate" type="application/rss+xml" title="Sexiarz2 RSS" href="../feed.xml">' in open('posts/index.html',encoding='utf8').read()
 assert '](https://antlerpaw.github.io/sexiarz2/feed.xml)' in ll
 print('ok sex radio 13 tracks (13 playable incl XM player, 3 Eryksiu original drum WAV, Music Pass local stamps),')
 for p in main:

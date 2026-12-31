@@ -79,6 +79,9 @@ assert _os.find('o:ShortName',_ns).text=='Sexiarz2 Demoty' and _os.find('o:Url',
 assert 'rel="search" type="application/opensearchdescription+xml"' in open('index.html',encoding='utf8').read()
 assert 'href="../../opensearch.xml"' in open('rizzrywka/demotplayer/index.html',encoding='utf8').read()
 assert "get('q')" in open('rizzrywka/demotplayer/index.html',encoding='utf8').read() and 'opensearch.xml' in open('build.py',encoding='utf8').read()
+for _p in main+['radio/index.html']:
+ _s=open(_p,encoding='utf8').read(); assert '<meta property="og:site_name" content="Sexiarz2"><meta property="og:locale" content="pl_PL">' in _s,_p
+assert 'og:site_name' in open('build.py',encoding='utf8').read() and 'pl_PL' in open('build.py',encoding='utf8').read()
 print('ok sex radio 13 tracks (13 playable incl XM player, 3 Eryksiu original drum WAV, Music Pass local stamps),')
 for p in main:
  s=open(p,encoding='utf8').read(); assert 'index.html"' not in s.split('</head>')[0].split('canonical')[1].split('>')[0],p; assert 'og:image' in s and 'theme-color' in s,p

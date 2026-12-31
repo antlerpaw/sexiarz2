@@ -14,10 +14,11 @@ def page(path,title,desc,body,depth=None,ld="WebPage"):
  nav="".join(f'<a href="{pre}{u or "./"}">{t}</a>' for u,t in NAV)
  canon=f"{BASE}/"+path.removesuffix("index.html")
  feed=f'<link rel="alternate" type="application/rss+xml" title="Sexiarz2 RSS" href="{pre}feed.xml">' if path in ("index.html","posts/index.html") else ""
+ search=f'<link rel="search" type="application/opensearchdescription+xml" title="Sexiarz2 Demoty" href="{pre}opensearch.xml">' if path in ("index.html","rizzrywka/demotplayer/index.html") else ""
  return f'''<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}"><meta property="og:type" content="website"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#c2183f"><meta property="og:image" content="{BASE}/icon-512.png"><meta name="twitter:image" content="{BASE}/icon-512.png">
-<link rel="stylesheet" href="{pre}style.css"><link rel="manifest" href="{pre}manifest.webmanifest"><link rel="icon" href="{pre}icon-192.png">{feed}
+<link rel="stylesheet" href="{pre}style.css"><link rel="manifest" href="{pre}manifest.webmanifest"><link rel="icon" href="{pre}icon-192.png">{feed}{search}
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":ld,"name":title,"description":desc,"url":canon,"inLanguage":"pl"},ensure_ascii=False)}</script></head>
 <body><header><a class="brand" href="{pre}./">🌹 SEXIARZ2 🥁</a><nav aria-label="Główna">{nav}</nav></header><main>{body}</main>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("{pre}sw.js")</script><footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="{pre}proof.json">proof.json</a> · <a href="{pre}sitemap.xml">sitemap</a></footer></body></html>'''
@@ -107,7 +108,7 @@ $('share').onclick=()=>{const u=location.href;navigator.share?navigator.share({t
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='ArrowRight')move(1);if(e.key=='ArrowLeft')move(-1)});
 let tx=null;$('player').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 $('player').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;const sd=W.swipe_dir(dx);if(sd)move(sd);tx=null},{passive:true});
-fetch('../../data/demots411.json').then(r=>r.json()).then(d=>{D=d;const s=new URLSearchParams(location.search).get('season');if(s)$('season').value=s;
+fetch('../../data/demots411.json').then(r=>r.json()).then(d=>{D=d;const s=new URLSearchParams(location.search).get('season');if(s)$('season').value=s;const qq=new URLSearchParams(location.search).get('q');if(qq)$('q').value=qq;
 const want=location.hash.slice(1)||localStorage.rizz411;filt();const k=V.findIndex(x=>x.slug==want);if(k>=0){i=k;show()}});
 </script>'''
 PLAYER=PLAYER.replace('WASMGLUE_PLAYER',wasm_glue('../../','wasm','Silnik'))
@@ -470,6 +471,8 @@ for idx,d in enumerate(demots):
 urls=[""]+[p.replace("index.html","") for p in PAGES if p!="index.html"]+[f"rizzrywka/watch/{s}/" for s,_,_ in WATCH]+[f"rizzrywka/demot/{d['slug']}/" for d in demots]
 w("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(f"<url><loc>{BASE}/{u}</loc></url>" for u in urls)+"\n</urlset>\n")
 w("robots.txt",f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+# opensearch.xml: browser search-engine descriptor for the 411 demotplayer (?q= honoured by player).
+w("opensearch.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">\n<ShortName>Sexiarz2 Demoty</ShortName>\n<Description>Szukaj w 411 demotach Sexiarz2 po tytule lub punchline.</Description>\n<InputEncoding>UTF-8</InputEncoding>\n<Language>pl</Language>\n<Image width="192" height="192" type="image/png">'+BASE+'/icon-192.png</Image>\n<Url type="text/html" template="'+BASE+'/rizzrywka/demotplayer/?q={searchTerms}"/>\n</OpenSearchDescription>\n')
 # llms.txt: curated map for AI/search discovery; absolute links only, counts proof-backed.
 w("llms.txt",f"""# Sexiarz2
 
@@ -493,6 +496,7 @@ w("llms.txt",f"""# Sexiarz2
 - [Demoty JSON]({BASE}/data/demots411.json): dane 411 demotów używane przez player.
 - [Playlista radia JSON]({BASE}/data/radio-playlist.json): 13 utworów Sex Radio z kredytami.
 - [Feed RSS]({BASE}/feed.xml): najnowsze posty i działy Sexiarz2 w RSS 2.0.
+- [OpenSearch]({BASE}/opensearch.xml): deskryptor wyszukiwarki przeglądarki dla demotplayera 411 (?q=).
 
 ## Zasady cytowania
 - Grafiki wyłącznie ręcznie rysowane w kodzie, zero AI graphics.

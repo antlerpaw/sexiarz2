@@ -74,6 +74,11 @@ assert 'feed.xml' not in sm and '../feed.xml' in open('posts/index.html',encodin
 assert '<link rel="alternate" type="application/rss+xml" title="Sexiarz2 RSS" href="feed.xml">' in open('index.html',encoding='utf8').read()
 assert '<link rel="alternate" type="application/rss+xml" title="Sexiarz2 RSS" href="../feed.xml">' in open('posts/index.html',encoding='utf8').read()
 assert '](https://antlerpaw.github.io/sexiarz2/feed.xml)' in ll
+_os=ET.parse('opensearch.xml').getroot(); _ns={'o':'http://a9.com/-/spec/opensearch/1.1/'}
+assert _os.find('o:ShortName',_ns).text=='Sexiarz2 Demoty' and _os.find('o:Url',_ns).get('template')=='https://antlerpaw.github.io/sexiarz2/rizzrywka/demotplayer/?q={searchTerms}'
+assert 'rel="search" type="application/opensearchdescription+xml"' in open('index.html',encoding='utf8').read()
+assert 'href="../../opensearch.xml"' in open('rizzrywka/demotplayer/index.html',encoding='utf8').read()
+assert "get('q')" in open('rizzrywka/demotplayer/index.html',encoding='utf8').read() and 'opensearch.xml' in open('build.py',encoding='utf8').read()
 print('ok sex radio 13 tracks (13 playable incl XM player, 3 Eryksiu original drum WAV, Music Pass local stamps),')
 for p in main:
  s=open(p,encoding='utf8').read(); assert 'index.html"' not in s.split('</head>')[0].split('canonical')[1].split('>')[0],p; assert 'og:image' in s and 'theme-color' in s,p

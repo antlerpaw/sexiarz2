@@ -33,7 +33,8 @@ for k in ['scroll-margin-top','header{position:static}','overflow-x:auto','.drum
 posts=open('posts/index.html',encoding='utf8').read(); assert 'proof.json (receipts)' in posts
 assert 'holdUntil=Date.now()+1000' in tools and 'W.hold_active(Date.now(),holdUntil)' in tools
 assert "'uderzenie'" in paw and "'uderzenia'" in paw and "'uderzeń'" in paw
-assert 'serviceWorker' in open('index.html',encoding='utf8').read() and 'rizz-v7' in open('sw.js').read() and 'rizz.wasm' in open('sw.js').read() and "mode=='navigate'" in open('sw.js').read()
+assert 'serviceWorker' in open('index.html',encoding='utf8').read() and 'rizz-v8' in open('sw.js').read() and 'rizz.wasm' in open('sw.js').read() and "mode=='navigate'" in open('sw.js').read()
+assert all(k in open('sw.js').read() for k in ["'posts/'","'feed.xml'","'llms.txt'","'icon-192.png'"])
 radio=open('radio/index.html',encoding='utf8').read()
 for k in ['loadWasm','W.shuffle_avoid','W.kind_match','W.search','W.stamp_count','W.tier_code','W.viz_bar','W.drum_voice','W.xm_rate_milli','47 eksportów','rizz.wasm?v=7','diag:','WASM niedostępny, wszystko działa dalej','Sex Radio','MusicPlaylist','paw-night','paw-hard','radio_pick','data-f=synth','mediaSession','chmura-nad-sata-andagi.xm','parseXM','playXM','data-f=xm','Music Pass','sexRadioPass','pedalator tracker','60 generated songs','eryksiu-rose-double-kick','eryksiu-teased-red-tom-fill','eryksiu-velvet-rose-half-time','data-f=drum','make-radio-wav.rs']: assert k in radio,k
 pl=json.load(open('data/radio-playlist.json')); assert pl['tracks']==13 and pl['playable']==13 and pl['xm_playable']==1 and pl['own_eryksiu']==3

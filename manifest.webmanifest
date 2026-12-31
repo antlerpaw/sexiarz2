@@ -1,1 +1,65 @@
-{"name": "Rizzrywka Eryksiu", "short_name": "Rizzrywka", "start_url": ".", "display": "standalone", "background_color": "#2b0714", "theme_color": "#c2183f", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
+{
+ "name": "Sexiarz2 - Rizzrywka Eryksiu",
+ "short_name": "Sexiarz2",
+ "id": ".",
+ "lang": "pl",
+ "description": "Epicki humor, demotplayer 411 demotów, seriale i Sex Radio. Maximal roses, hand-drawn only, proof nie claims.",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#2b0714",
+ "theme_color": "#c2183f",
+ "categories": [
+  "entertainment",
+  "music"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Demotplayer 411",
+   "short_name": "Demoty",
+   "url": "rizzrywka/demotplayer/",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Sex Radio",
+   "short_name": "Radio",
+   "url": "radio/",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Posts i RSS",
+   "short_name": "Posts",
+   "url": "posts/",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

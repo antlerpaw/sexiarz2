@@ -552,7 +552,7 @@ for idx,d in enumerate(demots):
  path=f"rizzrywka/demot/{d['slug']}/index.html"
  prev=demots[idx-1]['slug'] if idx else demots[-1]['slug']; nxt=demots[(idx+1)%411]['slug']
  w(path,page(path,f"{d['title']} - demot #{d['n']} sezon {d['season']} | Rizzrywka",_demot_descs[idx],
-  f"<div class=player><div class=face aria-hidden=true>{d['icon']}</div><h1>{html.escape(d['title'])}</h1><p class=punch>{html.escape(d['punch'])}</p><p>Sezon {d['season']} · {d['n']} / 411</p>"
+  f"<div class=player><div class=face aria-hidden=true>{d['icon']}</div><h1>{html.escape(d['title'])}</h1><p class=punch>{html.escape(d['punch'])}</p><p><a href='../pzpzs{d['season']}/'>Sezon {d['season']}</a> · {d['n']} / 411</p>"
   +(f"<p>Tematy: {' · '.join(f'<a href=\'../{_s}/\'>{_n}</a>' for _s,_n,_,_,_,_ in THEMES if _s in d['themes'])}</p>" if d['themes'] else "")+f"<p><a href='../{prev}/'>← Poprzedni</a> · <a href='../../demotplayer/#{d['slug']}'>Player</a> · <a href='../{nxt}/'>Następny →</a></p></div>"))
 
 # --- Theme pages: CollectionPage with real members (tags in demots411.json,
@@ -576,12 +576,19 @@ SEASONS=[("pzpzs1","🌹 PZPZ SEZON 1","137 demotów, pierwszy werbel, róże ś
 ("pzpzs2","🥁 PZPZ SEZON 2","274 demoty, róże dojrzalsze, werbel głośniejszy",2,274)]
 for _slug,_name,_punch,_season,_count in SEASONS:
  _path=f"rizzrywka/demot/{_slug}/index.html"
+ _members=[_d for _d in demots if _d["season"]==_season]
+ assert len(_members)==_count,(_slug,len(_members))
  _other=[s for s in SEASONS if s[0]!=_slug][0]
  _siblings=" · ".join(f"<a href='../{_s}/'>{_n}</a>" for _s,_n,_,_,_,_ in THEMES)
+ _list="".join(f"<li><a href='../{_d['slug']}/'>{_d['icon']} {html.escape(_d['title'])}</a> · #{_d['n']}/411</li>" for _d in _members)
+ _itemlist={"@type":"ItemList","name":f"{_name} - demoty ({len(_members)})","numberOfItems":len(_members),
+  "itemListElement":[{"@type":"ListItem","position":_i+1,"name":_d["title"],"url":f"{BASE}/rizzrywka/demot/{_d['slug']}/"} for _i,_d in enumerate(_members)]}
  w(_path,page(_path,f"{_name} - demoty sezon {_season} | Rizzrywka",_punch,
   f"<div class=player><h1>{_name}</h1><p class=punch>{html.escape(_punch)}</p>"
-  f"<p><a href='../../demotplayer/?season={_season}'>▶ Graj sezon {_season} ({_count} demotów, player 411)</a> · <a href='../{_other[0]}/'>{_other[1]}</a> · <a href='../../'>Rizzrywka</a></p>"
-  f"<p>Tematy: {_siblings}</p></div>",ld="CollectionPage"))
+  f"<p>{_count} demotów w sezonie {_season} (z 411). <a href='../../demotplayer/?season={_season}'>▶ Graj sezon {_season} ({_count} demotów, player 411)</a> · <a href='../{_other[0]}/'>{_other[1]}</a> · <a href='../../'>Rizzrywka</a></p>"
+  f"<p>Tematy: {_siblings}</p></div>"
+  f"<h2>Demoty sezonu {_season} ({_count})</h2><ul class=playlist>{_list}</ul>",
+  ld="CollectionPage",extra_ld={"mainEntity":_itemlist}))
 urls=[""]+[p.replace("index.html","") for p in PAGES if p!="index.html"]+[f"rizzrywka/watch/{s}/" for s,_,_ in WATCH]+[f"rizzrywka/demot/{d['slug']}/" for d in demots]+[f"rizzrywka/demot/{_s}/" for _s,_,_,_,_,_ in THEMES]+[f"rizzrywka/demot/{_s}/" for _s,_,_,_,_ in SEASONS]
 w("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(f"<url><loc>{BASE}/{u}</loc></url>" for u in urls)+"\n</urlset>\n")
 w("robots.txt",f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
@@ -669,7 +676,7 @@ proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decisio
 "build":{"checksum_sha256":h.hexdigest(),"built_at":"2027-01-01","stack":["static HTML","Rust/WASM rizz.wasm 47 exports: search/filter/nav/stamps/tier/plural/face/cloud/viz/drum/XM-math/kintsugi, JS DOM glue + fallback","vanilla JS fallback no eval","PWA service worker","JSON data","hand-drawn SVG scenes"],"builder":"build.py (zero deps)"},
 "counts":{"demots":411,"season1":137,"season2":274,"watch_pages":len(WATCH),"main_pages":len(PAGES),"sitemap_urls":len(urls)},
 "page_weight":{"budget_kb":100,"measured_median_gzip_kb":round(weights[len(weights)//2]/1024,2),"measured_max_gzip_kb":round(weights[-1]/1024,2),"method":"gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"},
-"receipts":bundle,"checks":{"internal_links_valid":True,"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"unique_demot_descriptions":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True,"rss_feed":True,"theme_pages_seo":True,"season_pages_seo":True,"proof_receipts_no_pycache":True,"breadcrumb_jsonld_pages":438,"website_entity_graph":True,"ispartof_pages":439,"search_action_demotplayer":True,"primary_image_pages":439,"theme_membership":THEME_COUNTS,"theme_membership_total":sum(THEME_COUNTS.values())},
-"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2027-01-01","version":21}
+"receipts":bundle,"checks":{"internal_links_valid":True,"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"unique_demot_descriptions":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True,"rss_feed":True,"theme_pages_seo":True,"season_pages_seo":True,"proof_receipts_no_pycache":True,"breadcrumb_jsonld_pages":438,"website_entity_graph":True,"ispartof_pages":439,"search_action_demotplayer":True,"primary_image_pages":439,"theme_membership":THEME_COUNTS,"theme_membership_total":sum(THEME_COUNTS.values()),"season_membership":{"pzpzs1":137,"pzpzs2":274},"season_itemlist_pages":2},
+"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2027-01-01","version":22}
 w("proof.json",json.dumps(proof,ensure_ascii=False,indent=1)+"\n")
 print("pages",len(PAGES),"watch",len(WATCH),"demots",len(demots),"sitemap",len(urls),"median_gzip_kb",proof["page_weight"]["measured_median_gzip_kb"],"max",proof["page_weight"]["measured_max_gzip_kb"],"checksum",h.hexdigest()[:16])

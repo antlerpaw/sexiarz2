@@ -14,7 +14,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8+2,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==19 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==20 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -176,6 +176,27 @@ for _loc in locs:
 assert (_website,_orgs,_ispart)==(1,1,439),(_website,_orgs,_ispart)
 assert proof['checks']['website_entity_graph'] and proof['checks']['ispartof_pages']==439 and proof['checks']['search_action_demotplayer']
 print('ok entity graph: 1 WebSite+SearchAction + 1 Organization on home, isPartOf/publisher on 439/439 pages')
+# Primary image: every sitemap page entity declares the same real code-drawn
+# logo og:image already used (icon-512.png, true 512x512, caption mirrors
+# og:image:alt) as primaryImageOfPage ImageObject + image @id ref. No page
+# may claim a different primary image than its og:image.
+_img_id='https://antlerpaw.github.io/sexiarz2/icon-512.png#image'; _img_count=0
+for _loc in locs:
+ _rel=_loc.removeprefix('https://antlerpaw.github.io/sexiarz2/')
+ _s=open(_rel+'index.html',encoding='utf8').read()
+ _og=re.search(r'<meta property="og:image" content="([^"]*)"',_s).group(1)
+ _lds=[json.loads(_m) for _m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',_s)]
+ _flat=[]
+ for _x in _lds: _flat+=_x.get('@graph',[_x])
+ _main=[_x for _x in _flat if _x.get('url')==_loc and _x.get('@type') in ('WebPage','CollectionPage','VideoObject')]
+ assert len(_main)==1,(_loc,len(_main))
+ _pi=_main[0]['primaryImageOfPage']
+ assert _pi=={'@type':'ImageObject','@id':_img_id,'url':_og,'contentUrl':_og,'width':512,'height':512,'caption':'Logo Sexiarz2 - Eryksiu, Antler & Paw','inLanguage':'pl'},(_loc,_pi)
+ assert _main[0]['image']=={'@id':_img_id},_loc
+ _img_count+=1
+assert _img_count==439,_img_count
+assert proof['checks']['primary_image_pages']==439
+print('ok primaryImageOfPage ImageObject (icon-512, 512x512, = og:image) on 439/439 pages')
 # proof guard: receipts/checksum must match the tree on disk (no __pycache__ drift).
 # Editing any file without rerunning build.py makes this fail on purpose: proof, nie claims.
 import hashlib as _hl

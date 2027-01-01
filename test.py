@@ -14,7 +14,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8+2,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==16 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==17 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -25,6 +25,22 @@ tools=open('narzedzia/index.html',encoding='utf8').read()
 for k in ['id=cloud','cloudprog','localStorage.cloudStamp','wobble','id=kintsugi','id=kc','toDataURL','kintsugi-demot.png','Przerwa na chmurę']: assert k in tools,k
 assert len({d['title'] for d in D})==411
 assert not any('Lena' in d['title']+d['punch'] for d in D)
+# Unique meta description per demot page (QUALITY.md §7): the bare punchline
+# pool gave only 16 shared descriptions across 411 pages. Meta, OG and Twitter
+# descriptions must mirror each other, be unique, 120-160 chars, and carry the
+# demot's own title so the snippet actually describes that page.
+_descs=[]
+for _d in D:
+ _s=open(f"rizzrywka/demot/{_d['slug']}/index.html",encoding='utf8').read()
+ _meta=re.search(r'<meta name="description" content="([^"]*)"',_s).group(1)
+ _og=re.search(r'<meta property="og:description" content="([^"]*)"',_s).group(1)
+ _tw=re.search(r'<meta name="twitter:description" content="([^"]*)"',_s).group(1)
+ assert _meta==_og==_tw,(_d['slug'],'description mirrors diverge')
+ assert _d['title'] in _meta and 120<=len(_meta)<=160,(_d['slug'],len(_meta),_meta)
+ _descs.append(_meta)
+assert len(set(_descs))==411,len(set(_descs))
+assert proof['checks']['unique_demot_descriptions']==411
+print('ok 411 unique demot meta descriptions (120-160 chars, meta=og=twitter)')
 paw=open('pawverse/index.html',encoding='utf8').read()
 for k in ['id=drum','roseDrumHits','id=locker','bumpy sata andagi stamp','stamp wylądował','ENTER PAWVERSE','Sitemap of Feelings']: assert k in paw,k
 for k in ['ojej. chmura zauważyła','bumpy sata andagi stamp zdobyty','id=formatbtn','id=rizzbtn','sitemap.xml (439']: assert k in tools,k

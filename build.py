@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zero-dep static builder: separate pages, canonical/OG/JSON-LD, sitemap, proof.
 Original content only; mirrors public structure, no wholesale media import."""
-import json, hashlib, gzip, os, html
+import json, hashlib, gzip, os, html, re
 from validate_data import validate_demots
 BASE="https://antlerpaw.github.io/sexiarz2"
 ROOT=os.path.dirname(os.path.abspath(__file__))
@@ -466,10 +466,33 @@ assert len({_d["title"] for _d in _dem})==411, len({_d["title"] for _d in _dem})
 w("data/demots411.json",json.dumps(_dem,ensure_ascii=False,indent=0)+"\n")
 demots=json.load(open(os.path.join(ROOT,"data/demots411.json")))
 assert len(demots)==411 and sum(d['season']==1 for d in demots)==137 and sum(d['season']==2 for d in demots)==274
+# Unique meta/OG/Twitter description per demot (QUALITY.md §7): built from the
+# demot's own number, season, unique title and punchline, so no two of the 411
+# pages share a description (the bare punchline pool gave only 16). Closers
+# rotate for variety; the short closer keeps every description 120-160 chars.
+DESC_CLOSERS=["Klikaj dalej w demotplayerze: strzałki, swipe i resume po reloadzie.",
+"Otwórz w playerze Rizzrywki - poprzedni i następny demot czekają obok.",
+"Jeden z 411, a jednak własny adres, własna róża i własny finał.",
+"W playerze znajdziesz go też po tytule, bez zgubienia miejsca.",
+"Róże maksymalne, bloat zerowy, werbel gdzieś w tle. Kliknij dalej.",
+"Sezonowy humor Eryksiu: krótko, czytelnie i z proofem zamiast claims.",
+"Zatrzymaj się na chwilę albo leć dalej - player pamięta, gdzie skończyłeś.",
+"Hand-drawn klimat, polski punchline i zero generycznych żartów z puli."]
+def demot_desc(idx,d):
+ punch=re.sub(r"\. ([a-ząćęłńóśźż])",lambda m:". "+m.group(1).upper(),d['punch'][:1].upper()+d['punch'][1:])
+ if not punch.endswith('.'): punch+='.'
+ base=f"Demot #{d['n']}/411, sezon {d['season']}: „{d['title']}”. {punch}"
+ full=base+" "+DESC_CLOSERS[idx%len(DESC_CLOSERS)]
+ if len(full)>160:
+  short=" Player, swipe i resume czekają w środku."
+  full=base+short if len(base+short)<=160 else base
+ return full
+_demot_descs=[demot_desc(_i,_d) for _i,_d in enumerate(demots)]
+assert len(set(_demot_descs))==411 and all(120<=len(_x)<=160 for _x in _demot_descs)
 for idx,d in enumerate(demots):
  path=f"rizzrywka/demot/{d['slug']}/index.html"
  prev=demots[idx-1]['slug'] if idx else demots[-1]['slug']; nxt=demots[(idx+1)%411]['slug']
- w(path,page(path,f"{d['title']} - demot #{d['n']} sezon {d['season']} | Rizzrywka",d['punch'],
+ w(path,page(path,f"{d['title']} - demot #{d['n']} sezon {d['season']} | Rizzrywka",_demot_descs[idx],
   f"<div class=player><div class=face aria-hidden=true>{d['icon']}</div><h1>{html.escape(d['title'])}</h1><p class=punch>{html.escape(d['punch'])}</p><p>Sezon {d['season']} · {d['n']} / 411</p><p><a href='../{prev}/'>← Poprzedni</a> · <a href='../../demotplayer/#{d['slug']}'>Player</a> · <a href='../{nxt}/'>Następny →</a></p></div>"))
 
 # --- Theme pages: promoted from orphan stubs to generated SEO pages ---
@@ -582,7 +605,7 @@ proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decisio
 "build":{"checksum_sha256":h.hexdigest(),"built_at":"2027-01-01","stack":["static HTML","Rust/WASM rizz.wasm 47 exports: search/filter/nav/stamps/tier/plural/face/cloud/viz/drum/XM-math/kintsugi, JS DOM glue + fallback","vanilla JS fallback no eval","PWA service worker","JSON data","hand-drawn SVG scenes"],"builder":"build.py (zero deps)"},
 "counts":{"demots":411,"season1":137,"season2":274,"watch_pages":len(WATCH),"main_pages":len(PAGES),"sitemap_urls":len(urls)},
 "page_weight":{"budget_kb":100,"measured_median_gzip_kb":round(weights[len(weights)//2]/1024,2),"measured_max_gzip_kb":round(weights[-1]/1024,2),"method":"gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"},
-"receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True,"rss_feed":True,"theme_pages_seo":True,"season_pages_seo":True,"proof_receipts_no_pycache":True},
-"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2027-01-01","version":16}
+"receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"unique_demot_descriptions":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True,"rss_feed":True,"theme_pages_seo":True,"season_pages_seo":True,"proof_receipts_no_pycache":True},
+"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2027-01-01","version":17}
 w("proof.json",json.dumps(proof,ensure_ascii=False,indent=1)+"\n")
 print("pages",len(PAGES),"watch",len(WATCH),"demots",len(demots),"sitemap",len(urls),"median_gzip_kb",proof["page_weight"]["measured_median_gzip_kb"],"max",proof["page_weight"]["measured_max_gzip_kb"],"checksum",h.hexdigest()[:16])

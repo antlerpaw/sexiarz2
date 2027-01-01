@@ -3,7 +3,7 @@
 Original content only; mirrors public structure, no wholesale media import."""
 import json, hashlib, gzip, os, html, re, wave
 from validate_data import validate_demots
-from validate_links import validate_internal_links, validate_sitemap
+from validate_links import validate_canonicals, validate_internal_links, validate_sitemap
 BASE="https://antlerpaw.github.io/sexiarz2"
 ROOT=os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(ROOT,"data/demots411.json"),encoding="utf8") as _data_file:
@@ -718,6 +718,9 @@ w("sw.js","const C='rizz-v8';const A=['./','rizzrywka/','rizzrywka/demotplayer/'
 _link_errors=validate_internal_links(ROOT)
 if _link_errors:
  raise ValueError("broken generated internal links:\n"+"\n".join(_link_errors[:50]))
+_canonical_errors=validate_canonicals(ROOT,BASE)
+if _canonical_errors:
+ raise ValueError("invalid generated canonical URLs:\n"+"\n".join(_canonical_errors[:50]))
 _sitemap_errors=validate_sitemap(ROOT,BASE)
 if _sitemap_errors:
  raise ValueError("invalid generated sitemap:\n"+"\n".join(_sitemap_errors[:50]))

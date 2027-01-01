@@ -1,7 +1,7 @@
 import json,os,re,gzip
 import tempfile
 from pathlib import Path
-from validate_links import validate_internal_links, validate_sitemap
+from validate_links import validate_canonicals, validate_internal_links, validate_sitemap
 
 # The generator's local-link guard resolves relative paths, directory indexes,
 # and fragments. Exercise both clean and broken sites without touching output.
@@ -38,6 +38,24 @@ with tempfile.TemporaryDirectory() as _tmp:
  assert any('canonical mismatch' in e for e in validate_sitemap(_root,_base))
 assert validate_sitemap(Path('.'),'https://antlerpaw.github.io/sexiarz2')==[]
 print('ok sitemap guard: all URLs resolve to canonical pages; catches duplicates, missing pages, off-base URLs, XML and canonical drift')
+
+# Canonical audit covers every indexable HTML page, independently of sitemap
+# membership. It accepts attribute order/case and skips explicitly noindex pages.
+with tempfile.TemporaryDirectory() as _tmp:
+ _root=Path(_tmp); _base='https://example.test/site'
+ (_root/'index.html').write_text('<link href="https://example.test/site/" rel="canonical">',encoding='utf8')
+ (_root/'docs').mkdir()
+ (_root/'docs'/'index.html').write_text('<link rel="canonical" href="https://example.test/site/docs/">',encoding='utf8')
+ (_root/'draft.html').write_text('<meta name="robots" content="noindex"><title>draft</title>',encoding='utf8')
+ assert validate_canonicals(_root,_base)==[]
+ (_root/'docs'/'index.html').write_text('<link rel="canonical" href="/docs/">',encoding='utf8')
+ _errors=validate_canonicals(_root,_base)
+ assert len(_errors)==1 and 'absolute HTTPS URL' in _errors[0],_errors
+ (_root/'docs'/'index.html').write_text('<link rel="canonical" href="https://example.test/site/wrong/"><link rel="canonical" href="https://example.test/site/docs/">',encoding='utf8')
+ _errors=validate_canonicals(_root,_base)
+ assert len(_errors)==1 and 'expected one canonical URL' in _errors[0],_errors
+ assert validate_canonicals(Path('.'),'https://antlerpaw.github.io/sexiarz2')==[]
+print('ok canonical audit: path agreement, HTTPS/uniqueness, noindex exclusion, generated site')
 
 D=json.load(open('data/demots411.json'))
 assert len(D)==411 and sum(d['season']==1 for d in D)==137 and sum(d['season']==2 for d in D)==274

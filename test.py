@@ -95,6 +95,13 @@ assert _os.find('o:ShortName',_ns).text=='Sexiarz2 Demoty' and _os.find('o:Url',
 assert 'rel="search" type="application/opensearchdescription+xml"' in open('index.html',encoding='utf8').read()
 assert 'href="../../opensearch.xml"' in open('rizzrywka/demotplayer/index.html',encoding='utf8').read()
 assert "get('q')" in open('rizzrywka/demotplayer/index.html',encoding='utf8').read() and 'opensearch.xml' in open('build.py',encoding='utf8').read()
+# Demotplayer deep links preserve text/season/current result in URL and permalink.
+_player=open('rizzrywka/demotplayer/index.html',encoding='utf8').read()
+for _k in ["function syncUrl()", "searchParams.set(\'season\',s)", "searchParams.set(\'q\',q)", "deep.hash=d.slug", "addEventListener(\'popstate\'", "includes(p.get(\'season\'))"]:
+ assert _k in _player,_k
+assert "u.searchParams.delete('season')" in _player and "u.searchParams.delete('q')" in _player
+assert "navigator.share({title:document.title,url:u})" in _player
+print('ok demotplayer deep links: season, query, current item, clean defaults, popstate')
 for _p in main+['radio/index.html']:
  _s=open(_p,encoding='utf8').read(); assert '<meta property="og:site_name" content="Sexiarz2"><meta property="og:locale" content="pl_PL">' in _s,_p
 assert 'og:site_name' in open('build.py',encoding='utf8').read() and 'pl_PL' in open('build.py',encoding='utf8').read()

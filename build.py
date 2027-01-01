@@ -98,21 +98,23 @@ PLAYER='''<h1>Demotplayer 411 🥁🌹</h1>
 <noscript><p>Player wymaga JS; katalog: <a href="../../data/demots411.json">demots411.json</a></p></noscript>
 WASMGLUE_PLAYER<script>
 let D=[],V=[],i=0;const $=id=>document.getElementById(id);
-function filt(){const s=+$('season').value,q=$('q').value.toLowerCase();V=D.filter(d=>W.demot_match(d.season,s,W.search((d.title+' '+d.punch).toLowerCase(),q)));i=W.clamp_index(i,V.length);show()}
-function show(){if(!V.length){$('cap').textContent='Brak wyników';$('punch').textContent='Zmień szukanie, róże poczekają.';$('count').textContent='0 / 0';return}
+function filt(){const s=+$('season').value,q=$('q').value.trim().toLowerCase();V=D.filter(d=>W.demot_match(d.season,s,W.search((d.title+' '+d.punch).toLowerCase(),q)));i=W.clamp_index(i,V.length);show();syncUrl()}
+function syncUrl(){const u=new URL(location.href),s=+$('season').value,q=$('q').value.trim(),d=V[i];if(s)u.searchParams.set('season',s);else u.searchParams.delete('season');if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');if(d)u.hash=d.slug;else u.hash='';history.replaceState(null,'',u.pathname+u.search+u.hash)}
+function show(){if(!V.length){$('cap').textContent='Brak wyników';$('punch').textContent='Zmień szukanie, róże poczekają.';$('count').textContent='0 / 0';$('prog').max=1;$('prog').value=0;syncUrl();return}
 const d=V[i];$('face').textContent=d.icon;$('cap').textContent=d.title;$('punch').textContent=d.punch;
 $('prog').max=V.length;$('prog').value=W.progress_value?W.progress_value(i):i+1;$('count').textContent=(i+1)+' / '+V.length+' · sezon '+d.season+' · #'+d.n+' / 411';
-$('permalink').href='../demot/'+d.slug+'/';localStorage.rizz411=d.slug;history.replaceState(null,'','#'+d.slug)}
+const base=new URL(location.pathname,location.href).origin+location.pathname;const deep=new URL(base);const season=+$('season').value,q=$('q').value.trim();if(season)deep.searchParams.set('season',season);if(q)deep.searchParams.set('q',q);deep.hash=d.slug;$('permalink').href=deep.pathname+deep.search+deep.hash;localStorage.rizz411=d.slug}
 function move(x){if(V.length){i=W.wrap_index(i,x,V.length);show()}}
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 window.onWasm=()=>filt();
 $('rand').onclick=()=>{if(V.length){const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;i=W.shuffle_avoid(seed,V.length,i);show()}};
 $('season').onchange=()=>{i=0;filt()};$('q').oninput=()=>{i=0;filt()};
-$('share').onclick=()=>{const u=location.href;navigator.share?navigator.share({title:document.title,url:u}):navigator.clipboard&&navigator.clipboard.writeText(u)};
+ $('share').onclick=()=>{const u=location.href;navigator.share?navigator.share({title:document.title,url:u}):navigator.clipboard&&navigator.clipboard.writeText(u)};
+addEventListener('popstate',()=>{const p=new URLSearchParams(location.search),want=location.hash.slice(1);$('season').value=['0','1','2'].includes(p.get('season'))?p.get('season'):'0';$('q').value=p.get('q')||'';filt();const k=V.findIndex(x=>x.slug==want);if(k>=0){i=k;show()}});
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='ArrowRight')move(1);if(e.key=='ArrowLeft')move(-1)});
 let tx=null;$('player').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 $('player').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;const sd=W.swipe_dir(dx);if(sd)move(sd);tx=null},{passive:true});
-fetch('../../data/demots411.json').then(r=>r.json()).then(d=>{D=d;const s=new URLSearchParams(location.search).get('season');if(s)$('season').value=s;const qq=new URLSearchParams(location.search).get('q');if(qq)$('q').value=qq;
+fetch('../../data/demots411.json').then(r=>r.json()).then(d=>{D=d;const p=new URLSearchParams(location.search),s=p.get('season');if(['1','2'].includes(s))$('season').value=s;$('q').value=p.get('q')||'';
 const want=location.hash.slice(1)||localStorage.rizz411;filt();const k=V.findIndex(x=>x.slug==want);if(k>=0){i=k;show()}});
 </script>'''
 PLAYER=PLAYER.replace('WASMGLUE_PLAYER',wasm_glue('../../','wasm','Silnik'))

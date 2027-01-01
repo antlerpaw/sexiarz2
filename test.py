@@ -31,7 +31,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8+2,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==22 and proof['checks']['internal_links_valid'] and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==23 and proof['checks']['internal_links_valid'] and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -72,6 +72,26 @@ radio=open('radio/index.html',encoding='utf8').read()
 for k in ['loadWasm','W.shuffle_avoid','W.kind_match','W.search','W.stamp_count','W.tier_code','W.viz_bar','W.drum_voice','W.xm_rate_milli','47 eksportów','rizz.wasm?v=7','diag:','WASM niedostępny, wszystko działa dalej','Sex Radio','MusicPlaylist','paw-night','paw-hard','radio_pick','data-f=synth','mediaSession','chmura-nad-sata-andagi.xm','parseXM','playXM','data-f=xm','Music Pass','sexRadioPass','pedalator tracker','60 generated songs','eryksiu-rose-double-kick','eryksiu-teased-red-tom-fill','eryksiu-velvet-rose-half-time','data-f=drum','make-radio-wav.rs']: assert k in radio,k
 pl=json.load(open('data/radio-playlist.json')); assert pl['tracks']==13 and pl['playable']==13 and pl['xm_playable']==1 and pl['own_eryksiu']==3
 assert os.path.exists('paw/radio-check.paw')
+# Radio AudioObject truth (proof v23): MusicPlaylist lists exactly the 13
+# tracks; only Eryksiu's own 3 carry an AudioObject, and its contentUrl,
+# duration and contentSize must match the real WAV file on disk. The other
+# 10 tracks (hotlink/synth) must claim no audio/url at all.
+import wave as _wave
+_lds=[json.loads(_m) for _m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',radio)]
+_pls=[_x for _x in _lds if _x.get('@type')=='MusicPlaylist']; assert len(_pls)==1
+_pl=_pls[0]; assert _pl['numTracks']==len(_pl['track'])==13
+_own=[('Rose Double Kick','eryksiu-rose-double-kick.wav'),('Teased Red Tom Fill','eryksiu-teased-red-tom-fill.wav'),('Velvet Rose Half-Time','eryksiu-velvet-rose-half-time.wav')]
+for _track,(_name,_file) in zip(_pl['track'],_own):
+ assert _track['name']==_name and _track['byArtist']=='Eryksiu',_track
+ assert _track['url']==f'https://antlerpaw.github.io/sexiarz2/radio/#{_file[:-4]}',_track
+ _audio=_track['audio']; assert _audio['@type']=='AudioObject' and _audio['name']==_name
+ assert _audio['contentUrl']==f'https://antlerpaw.github.io/sexiarz2/radio/{_file}' and _audio['encodingFormat']=='audio/wav'
+ with _wave.open(f'radio/{_file}') as _w: _secs=_w.getnframes()/_w.getframerate()
+ assert _audio['duration']==f'PT{_secs:.3f}S',(_file,_audio['duration'],_secs)
+ assert _audio['contentSize']==f"{os.path.getsize(f'radio/{_file}')} B",_file
+assert all('audio' not in _t and 'url' not in _t for _t in _pl['track'][3:])
+assert proof['checks']['radio_playlist_tracks']==13 and proof['checks']['radio_audio_objects']==3
+print('ok radio AudioObject truth: MusicPlaylist 13 tracks, own 3 WAV AudioObjects match files (url/duration/contentSize), other 10 claim no audio')
 assert all(__import__('os').path.getsize(f'radio/eryksiu-{n}.wav')>400000 for n in ['rose-double-kick','teased-red-tom-fill','velvet-rose-half-time'])
 mp=json.load(open('data/music-pass.json')); assert mp['tracks']==13 and 'no fake XP' in mp['verified_future']
 lore=open('LORE-EN.md',encoding='utf8').read()

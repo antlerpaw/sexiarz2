@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zero-dep static builder: separate pages, canonical/OG/JSON-LD, sitemap, proof.
 Original content only; mirrors public structure, no wholesale media import."""
-import json, hashlib, gzip, os, html, re
+import json, hashlib, gzip, os, html, re, wave
 from validate_data import validate_demots
 from validate_links import validate_internal_links
 BASE="https://antlerpaw.github.io/sexiarz2"
@@ -476,6 +476,30 @@ render();viz();renderPass();
 </script>"""
 
 RADIO=RADIO.replace('WASMGLUE_RADIO',wasm_glue('../','engine','Silnik shuffle'))
+# Radio AudioObject truth (proof v23): the MusicPlaylist JSON-LD named all
+# 13 tracks but linked no audio. Only Eryksiu's own 3 tracks have a real
+# audio file on this site (radio/*.wav, downloadable in the inventory), so
+# only they get an AudioObject, with duration/contentSize measured from the
+# WAV file itself at build time. The other 10 (hotlinked OGG/XM, WebAudio
+# synth) get no audio/contentUrl claim -- nothing invented.
+_own_wav=[("Rose Double Kick","eryksiu-rose-double-kick.wav"),
+ ("Teased Red Tom Fill","eryksiu-teased-red-tom-fill.wav"),
+ ("Velvet Rose Half-Time","eryksiu-velvet-rose-half-time.wav")]
+_pl_m=re.search(r'<script type="application/ld\+json">(\{"@context":"https://schema\.org","@type":"MusicPlaylist".*?\})</script>',RADIO)
+assert _pl_m,"MusicPlaylist JSON-LD not found in RADIO"
+_playlist=json.loads(_pl_m.group(1))
+assert _playlist["numTracks"]==len(_playlist["track"])==13
+for _track,(_name,_file) in zip(_playlist["track"],_own_wav):
+ assert _track["name"]==_name and _track["byArtist"]=="Eryksiu",_track
+ _wav_path=os.path.join(ROOT,"radio",_file)
+ with wave.open(_wav_path) as _wav:
+  _secs=_wav.getnframes()/_wav.getframerate()
+ _track["url"]=f"{BASE}/radio/#{_file[:-4]}"
+ _track["audio"]={"@type":"AudioObject","name":_name,
+  "contentUrl":f"{BASE}/radio/{_file}","encodingFormat":"audio/wav",
+  "duration":f"PT{_secs:.3f}S","contentSize":f"{os.path.getsize(_wav_path)} B"}
+assert all("audio" not in _t and "url" not in _t for _t in _playlist["track"][3:])
+RADIO=RADIO[:_pl_m.start(1)]+json.dumps(_playlist,ensure_ascii=False,separators=(",",":"))+RADIO[_pl_m.end(1):]
 PAGES["radio/index.html"]=("Sex Radio - Antler & Paw code music, synth tracker OGG | Rizzrywka","Sex Radio Eryksiu: cała muzyka Antler & Paw w kodzie - bedwars OGG, paw-rhythm synth WebAudio Music Pass i builtin, templeos-paw XM tracker. Playlist 13 (3 własne Eryksiu), shuffle Rust/WASM, credits DAO, no autoplay.",RADIO)
 w("data/music-pass.json",json.dumps({"name":"Music Pass","status":"local stamps live, Pawverse verified = proposal DAO vote","tiers":{"3":"Rose Listener","7":"Swarm DJ","13":"Sex Radio Legend"},"tracks":13,"stamp_rule":"finish track naturally, localStorage sexRadioPass","verified_future":"Pawverse API verified results run-id anti-cheat consent, Rose Drum district cosmetics, no fake XP, no money without Lena+DAO","origin":"paw-rhythm pass-songs.js Music Pass"},ensure_ascii=False,indent=1)+"\n")
 w("data/radio-playlist.json",json.dumps({"name":"Sex Radio","tracks":13,"playable":13,"own_eryksiu":3,"link_only":0,"xm_playable":1,"music_pass":"local stamps localStorage, Pawverse verified proposal, no fake XP","sources":["Eryksiu original drum synth x3 WebAudio + WAV rust/src/bin/make-radio-wav.rs credit Eryksiu","bedwars sounds/menu.ogg+battle.ogg hotlink","paw-rhythm pass-songs.js MIT synth x3","paw-rhythm audio.js MIT builtin synth x4","templeos-paw chmura-nad-sata-andagi.xm playable original XM player Eryksiu, hotlink fetch, credit pedalator tracker"],"excluded":["templeos-paw 60 generated songs provenance unverified","12 WAV SFX pack","paw-rhythm 15 hitsound specs","snake rhythm modes mechanics no melody","vendored Converse sound"],"engine":"Rust/WASM radio_pick shuffle, JS fallback, PawLang paw/radio-check.paw"},ensure_ascii=False,indent=1)+"\n")
@@ -676,7 +700,7 @@ proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decisio
 "build":{"checksum_sha256":h.hexdigest(),"built_at":"2027-01-01","stack":["static HTML","Rust/WASM rizz.wasm 47 exports: search/filter/nav/stamps/tier/plural/face/cloud/viz/drum/XM-math/kintsugi, JS DOM glue + fallback","vanilla JS fallback no eval","PWA service worker","JSON data","hand-drawn SVG scenes"],"builder":"build.py (zero deps)"},
 "counts":{"demots":411,"season1":137,"season2":274,"watch_pages":len(WATCH),"main_pages":len(PAGES),"sitemap_urls":len(urls)},
 "page_weight":{"budget_kb":100,"measured_median_gzip_kb":round(weights[len(weights)//2]/1024,2),"measured_max_gzip_kb":round(weights[-1]/1024,2),"method":"gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"},
-"receipts":bundle,"checks":{"internal_links_valid":True,"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"unique_demot_descriptions":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True,"rss_feed":True,"theme_pages_seo":True,"season_pages_seo":True,"proof_receipts_no_pycache":True,"breadcrumb_jsonld_pages":438,"website_entity_graph":True,"ispartof_pages":439,"search_action_demotplayer":True,"primary_image_pages":439,"theme_membership":THEME_COUNTS,"theme_membership_total":sum(THEME_COUNTS.values()),"season_membership":{"pzpzs1":137,"pzpzs2":274},"season_itemlist_pages":2},
-"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2027-01-01","version":22}
+"receipts":bundle,"checks":{"internal_links_valid":True,"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"unique_demot_descriptions":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True,"rss_feed":True,"theme_pages_seo":True,"season_pages_seo":True,"proof_receipts_no_pycache":True,"breadcrumb_jsonld_pages":438,"website_entity_graph":True,"ispartof_pages":439,"search_action_demotplayer":True,"primary_image_pages":439,"theme_membership":THEME_COUNTS,"theme_membership_total":sum(THEME_COUNTS.values()),"season_membership":{"pzpzs1":137,"pzpzs2":274},"season_itemlist_pages":2,"radio_playlist_tracks":13,"radio_audio_objects":3},
+"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2027-01-01","version":23}
 w("proof.json",json.dumps(proof,ensure_ascii=False,indent=1)+"\n")
 print("pages",len(PAGES),"watch",len(WATCH),"demots",len(demots),"sitemap",len(urls),"median_gzip_kb",proof["page_weight"]["measured_median_gzip_kb"],"max",proof["page_weight"]["measured_max_gzip_kb"],"checksum",h.hexdigest()[:16])

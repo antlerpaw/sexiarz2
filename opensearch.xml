@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
 <ShortName>Sexiarz2 Demoty</ShortName>
-<Description>Szukaj w 411 demotach Sexiarz2 po tytule lub punchline.</Description>
+<Description>Szukaj w 411 demotach Sexiarz2 po tytule, punchline lub temacie (np. podtekst, chmura).</Description>
 <InputEncoding>UTF-8</InputEncoding>
 <Language>pl</Language>
 <Image width="192" height="192" type="image/png">https://antlerpaw.github.io/sexiarz2/icon-192.png</Image>

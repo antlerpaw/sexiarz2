@@ -5,7 +5,11 @@
 "slug": "s1-1",
 "title": "Róża czeka epicko",
 "punch": "proof, nie claims - róża ma receipts",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 2,
@@ -13,7 +17,10 @@
 "slug": "s1-2",
 "title": "Chmura czeka epicko",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 3,
@@ -21,7 +28,8 @@
 "slug": "s1-3",
 "title": "Perkusja czeka epicko",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 4,
@@ -29,7 +37,11 @@
 "slug": "s1-4",
 "title": "SEO czeka epicko",
 "punch": "jeden kciuk, zero wymówek",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata",
+"seo"
+]
 },
 {
 "n": 5,
@@ -37,7 +49,11 @@
 "slug": "s1-5",
 "title": "Swarm czeka epicko",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 6,
@@ -45,7 +61,8 @@
 "slug": "s1-6",
 "title": "Werbel czeka epicko",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "✨"
+"icon": "✨",
+"themes": []
 },
 {
 "n": 7,
@@ -53,7 +70,8 @@
 "slug": "s1-7",
 "title": "Poroże czeka epicko",
 "punch": "tapnij werbel, róże same zakwitną",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 8,
@@ -61,7 +79,8 @@
 "slug": "s1-8",
 "title": "Łapa czeka epicko",
 "punch": "moderacja przed publish, humor po",
-"icon": "🏆"
+"icon": "🏆",
+"themes": []
 },
 {
 "n": 9,
@@ -69,7 +88,10 @@
 "slug": "s1-9",
 "title": "Stamp card czeka epicko",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 10,
@@ -77,7 +99,11 @@
 "slug": "s1-10",
 "title": "Title tag czeka epicko",
 "punch": "stamp zdobyty, chmura udaje że nie płacze",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"chmura",
+"podtekst"
+]
 },
 {
 "n": 11,
@@ -85,7 +111,8 @@
 "slug": "s1-11",
 "title": "Demotplayer czeka epicko",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 12,
@@ -93,7 +120,8 @@
 "slug": "s1-12",
 "title": "Rose Drum czeka epicko",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🥁"
+"icon": "🥁",
+"themes": []
 },
 {
 "n": 13,
@@ -101,7 +129,11 @@
 "slug": "s1-13",
 "title": "Róża budzi agentów",
 "punch": "proof, nie claims - róża ma receipts",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 14,
@@ -109,7 +141,11 @@
 "slug": "s1-14",
 "title": "Chmura budzi agentów",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"chmura",
+"sata"
+]
 },
 {
 "n": 15,
@@ -117,7 +153,8 @@
 "slug": "s1-15",
 "title": "Perkusja budzi agentów",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 16,
@@ -125,7 +162,10 @@
 "slug": "s1-16",
 "title": "SEO budzi agentów",
 "punch": "jeden kciuk, zero wymówek",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"seo"
+]
 },
 {
 "n": 17,
@@ -133,7 +173,11 @@
 "slug": "s1-17",
 "title": "Swarm budzi agentów",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 18,
@@ -141,7 +185,8 @@
 "slug": "s1-18",
 "title": "Werbel budzi agentów",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🏆"
+"icon": "🏆",
+"themes": []
 },
 {
 "n": 19,
@@ -149,7 +194,10 @@
 "slug": "s1-19",
 "title": "Poroże budzi agentów",
 "punch": "tapnij werbel, róże same zakwitną",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 20,
@@ -157,7 +205,10 @@
 "slug": "s1-20",
 "title": "Łapa budzi agentów",
 "punch": "moderacja przed publish, humor po",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst"
+]
 },
 {
 "n": 21,
@@ -165,7 +216,8 @@
 "slug": "s1-21",
 "title": "Stamp card budzi agentów",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 22,
@@ -173,7 +225,10 @@
 "slug": "s1-22",
 "title": "Title tag budzi agentów",
 "punch": "stamp zdobyty, chmura udaje że nie płacze",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 23,
@@ -181,7 +236,8 @@
 "slug": "s1-23",
 "title": "Demotplayer budzi agentów",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 24,
@@ -189,7 +245,10 @@
 "slug": "s1-24",
 "title": "Rose Drum budzi agentów",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata"
+]
 },
 {
 "n": 25,
@@ -197,7 +256,11 @@
 "slug": "s1-25",
 "title": "Róża kwitnie na beat",
 "punch": "proof, nie claims - róża ma receipts",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 26,
@@ -205,7 +268,10 @@
 "slug": "s1-26",
 "title": "Chmura kwitnie na beat",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 27,
@@ -213,7 +279,8 @@
 "slug": "s1-27",
 "title": "Perkusja kwitnie na beat",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 28,
@@ -221,7 +288,10 @@
 "slug": "s1-28",
 "title": "SEO kwitnie na beat",
 "punch": "jeden kciuk, zero wymówek",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"seo"
+]
 },
 {
 "n": 29,
@@ -229,7 +299,12 @@
 "slug": "s1-29",
 "title": "Swarm kwitnie na beat",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"chmura",
+"rizz",
+"swarm"
+]
 },
 {
 "n": 30,
@@ -237,7 +312,10 @@
 "slug": "s1-30",
 "title": "Werbel kwitnie na beat",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst"
+]
 },
 {
 "n": 31,
@@ -245,7 +323,8 @@
 "slug": "s1-31",
 "title": "Poroże kwitnie na beat",
 "punch": "tapnij werbel, róże same zakwitną",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 32,
@@ -253,7 +332,8 @@
 "slug": "s1-32",
 "title": "Łapa kwitnie na beat",
 "punch": "moderacja przed publish, humor po",
-"icon": "🥁"
+"icon": "🥁",
+"themes": []
 },
 {
 "n": 33,
@@ -261,7 +341,8 @@
 "slug": "s1-33",
 "title": "Stamp card kwitnie na beat",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 34,
@@ -269,7 +350,11 @@
 "slug": "s1-34",
 "title": "Title tag kwitnie na beat",
 "punch": "stamp zdobyty, chmura udaje że nie płacze",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"chmura",
+"sata"
+]
 },
 {
 "n": 35,
@@ -277,7 +362,8 @@
 "slug": "s1-35",
 "title": "Demotplayer kwitnie na beat",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 36,
@@ -285,7 +371,8 @@
 "slug": "s1-36",
 "title": "Rose Drum kwitnie na beat",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "✨"
+"icon": "✨",
+"themes": []
 },
 {
 "n": 37,
@@ -293,7 +380,11 @@
 "slug": "s1-37",
 "title": "Róża zbiera stampy",
 "punch": "proof, nie claims - róża ma receipts",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 38,
@@ -301,7 +392,10 @@
 "slug": "s1-38",
 "title": "Chmura zbiera stampy",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 39,
@@ -309,7 +403,10 @@
 "slug": "s1-39",
 "title": "Perkusja zbiera stampy",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 40,
@@ -317,7 +414,11 @@
 "slug": "s1-40",
 "title": "SEO zbiera stampy",
 "punch": "jeden kciuk, zero wymówek",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst",
+"seo"
+]
 },
 {
 "n": 41,
@@ -325,7 +426,11 @@
 "slug": "s1-41",
 "title": "Swarm zbiera stampy",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 42,
@@ -333,7 +438,8 @@
 "slug": "s1-42",
 "title": "Werbel zbiera stampy",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🥁"
+"icon": "🥁",
+"themes": []
 },
 {
 "n": 43,
@@ -341,7 +447,8 @@
 "slug": "s1-43",
 "title": "Poroże zbiera stampy",
 "punch": "tapnij werbel, róże same zakwitną",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 44,
@@ -349,7 +456,10 @@
 "slug": "s1-44",
 "title": "Łapa zbiera stampy",
 "punch": "moderacja przed publish, humor po",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata"
+]
 },
 {
 "n": 45,
@@ -357,7 +467,8 @@
 "slug": "s1-45",
 "title": "Stamp card zbiera stampy",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 46,
@@ -365,7 +476,10 @@
 "slug": "s1-46",
 "title": "Title tag zbiera stampy",
 "punch": "stamp zdobyty, chmura udaje że nie płacze",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 47,
@@ -373,7 +487,8 @@
 "slug": "s1-47",
 "title": "Demotplayer zbiera stampy",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 48,
@@ -381,7 +496,8 @@
 "slug": "s1-48",
 "title": "Rose Drum zbiera stampy",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🏆"
+"icon": "🏆",
+"themes": []
 },
 {
 "n": 49,
@@ -389,7 +505,12 @@
 "slug": "s1-49",
 "title": "Róża indeksuje feelings",
 "punch": "proof, nie claims - róża ma receipts",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"motywacja",
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 50,
@@ -397,7 +518,11 @@
 "slug": "s1-50",
 "title": "Chmura indeksuje feelings",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"chmura",
+"podtekst"
+]
 },
 {
 "n": 51,
@@ -405,7 +530,8 @@
 "slug": "s1-51",
 "title": "Perkusja indeksuje feelings",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 52,
@@ -413,7 +539,10 @@
 "slug": "s1-52",
 "title": "SEO indeksuje feelings",
 "punch": "jeden kciuk, zero wymówek",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"seo"
+]
 },
 {
 "n": 53,
@@ -421,7 +550,11 @@
 "slug": "s1-53",
 "title": "Swarm indeksuje feelings",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 54,
@@ -429,7 +562,10 @@
 "slug": "s1-54",
 "title": "Werbel indeksuje feelings",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata"
+]
 },
 {
 "n": 55,
@@ -437,7 +573,8 @@
 "slug": "s1-55",
 "title": "Poroże indeksuje feelings",
 "punch": "tapnij werbel, róże same zakwitną",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 56,
@@ -445,7 +582,8 @@
 "slug": "s1-56",
 "title": "Łapa indeksuje feelings",
 "punch": "moderacja przed publish, humor po",
-"icon": "✨"
+"icon": "✨",
+"themes": []
 },
 {
 "n": 57,
@@ -453,7 +591,8 @@
 "slug": "s1-57",
 "title": "Stamp card indeksuje feelings",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 58,
@@ -461,7 +600,10 @@
 "slug": "s1-58",
 "title": "Title tag indeksuje feelings",
 "punch": "stamp zdobyty, chmura udaje że nie płacze",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 59,
@@ -469,7 +611,10 @@
 "slug": "s1-59",
 "title": "Demotplayer indeksuje feelings",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 60,
@@ -477,7 +622,10 @@
 "slug": "s1-60",
 "title": "Rose Drum indeksuje feelings",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst"
+]
 },
 {
 "n": 61,
@@ -485,7 +633,11 @@
 "slug": "s1-61",
 "title": "Róża tańczy w portalu",
 "punch": "proof, nie claims - róża ma receipts",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 62,
@@ -493,7 +645,10 @@
 "slug": "s1-62",
 "title": "Chmura tańczy w portalu",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 63,
@@ -501,7 +656,8 @@
 "slug": "s1-63",
 "title": "Perkusja tańczy w portalu",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 64,
@@ -509,7 +665,11 @@
 "slug": "s1-64",
 "title": "SEO tańczy w portalu",
 "punch": "jeden kciuk, zero wymówek",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata",
+"seo"
+]
 },
 {
 "n": 65,
@@ -517,7 +677,11 @@
 "slug": "s1-65",
 "title": "Swarm tańczy w portalu",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 66,
@@ -525,7 +689,8 @@
 "slug": "s1-66",
 "title": "Werbel tańczy w portalu",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "✨"
+"icon": "✨",
+"themes": []
 },
 {
 "n": 67,
@@ -533,7 +698,8 @@
 "slug": "s1-67",
 "title": "Poroże tańczy w portalu",
 "punch": "tapnij werbel, róże same zakwitną",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 68,
@@ -541,7 +707,8 @@
 "slug": "s1-68",
 "title": "Łapa tańczy w portalu",
 "punch": "moderacja przed publish, humor po",
-"icon": "🏆"
+"icon": "🏆",
+"themes": []
 },
 {
 "n": 69,
@@ -549,7 +716,10 @@
 "slug": "s1-69",
 "title": "Stamp card tańczy w portalu",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 70,
@@ -557,7 +727,11 @@
 "slug": "s1-70",
 "title": "Title tag tańczy w portalu",
 "punch": "stamp zdobyty, chmura udaje że nie płacze",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"chmura",
+"podtekst"
+]
 },
 {
 "n": 71,
@@ -565,7 +739,8 @@
 "slug": "s1-71",
 "title": "Demotplayer tańczy w portalu",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 72,
@@ -573,7 +748,8 @@
 "slug": "s1-72",
 "title": "Rose Drum tańczy w portalu",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🥁"
+"icon": "🥁",
+"themes": []
 },
 {
 "n": 73,
@@ -581,7 +757,11 @@
 "slug": "s1-73",
 "title": "Róża śpi pod różami",
 "punch": "proof, nie claims - róża ma receipts",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 74,
@@ -589,7 +769,12 @@
 "slug": "s1-74",
 "title": "Chmura śpi pod różami",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"chmura",
+"motywacja",
+"sata"
+]
 },
 {
 "n": 75,
@@ -597,7 +782,10 @@
 "slug": "s1-75",
 "title": "Perkusja śpi pod różami",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"motywacja"
+]
 },
 {
 "n": 76,
@@ -605,7 +793,11 @@
 "slug": "s1-76",
 "title": "SEO śpi pod różami",
 "punch": "jeden kciuk, zero wymówek",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"motywacja",
+"seo"
+]
 },
 {
 "n": 77,
@@ -613,7 +805,12 @@
 "slug": "s1-77",
 "title": "Swarm śpi pod różami",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"chmura",
+"motywacja",
+"swarm"
+]
 },
 {
 "n": 78,
@@ -621,7 +818,10 @@
 "slug": "s1-78",
 "title": "Werbel śpi pod różami",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"motywacja"
+]
 },
 {
 "n": 79,
@@ -629,7 +829,11 @@
 "slug": "s1-79",
 "title": "Poroże śpi pod różami",
 "punch": "tapnij werbel, róże same zakwitną",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"motywacja",
+"rizz"
+]
 },
 {
 "n": 80,
@@ -637,7 +841,11 @@
 "slug": "s1-80",
 "title": "Łapa śpi pod różami",
 "punch": "moderacja przed publish, humor po",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"motywacja",
+"podtekst"
+]
 },
 {
 "n": 81,
@@ -645,7 +853,10 @@
 "slug": "s1-81",
 "title": "Stamp card śpi pod różami",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"motywacja"
+]
 },
 {
 "n": 82,
@@ -653,7 +864,11 @@
 "slug": "s1-82",
 "title": "Title tag śpi pod różami",
 "punch": "stamp zdobyty, chmura udaje że nie płacze",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"chmura",
+"motywacja"
+]
 },
 {
 "n": 83,
@@ -661,7 +876,10 @@
 "slug": "s1-83",
 "title": "Demotplayer śpi pod różami",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"motywacja"
+]
 },
 {
 "n": 84,
@@ -669,7 +887,11 @@
 "slug": "s1-84",
 "title": "Rose Drum śpi pod różami",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"motywacja",
+"sata"
+]
 },
 {
 "n": 85,
@@ -677,7 +899,11 @@
 "slug": "s1-85",
 "title": "Róża gra bez fail state",
 "punch": "proof, nie claims - róża ma receipts",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 86,
@@ -685,7 +911,10 @@
 "slug": "s1-86",
 "title": "Chmura gra bez fail state",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 87,
@@ -693,7 +922,8 @@
 "slug": "s1-87",
 "title": "Perkusja gra bez fail state",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 88,
@@ -701,7 +931,10 @@
 "slug": "s1-88",
 "title": "SEO gra bez fail state",
 "punch": "jeden kciuk, zero wymówek",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"seo"
+]
 },
 {
 "n": 89,
@@ -709,7 +942,12 @@
 "slug": "s1-89",
 "title": "Swarm gra bez fail state",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"chmura",
+"rizz",
+"swarm"
+]
 },
 {
 "n": 90,
@@ -717,7 +955,10 @@
 "slug": "s1-90",
 "title": "Werbel gra bez fail state",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst"
+]
 },
 {
 "n": 91,
@@ -725,7 +966,8 @@
 "slug": "s1-91",
 "title": "Poroże gra bez fail state",
 "punch": "tapnij werbel, róże same zakwitną",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 92,
@@ -733,7 +975,8 @@
 "slug": "s1-92",
 "title": "Łapa gra bez fail state",
 "punch": "moderacja przed publish, humor po",
-"icon": "🥁"
+"icon": "🥁",
+"themes": []
 },
 {
 "n": 93,
@@ -741,7 +984,8 @@
 "slug": "s1-93",
 "title": "Stamp card gra bez fail state",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 94,
@@ -749,7 +993,11 @@
 "slug": "s1-94",
 "title": "Title tag gra bez fail state",
 "punch": "stamp zdobyty, chmura udaje że nie płacze",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"chmura",
+"sata"
+]
 },
 {
 "n": 95,
@@ -757,7 +1005,8 @@
 "slug": "s1-95",
 "title": "Demotplayer gra bez fail state",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 96,
@@ -765,7 +1014,8 @@
 "slug": "s1-96",
 "title": "Rose Drum gra bez fail state",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "✨"
+"icon": "✨",
+"themes": []
 },
 {
 "n": 97,
@@ -773,7 +1023,11 @@
 "slug": "s1-97",
 "title": "Róża naprawia złotą rysą",
 "punch": "proof, nie claims - róża ma receipts",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 98,
@@ -781,7 +1035,10 @@
 "slug": "s1-98",
 "title": "Chmura naprawia złotą rysą",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 99,
@@ -789,7 +1046,10 @@
 "slug": "s1-99",
 "title": "Perkusja naprawia złotą rysą",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 100,
@@ -797,7 +1057,11 @@
 "slug": "s1-100",
 "title": "SEO naprawia złotą rysą",
 "punch": "jeden kciuk, zero wymówek",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst",
+"seo"
+]
 },
 {
 "n": 101,
@@ -805,7 +1069,11 @@
 "slug": "s1-101",
 "title": "Swarm naprawia złotą rysą",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 102,
@@ -813,7 +1081,8 @@
 "slug": "s1-102",
 "title": "Werbel naprawia złotą rysą",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🥁"
+"icon": "🥁",
+"themes": []
 },
 {
 "n": 103,
@@ -821,7 +1090,8 @@
 "slug": "s1-103",
 "title": "Poroże naprawia złotą rysą",
 "punch": "tapnij werbel, róże same zakwitną",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 104,
@@ -829,7 +1099,10 @@
 "slug": "s1-104",
 "title": "Łapa naprawia złotą rysą",
 "punch": "moderacja przed publish, humor po",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata"
+]
 },
 {
 "n": 105,
@@ -837,7 +1110,8 @@
 "slug": "s1-105",
 "title": "Stamp card naprawia złotą rysą",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 106,
@@ -845,7 +1119,10 @@
 "slug": "s1-106",
 "title": "Title tag naprawia złotą rysą",
 "punch": "stamp zdobyty, chmura udaje że nie płacze",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 107,
@@ -853,7 +1130,8 @@
 "slug": "s1-107",
 "title": "Demotplayer naprawia złotą rysą",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 108,
@@ -861,7 +1139,8 @@
 "slug": "s1-108",
 "title": "Rose Drum naprawia złotą rysą",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🏆"
+"icon": "🏆",
+"themes": []
 },
 {
 "n": 109,
@@ -869,7 +1148,12 @@
 "slug": "s1-109",
 "title": "Róża wygrywa Pawverse",
 "punch": "proof, nie claims - róża ma receipts",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"motywacja",
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 110,
@@ -877,7 +1161,11 @@
 "slug": "s1-110",
 "title": "Chmura wygrywa Pawverse",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"chmura",
+"podtekst"
+]
 },
 {
 "n": 111,
@@ -885,7 +1173,8 @@
 "slug": "s1-111",
 "title": "Perkusja wygrywa Pawverse",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 112,
@@ -893,7 +1182,10 @@
 "slug": "s1-112",
 "title": "SEO wygrywa Pawverse",
 "punch": "jeden kciuk, zero wymówek",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"seo"
+]
 },
 {
 "n": 113,
@@ -901,7 +1193,11 @@
 "slug": "s1-113",
 "title": "Swarm wygrywa Pawverse",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 114,
@@ -909,7 +1205,10 @@
 "slug": "s1-114",
 "title": "Werbel wygrywa Pawverse",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata"
+]
 },
 {
 "n": 115,
@@ -917,7 +1216,8 @@
 "slug": "s1-115",
 "title": "Poroże wygrywa Pawverse",
 "punch": "tapnij werbel, róże same zakwitną",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 116,
@@ -925,7 +1225,8 @@
 "slug": "s1-116",
 "title": "Łapa wygrywa Pawverse",
 "punch": "moderacja przed publish, humor po",
-"icon": "✨"
+"icon": "✨",
+"themes": []
 },
 {
 "n": 117,
@@ -933,7 +1234,8 @@
 "slug": "s1-117",
 "title": "Stamp card wygrywa Pawverse",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 118,
@@ -941,7 +1243,10 @@
 "slug": "s1-118",
 "title": "Title tag wygrywa Pawverse",
 "punch": "stamp zdobyty, chmura udaje że nie płacze",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 119,
@@ -949,7 +1254,10 @@
 "slug": "s1-119",
 "title": "Demotplayer wygrywa Pawverse",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 120,
@@ -957,7 +1265,10 @@
 "slug": "s1-120",
 "title": "Rose Drum wygrywa Pawverse",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst"
+]
 },
 {
 "n": 121,
@@ -965,7 +1276,11 @@
 "slug": "s1-121",
 "title": "Róża liczy canonicale",
 "punch": "proof, nie claims - róża ma receipts",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 122,
@@ -973,7 +1288,10 @@
 "slug": "s1-122",
 "title": "Chmura liczy canonicale",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 123,
@@ -981,7 +1299,8 @@
 "slug": "s1-123",
 "title": "Perkusja liczy canonicale",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 124,
@@ -989,7 +1308,11 @@
 "slug": "s1-124",
 "title": "SEO liczy canonicale",
 "punch": "jeden kciuk, zero wymówek",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata",
+"seo"
+]
 },
 {
 "n": 125,
@@ -997,7 +1320,11 @@
 "slug": "s1-125",
 "title": "Swarm liczy canonicale",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 126,
@@ -1005,7 +1332,8 @@
 "slug": "s1-126",
 "title": "Werbel liczy canonicale",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "✨"
+"icon": "✨",
+"themes": []
 },
 {
 "n": 127,
@@ -1013,7 +1341,8 @@
 "slug": "s1-127",
 "title": "Poroże liczy canonicale",
 "punch": "tapnij werbel, róże same zakwitną",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 128,
@@ -1021,7 +1350,8 @@
 "slug": "s1-128",
 "title": "Łapa liczy canonicale",
 "punch": "moderacja przed publish, humor po",
-"icon": "🏆"
+"icon": "🏆",
+"themes": []
 },
 {
 "n": 129,
@@ -1029,7 +1359,10 @@
 "slug": "s1-129",
 "title": "Stamp card liczy canonicale",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 130,
@@ -1037,7 +1370,11 @@
 "slug": "s1-130",
 "title": "Title tag liczy canonicale",
 "punch": "stamp zdobyty, chmura udaje że nie płacze",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"chmura",
+"podtekst"
+]
 },
 {
 "n": 131,
@@ -1045,7 +1382,8 @@
 "slug": "s1-131",
 "title": "Demotplayer liczy canonicale",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 132,
@@ -1053,7 +1391,8 @@
 "slug": "s1-132",
 "title": "Rose Drum liczy canonicale",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🥁"
+"icon": "🥁",
+"themes": []
 },
 {
 "n": 133,
@@ -1061,7 +1400,11 @@
 "slug": "s1-133",
 "title": "Róża trzyma kontrast",
 "punch": "proof, nie claims - róża ma receipts",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 134,
@@ -1069,7 +1412,11 @@
 "slug": "s1-134",
 "title": "Chmura trzyma kontrast",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"chmura",
+"sata"
+]
 },
 {
 "n": 135,
@@ -1077,7 +1424,8 @@
 "slug": "s1-135",
 "title": "Perkusja trzyma kontrast",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 136,
@@ -1085,7 +1433,10 @@
 "slug": "s1-136",
 "title": "SEO trzyma kontrast",
 "punch": "jeden kciuk, zero wymówek",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"seo"
+]
 },
 {
 "n": 137,
@@ -1093,7 +1444,11 @@
 "slug": "s1-137",
 "title": "Swarm trzyma kontrast",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 138,
@@ -1101,7 +1456,8 @@
 "slug": "s2-138",
 "title": "Werbel trzyma kontrast",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🏆"
+"icon": "🏆",
+"themes": []
 },
 {
 "n": 139,
@@ -1109,7 +1465,10 @@
 "slug": "s2-139",
 "title": "Poroże trzyma kontrast",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 140,
@@ -1117,7 +1476,10 @@
 "slug": "s2-140",
 "title": "Łapa trzyma kontrast",
 "punch": "moderacja przed publish, humor po",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst"
+]
 },
 {
 "n": 141,
@@ -1125,7 +1487,8 @@
 "slug": "s2-141",
 "title": "Stamp card trzyma kontrast",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 142,
@@ -1133,7 +1496,10 @@
 "slug": "s2-142",
 "title": "Title tag trzyma kontrast",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 143,
@@ -1141,7 +1507,8 @@
 "slug": "s2-143",
 "title": "Demotplayer trzyma kontrast",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 144,
@@ -1149,7 +1516,10 @@
 "slug": "s2-144",
 "title": "Rose Drum trzyma kontrast",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata"
+]
 },
 {
 "n": 145,
@@ -1157,7 +1527,11 @@
 "slug": "s2-145",
 "title": "Róża czeka epicko: a proof rośnie",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 146,
@@ -1165,7 +1539,11 @@
 "slug": "s2-146",
 "title": "Chmura czeka epicko: a proof rośnie",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"chmura",
+"swietnosc"
+]
 },
 {
 "n": 147,
@@ -1173,7 +1551,10 @@
 "slug": "s2-147",
 "title": "Perkusja czeka epicko: a proof rośnie",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 148,
@@ -1181,7 +1562,11 @@
 "slug": "s2-148",
 "title": "SEO czeka epicko: a proof rośnie",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"seo",
+"swietnosc"
+]
 },
 {
 "n": 149,
@@ -1189,7 +1574,13 @@
 "slug": "s2-149",
 "title": "Swarm czeka epicko: a proof rośnie",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"chmura",
+"rizz",
+"swarm",
+"swietnosc"
+]
 },
 {
 "n": 150,
@@ -1197,7 +1588,11 @@
 "slug": "s2-150",
 "title": "Werbel czeka epicko: a proof rośnie",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst",
+"swietnosc"
+]
 },
 {
 "n": 151,
@@ -1205,7 +1600,10 @@
 "slug": "s2-151",
 "title": "Poroże czeka epicko: a proof rośnie",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 152,
@@ -1213,7 +1611,10 @@
 "slug": "s2-152",
 "title": "Łapa czeka epicko: a proof rośnie",
 "punch": "moderacja przed publish, humor po",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 153,
@@ -1221,7 +1622,10 @@
 "slug": "s2-153",
 "title": "Stamp card czeka epicko: a proof rośnie",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 154,
@@ -1229,7 +1633,12 @@
 "slug": "s2-154",
 "title": "Title tag czeka epicko: a proof rośnie",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"chmura",
+"sata",
+"swietnosc"
+]
 },
 {
 "n": 155,
@@ -1237,7 +1646,10 @@
 "slug": "s2-155",
 "title": "Demotplayer czeka epicko: a proof rośnie",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 156,
@@ -1245,7 +1657,10 @@
 "slug": "s2-156",
 "title": "Rose Drum czeka epicko: a proof rośnie",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 157,
@@ -1253,7 +1668,11 @@
 "slug": "s2-157",
 "title": "Róża budzi agentów: a proof rośnie",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 158,
@@ -1261,7 +1680,11 @@
 "slug": "s2-158",
 "title": "Chmura budzi agentów: a proof rośnie",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"chmura",
+"swietnosc"
+]
 },
 {
 "n": 159,
@@ -1269,7 +1692,11 @@
 "slug": "s2-159",
 "title": "Perkusja budzi agentów: a proof rośnie",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 160,
@@ -1277,7 +1704,12 @@
 "slug": "s2-160",
 "title": "SEO budzi agentów: a proof rośnie",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst",
+"seo",
+"swietnosc"
+]
 },
 {
 "n": 161,
@@ -1285,7 +1717,12 @@
 "slug": "s2-161",
 "title": "Swarm budzi agentów: a proof rośnie",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"chmura",
+"swarm",
+"swietnosc"
+]
 },
 {
 "n": 162,
@@ -1293,7 +1730,10 @@
 "slug": "s2-162",
 "title": "Werbel budzi agentów: a proof rośnie",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 163,
@@ -1301,7 +1741,10 @@
 "slug": "s2-163",
 "title": "Poroże budzi agentów: a proof rośnie",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 164,
@@ -1309,7 +1752,11 @@
 "slug": "s2-164",
 "title": "Łapa budzi agentów: a proof rośnie",
 "punch": "moderacja przed publish, humor po",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata",
+"swietnosc"
+]
 },
 {
 "n": 165,
@@ -1317,7 +1764,10 @@
 "slug": "s2-165",
 "title": "Stamp card budzi agentów: a proof rośnie",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 166,
@@ -1325,7 +1775,11 @@
 "slug": "s2-166",
 "title": "Title tag budzi agentów: a proof rośnie",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"chmura",
+"swietnosc"
+]
 },
 {
 "n": 167,
@@ -1333,7 +1787,10 @@
 "slug": "s2-167",
 "title": "Demotplayer budzi agentów: a proof rośnie",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 168,
@@ -1341,7 +1798,10 @@
 "slug": "s2-168",
 "title": "Rose Drum budzi agentów: a proof rośnie",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 169,
@@ -1349,7 +1809,12 @@
 "slug": "s2-169",
 "title": "Róża kwitnie na beat: a proof rośnie",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"motywacja",
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 170,
@@ -1357,7 +1822,12 @@
 "slug": "s2-170",
 "title": "Chmura kwitnie na beat: a proof rośnie",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"chmura",
+"podtekst",
+"swietnosc"
+]
 },
 {
 "n": 171,
@@ -1365,7 +1835,10 @@
 "slug": "s2-171",
 "title": "Perkusja kwitnie na beat: a proof rośnie",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 172,
@@ -1373,7 +1846,11 @@
 "slug": "s2-172",
 "title": "SEO kwitnie na beat: a proof rośnie",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"seo",
+"swietnosc"
+]
 },
 {
 "n": 173,
@@ -1381,7 +1858,12 @@
 "slug": "s2-173",
 "title": "Swarm kwitnie na beat: a proof rośnie",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"chmura",
+"swarm",
+"swietnosc"
+]
 },
 {
 "n": 174,
@@ -1389,7 +1871,11 @@
 "slug": "s2-174",
 "title": "Werbel kwitnie na beat: a proof rośnie",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata",
+"swietnosc"
+]
 },
 {
 "n": 175,
@@ -1397,7 +1883,10 @@
 "slug": "s2-175",
 "title": "Poroże kwitnie na beat: a proof rośnie",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 176,
@@ -1405,7 +1894,10 @@
 "slug": "s2-176",
 "title": "Łapa kwitnie na beat: a proof rośnie",
 "punch": "moderacja przed publish, humor po",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 177,
@@ -1413,7 +1905,10 @@
 "slug": "s2-177",
 "title": "Stamp card kwitnie na beat: a proof rośnie",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 178,
@@ -1421,7 +1916,11 @@
 "slug": "s2-178",
 "title": "Title tag kwitnie na beat: a proof rośnie",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"chmura",
+"swietnosc"
+]
 },
 {
 "n": 179,
@@ -1429,7 +1928,11 @@
 "slug": "s2-179",
 "title": "Demotplayer kwitnie na beat: a proof rośnie",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 180,
@@ -1437,7 +1940,11 @@
 "slug": "s2-180",
 "title": "Rose Drum kwitnie na beat: a proof rośnie",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst",
+"swietnosc"
+]
 },
 {
 "n": 181,
@@ -1445,7 +1952,11 @@
 "slug": "s2-181",
 "title": "Róża zbiera stampy: a proof rośnie",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 182,
@@ -1453,7 +1964,11 @@
 "slug": "s2-182",
 "title": "Chmura zbiera stampy: a proof rośnie",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"chmura",
+"swietnosc"
+]
 },
 {
 "n": 183,
@@ -1461,7 +1976,10 @@
 "slug": "s2-183",
 "title": "Perkusja zbiera stampy: a proof rośnie",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 184,
@@ -1469,7 +1987,12 @@
 "slug": "s2-184",
 "title": "SEO zbiera stampy: a proof rośnie",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata",
+"seo",
+"swietnosc"
+]
 },
 {
 "n": 185,
@@ -1477,7 +2000,12 @@
 "slug": "s2-185",
 "title": "Swarm zbiera stampy: a proof rośnie",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"chmura",
+"swarm",
+"swietnosc"
+]
 },
 {
 "n": 186,
@@ -1485,7 +2013,10 @@
 "slug": "s2-186",
 "title": "Werbel zbiera stampy: a proof rośnie",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 187,
@@ -1493,7 +2024,10 @@
 "slug": "s2-187",
 "title": "Poroże zbiera stampy: a proof rośnie",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 188,
@@ -1501,7 +2035,10 @@
 "slug": "s2-188",
 "title": "Łapa zbiera stampy: a proof rośnie",
 "punch": "moderacja przed publish, humor po",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 189,
@@ -1509,7 +2046,11 @@
 "slug": "s2-189",
 "title": "Stamp card zbiera stampy: a proof rośnie",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 190,
@@ -1517,7 +2058,12 @@
 "slug": "s2-190",
 "title": "Title tag zbiera stampy: a proof rośnie",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"chmura",
+"podtekst",
+"swietnosc"
+]
 },
 {
 "n": 191,
@@ -1525,7 +2071,10 @@
 "slug": "s2-191",
 "title": "Demotplayer zbiera stampy: a proof rośnie",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 192,
@@ -1533,7 +2082,10 @@
 "slug": "s2-192",
 "title": "Rose Drum zbiera stampy: a proof rośnie",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 193,
@@ -1541,7 +2093,11 @@
 "slug": "s2-193",
 "title": "Róża indeksuje feelings: a proof rośnie",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 194,
@@ -1549,7 +2105,12 @@
 "slug": "s2-194",
 "title": "Chmura indeksuje feelings: a proof rośnie",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"chmura",
+"sata",
+"swietnosc"
+]
 },
 {
 "n": 195,
@@ -1557,7 +2118,10 @@
 "slug": "s2-195",
 "title": "Perkusja indeksuje feelings: a proof rośnie",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 196,
@@ -1565,7 +2129,11 @@
 "slug": "s2-196",
 "title": "SEO indeksuje feelings: a proof rośnie",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"seo",
+"swietnosc"
+]
 },
 {
 "n": 197,
@@ -1573,7 +2141,12 @@
 "slug": "s2-197",
 "title": "Swarm indeksuje feelings: a proof rośnie",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"chmura",
+"swarm",
+"swietnosc"
+]
 },
 {
 "n": 198,
@@ -1581,7 +2154,10 @@
 "slug": "s2-198",
 "title": "Werbel indeksuje feelings: a proof rośnie",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 199,
@@ -1589,7 +2165,11 @@
 "slug": "s2-199",
 "title": "Poroże indeksuje feelings: a proof rośnie",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 200,
@@ -1597,7 +2177,11 @@
 "slug": "s2-200",
 "title": "Łapa indeksuje feelings: a proof rośnie",
 "punch": "moderacja przed publish, humor po",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst",
+"swietnosc"
+]
 },
 {
 "n": 201,
@@ -1605,7 +2189,10 @@
 "slug": "s2-201",
 "title": "Stamp card indeksuje feelings: a proof rośnie",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 202,
@@ -1613,7 +2200,11 @@
 "slug": "s2-202",
 "title": "Title tag indeksuje feelings: a proof rośnie",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"chmura",
+"swietnosc"
+]
 },
 {
 "n": 203,
@@ -1621,7 +2212,10 @@
 "slug": "s2-203",
 "title": "Demotplayer indeksuje feelings: a proof rośnie",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 204,
@@ -1629,7 +2223,11 @@
 "slug": "s2-204",
 "title": "Rose Drum indeksuje feelings: a proof rośnie",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata",
+"swietnosc"
+]
 },
 {
 "n": 205,
@@ -1637,7 +2235,11 @@
 "slug": "s2-205",
 "title": "Róża tańczy w portalu: a proof rośnie",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 206,
@@ -1645,7 +2247,11 @@
 "slug": "s2-206",
 "title": "Chmura tańczy w portalu: a proof rośnie",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"chmura",
+"swietnosc"
+]
 },
 {
 "n": 207,
@@ -1653,7 +2259,10 @@
 "slug": "s2-207",
 "title": "Perkusja tańczy w portalu: a proof rośnie",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 208,
@@ -1661,7 +2270,11 @@
 "slug": "s2-208",
 "title": "SEO tańczy w portalu: a proof rośnie",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"seo",
+"swietnosc"
+]
 },
 {
 "n": 209,
@@ -1669,7 +2282,13 @@
 "slug": "s2-209",
 "title": "Swarm tańczy w portalu: a proof rośnie",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"chmura",
+"rizz",
+"swarm",
+"swietnosc"
+]
 },
 {
 "n": 210,
@@ -1677,7 +2296,11 @@
 "slug": "s2-210",
 "title": "Werbel tańczy w portalu: a proof rośnie",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst",
+"swietnosc"
+]
 },
 {
 "n": 211,
@@ -1685,7 +2308,10 @@
 "slug": "s2-211",
 "title": "Poroże tańczy w portalu: a proof rośnie",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 212,
@@ -1693,7 +2319,10 @@
 "slug": "s2-212",
 "title": "Łapa tańczy w portalu: a proof rośnie",
 "punch": "moderacja przed publish, humor po",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 213,
@@ -1701,7 +2330,10 @@
 "slug": "s2-213",
 "title": "Stamp card tańczy w portalu: a proof rośnie",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 214,
@@ -1709,7 +2341,12 @@
 "slug": "s2-214",
 "title": "Title tag tańczy w portalu: a proof rośnie",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"chmura",
+"sata",
+"swietnosc"
+]
 },
 {
 "n": 215,
@@ -1717,7 +2354,10 @@
 "slug": "s2-215",
 "title": "Demotplayer tańczy w portalu: a proof rośnie",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 216,
@@ -1725,7 +2365,10 @@
 "slug": "s2-216",
 "title": "Rose Drum tańczy w portalu: a proof rośnie",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 217,
@@ -1733,7 +2376,11 @@
 "slug": "s2-217",
 "title": "Róża śpi pod różami: a proof rośnie",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 218,
@@ -1741,7 +2388,12 @@
 "slug": "s2-218",
 "title": "Chmura śpi pod różami: a proof rośnie",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"chmura",
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 219,
@@ -1749,7 +2401,12 @@
 "slug": "s2-219",
 "title": "Perkusja śpi pod różami: a proof rośnie",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"motywacja",
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 220,
@@ -1757,7 +2414,13 @@
 "slug": "s2-220",
 "title": "SEO śpi pod różami: a proof rośnie",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"motywacja",
+"podtekst",
+"seo",
+"swietnosc"
+]
 },
 {
 "n": 221,
@@ -1765,7 +2428,13 @@
 "slug": "s2-221",
 "title": "Swarm śpi pod różami: a proof rośnie",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"chmura",
+"motywacja",
+"swarm",
+"swietnosc"
+]
 },
 {
 "n": 222,
@@ -1773,7 +2442,11 @@
 "slug": "s2-222",
 "title": "Werbel śpi pod różami: a proof rośnie",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 223,
@@ -1781,7 +2454,11 @@
 "slug": "s2-223",
 "title": "Poroże śpi pod różami: a proof rośnie",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 224,
@@ -1789,7 +2466,12 @@
 "slug": "s2-224",
 "title": "Łapa śpi pod różami: a proof rośnie",
 "punch": "moderacja przed publish, humor po",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"motywacja",
+"sata",
+"swietnosc"
+]
 },
 {
 "n": 225,
@@ -1797,7 +2479,11 @@
 "slug": "s2-225",
 "title": "Stamp card śpi pod różami: a proof rośnie",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 226,
@@ -1805,7 +2491,12 @@
 "slug": "s2-226",
 "title": "Title tag śpi pod różami: a proof rośnie",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"chmura",
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 227,
@@ -1813,7 +2504,11 @@
 "slug": "s2-227",
 "title": "Demotplayer śpi pod różami: a proof rośnie",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 228,
@@ -1821,7 +2516,11 @@
 "slug": "s2-228",
 "title": "Rose Drum śpi pod różami: a proof rośnie",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 229,
@@ -1829,7 +2528,12 @@
 "slug": "s2-229",
 "title": "Róża gra bez fail state: a proof rośnie",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"motywacja",
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 230,
@@ -1837,7 +2541,12 @@
 "slug": "s2-230",
 "title": "Chmura gra bez fail state: a proof rośnie",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"chmura",
+"podtekst",
+"swietnosc"
+]
 },
 {
 "n": 231,
@@ -1845,7 +2554,10 @@
 "slug": "s2-231",
 "title": "Perkusja gra bez fail state: a proof rośnie",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 232,
@@ -1853,7 +2565,11 @@
 "slug": "s2-232",
 "title": "SEO gra bez fail state: a proof rośnie",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"seo",
+"swietnosc"
+]
 },
 {
 "n": 233,
@@ -1861,7 +2577,12 @@
 "slug": "s2-233",
 "title": "Swarm gra bez fail state: a proof rośnie",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"chmura",
+"swarm",
+"swietnosc"
+]
 },
 {
 "n": 234,
@@ -1869,7 +2590,11 @@
 "slug": "s2-234",
 "title": "Werbel gra bez fail state: a proof rośnie",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata",
+"swietnosc"
+]
 },
 {
 "n": 235,
@@ -1877,7 +2602,10 @@
 "slug": "s2-235",
 "title": "Poroże gra bez fail state: a proof rośnie",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 236,
@@ -1885,7 +2613,10 @@
 "slug": "s2-236",
 "title": "Łapa gra bez fail state: a proof rośnie",
 "punch": "moderacja przed publish, humor po",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 237,
@@ -1893,7 +2624,10 @@
 "slug": "s2-237",
 "title": "Stamp card gra bez fail state: a proof rośnie",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 238,
@@ -1901,7 +2635,11 @@
 "slug": "s2-238",
 "title": "Title tag gra bez fail state: a proof rośnie",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"chmura",
+"swietnosc"
+]
 },
 {
 "n": 239,
@@ -1909,7 +2647,11 @@
 "slug": "s2-239",
 "title": "Demotplayer gra bez fail state: a proof rośnie",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 240,
@@ -1917,7 +2659,11 @@
 "slug": "s2-240",
 "title": "Rose Drum gra bez fail state: a proof rośnie",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst",
+"swietnosc"
+]
 },
 {
 "n": 241,
@@ -1925,7 +2671,11 @@
 "slug": "s2-241",
 "title": "Róża naprawia złotą rysą: a proof rośnie",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 242,
@@ -1933,7 +2683,11 @@
 "slug": "s2-242",
 "title": "Chmura naprawia złotą rysą: a proof rośnie",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"chmura",
+"swietnosc"
+]
 },
 {
 "n": 243,
@@ -1941,7 +2695,10 @@
 "slug": "s2-243",
 "title": "Perkusja naprawia złotą rysą: a proof rośnie",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 244,
@@ -1949,7 +2706,12 @@
 "slug": "s2-244",
 "title": "SEO naprawia złotą rysą: a proof rośnie",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata",
+"seo",
+"swietnosc"
+]
 },
 {
 "n": 245,
@@ -1957,7 +2719,12 @@
 "slug": "s2-245",
 "title": "Swarm naprawia złotą rysą: a proof rośnie",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"chmura",
+"swarm",
+"swietnosc"
+]
 },
 {
 "n": 246,
@@ -1965,7 +2732,10 @@
 "slug": "s2-246",
 "title": "Werbel naprawia złotą rysą: a proof rośnie",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 247,
@@ -1973,7 +2743,10 @@
 "slug": "s2-247",
 "title": "Poroże naprawia złotą rysą: a proof rośnie",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 248,
@@ -1981,7 +2754,10 @@
 "slug": "s2-248",
 "title": "Łapa naprawia złotą rysą: a proof rośnie",
 "punch": "moderacja przed publish, humor po",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 249,
@@ -1989,7 +2765,11 @@
 "slug": "s2-249",
 "title": "Stamp card naprawia złotą rysą: a proof rośnie",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 250,
@@ -1997,7 +2777,12 @@
 "slug": "s2-250",
 "title": "Title tag naprawia złotą rysą: a proof rośnie",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"chmura",
+"podtekst",
+"swietnosc"
+]
 },
 {
 "n": 251,
@@ -2005,7 +2790,10 @@
 "slug": "s2-251",
 "title": "Demotplayer naprawia złotą rysą: a proof rośnie",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 252,
@@ -2013,7 +2801,10 @@
 "slug": "s2-252",
 "title": "Rose Drum naprawia złotą rysą: a proof rośnie",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 253,
@@ -2021,7 +2812,11 @@
 "slug": "s2-253",
 "title": "Róża wygrywa Pawverse: a proof rośnie",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 254,
@@ -2029,7 +2824,12 @@
 "slug": "s2-254",
 "title": "Chmura wygrywa Pawverse: a proof rośnie",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"chmura",
+"sata",
+"swietnosc"
+]
 },
 {
 "n": 255,
@@ -2037,7 +2837,10 @@
 "slug": "s2-255",
 "title": "Perkusja wygrywa Pawverse: a proof rośnie",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 256,
@@ -2045,7 +2848,11 @@
 "slug": "s2-256",
 "title": "SEO wygrywa Pawverse: a proof rośnie",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"seo",
+"swietnosc"
+]
 },
 {
 "n": 257,
@@ -2053,7 +2860,12 @@
 "slug": "s2-257",
 "title": "Swarm wygrywa Pawverse: a proof rośnie",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"chmura",
+"swarm",
+"swietnosc"
+]
 },
 {
 "n": 258,
@@ -2061,7 +2873,10 @@
 "slug": "s2-258",
 "title": "Werbel wygrywa Pawverse: a proof rośnie",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 259,
@@ -2069,7 +2884,11 @@
 "slug": "s2-259",
 "title": "Poroże wygrywa Pawverse: a proof rośnie",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 260,
@@ -2077,7 +2896,11 @@
 "slug": "s2-260",
 "title": "Łapa wygrywa Pawverse: a proof rośnie",
 "punch": "moderacja przed publish, humor po",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst",
+"swietnosc"
+]
 },
 {
 "n": 261,
@@ -2085,7 +2908,10 @@
 "slug": "s2-261",
 "title": "Stamp card wygrywa Pawverse: a proof rośnie",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 262,
@@ -2093,7 +2919,11 @@
 "slug": "s2-262",
 "title": "Title tag wygrywa Pawverse: a proof rośnie",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"chmura",
+"swietnosc"
+]
 },
 {
 "n": 263,
@@ -2101,7 +2931,10 @@
 "slug": "s2-263",
 "title": "Demotplayer wygrywa Pawverse: a proof rośnie",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 264,
@@ -2109,7 +2942,11 @@
 "slug": "s2-264",
 "title": "Rose Drum wygrywa Pawverse: a proof rośnie",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata",
+"swietnosc"
+]
 },
 {
 "n": 265,
@@ -2117,7 +2954,11 @@
 "slug": "s2-265",
 "title": "Róża liczy canonicale: a proof rośnie",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 266,
@@ -2125,7 +2966,11 @@
 "slug": "s2-266",
 "title": "Chmura liczy canonicale: a proof rośnie",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"chmura",
+"swietnosc"
+]
 },
 {
 "n": 267,
@@ -2133,7 +2978,10 @@
 "slug": "s2-267",
 "title": "Perkusja liczy canonicale: a proof rośnie",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 268,
@@ -2141,7 +2989,11 @@
 "slug": "s2-268",
 "title": "SEO liczy canonicale: a proof rośnie",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"seo",
+"swietnosc"
+]
 },
 {
 "n": 269,
@@ -2149,7 +3001,13 @@
 "slug": "s2-269",
 "title": "Swarm liczy canonicale: a proof rośnie",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"chmura",
+"rizz",
+"swarm",
+"swietnosc"
+]
 },
 {
 "n": 270,
@@ -2157,7 +3015,11 @@
 "slug": "s2-270",
 "title": "Werbel liczy canonicale: a proof rośnie",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst",
+"swietnosc"
+]
 },
 {
 "n": 271,
@@ -2165,7 +3027,10 @@
 "slug": "s2-271",
 "title": "Poroże liczy canonicale: a proof rośnie",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 272,
@@ -2173,7 +3038,10 @@
 "slug": "s2-272",
 "title": "Łapa liczy canonicale: a proof rośnie",
 "punch": "moderacja przed publish, humor po",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 273,
@@ -2181,7 +3049,10 @@
 "slug": "s2-273",
 "title": "Stamp card liczy canonicale: a proof rośnie",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 274,
@@ -2189,7 +3060,12 @@
 "slug": "s2-274",
 "title": "Title tag liczy canonicale: a proof rośnie",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"chmura",
+"sata",
+"swietnosc"
+]
 },
 {
 "n": 275,
@@ -2197,7 +3073,10 @@
 "slug": "s2-275",
 "title": "Demotplayer liczy canonicale: a proof rośnie",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 276,
@@ -2205,7 +3084,10 @@
 "slug": "s2-276",
 "title": "Rose Drum liczy canonicale: a proof rośnie",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 277,
@@ -2213,7 +3095,11 @@
 "slug": "s2-277",
 "title": "Róża trzyma kontrast: a proof rośnie",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 278,
@@ -2221,7 +3107,11 @@
 "slug": "s2-278",
 "title": "Chmura trzyma kontrast: a proof rośnie",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"chmura",
+"swietnosc"
+]
 },
 {
 "n": 279,
@@ -2229,7 +3119,11 @@
 "slug": "s2-279",
 "title": "Perkusja trzyma kontrast: a proof rośnie",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 280,
@@ -2237,7 +3131,12 @@
 "slug": "s2-280",
 "title": "SEO trzyma kontrast: a proof rośnie",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst",
+"seo",
+"swietnosc"
+]
 },
 {
 "n": 281,
@@ -2245,7 +3144,12 @@
 "slug": "s2-281",
 "title": "Swarm trzyma kontrast: a proof rośnie",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"chmura",
+"swarm",
+"swietnosc"
+]
 },
 {
 "n": 282,
@@ -2253,7 +3157,10 @@
 "slug": "s2-282",
 "title": "Werbel trzyma kontrast: a proof rośnie",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 283,
@@ -2261,7 +3168,10 @@
 "slug": "s2-283",
 "title": "Poroże trzyma kontrast: a proof rośnie",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 284,
@@ -2269,7 +3179,11 @@
 "slug": "s2-284",
 "title": "Łapa trzyma kontrast: a proof rośnie",
 "punch": "moderacja przed publish, humor po",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata",
+"swietnosc"
+]
 },
 {
 "n": 285,
@@ -2277,7 +3191,10 @@
 "slug": "s2-285",
 "title": "Stamp card trzyma kontrast: a proof rośnie",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 286,
@@ -2285,7 +3202,11 @@
 "slug": "s2-286",
 "title": "Title tag trzyma kontrast: a proof rośnie",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"chmura",
+"swietnosc"
+]
 },
 {
 "n": 287,
@@ -2293,7 +3214,10 @@
 "slug": "s2-287",
 "title": "Demotplayer trzyma kontrast: a proof rośnie",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 288,
@@ -2301,7 +3225,10 @@
 "slug": "s2-288",
 "title": "Rose Drum trzyma kontrast: a proof rośnie",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"swietnosc"
+]
 },
 {
 "n": 289,
@@ -2309,7 +3236,12 @@
 "slug": "s2-289",
 "title": "Róża czeka epicko: bez jednego bloatu",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"motywacja",
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 290,
@@ -2317,7 +3249,11 @@
 "slug": "s2-290",
 "title": "Chmura czeka epicko: bez jednego bloatu",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"chmura",
+"podtekst"
+]
 },
 {
 "n": 291,
@@ -2325,7 +3261,8 @@
 "slug": "s2-291",
 "title": "Perkusja czeka epicko: bez jednego bloatu",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 292,
@@ -2333,7 +3270,10 @@
 "slug": "s2-292",
 "title": "SEO czeka epicko: bez jednego bloatu",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"seo"
+]
 },
 {
 "n": 293,
@@ -2341,7 +3281,11 @@
 "slug": "s2-293",
 "title": "Swarm czeka epicko: bez jednego bloatu",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 294,
@@ -2349,7 +3293,10 @@
 "slug": "s2-294",
 "title": "Werbel czeka epicko: bez jednego bloatu",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata"
+]
 },
 {
 "n": 295,
@@ -2357,7 +3304,8 @@
 "slug": "s2-295",
 "title": "Poroże czeka epicko: bez jednego bloatu",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 296,
@@ -2365,7 +3313,8 @@
 "slug": "s2-296",
 "title": "Łapa czeka epicko: bez jednego bloatu",
 "punch": "moderacja przed publish, humor po",
-"icon": "✨"
+"icon": "✨",
+"themes": []
 },
 {
 "n": 297,
@@ -2373,7 +3322,8 @@
 "slug": "s2-297",
 "title": "Stamp card czeka epicko: bez jednego bloatu",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 298,
@@ -2381,7 +3331,10 @@
 "slug": "s2-298",
 "title": "Title tag czeka epicko: bez jednego bloatu",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 299,
@@ -2389,7 +3342,10 @@
 "slug": "s2-299",
 "title": "Demotplayer czeka epicko: bez jednego bloatu",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 300,
@@ -2397,7 +3353,10 @@
 "slug": "s2-300",
 "title": "Rose Drum czeka epicko: bez jednego bloatu",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst"
+]
 },
 {
 "n": 301,
@@ -2405,7 +3364,11 @@
 "slug": "s2-301",
 "title": "Róża budzi agentów: bez jednego bloatu",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 302,
@@ -2413,7 +3376,10 @@
 "slug": "s2-302",
 "title": "Chmura budzi agentów: bez jednego bloatu",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 303,
@@ -2421,7 +3387,8 @@
 "slug": "s2-303",
 "title": "Perkusja budzi agentów: bez jednego bloatu",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 304,
@@ -2429,7 +3396,11 @@
 "slug": "s2-304",
 "title": "SEO budzi agentów: bez jednego bloatu",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata",
+"seo"
+]
 },
 {
 "n": 305,
@@ -2437,7 +3408,11 @@
 "slug": "s2-305",
 "title": "Swarm budzi agentów: bez jednego bloatu",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 306,
@@ -2445,7 +3420,8 @@
 "slug": "s2-306",
 "title": "Werbel budzi agentów: bez jednego bloatu",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "✨"
+"icon": "✨",
+"themes": []
 },
 {
 "n": 307,
@@ -2453,7 +3429,8 @@
 "slug": "s2-307",
 "title": "Poroże budzi agentów: bez jednego bloatu",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 308,
@@ -2461,7 +3438,8 @@
 "slug": "s2-308",
 "title": "Łapa budzi agentów: bez jednego bloatu",
 "punch": "moderacja przed publish, humor po",
-"icon": "🏆"
+"icon": "🏆",
+"themes": []
 },
 {
 "n": 309,
@@ -2469,7 +3447,10 @@
 "slug": "s2-309",
 "title": "Stamp card budzi agentów: bez jednego bloatu",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 310,
@@ -2477,7 +3458,11 @@
 "slug": "s2-310",
 "title": "Title tag budzi agentów: bez jednego bloatu",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"chmura",
+"podtekst"
+]
 },
 {
 "n": 311,
@@ -2485,7 +3470,8 @@
 "slug": "s2-311",
 "title": "Demotplayer budzi agentów: bez jednego bloatu",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 312,
@@ -2493,7 +3479,8 @@
 "slug": "s2-312",
 "title": "Rose Drum budzi agentów: bez jednego bloatu",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🥁"
+"icon": "🥁",
+"themes": []
 },
 {
 "n": 313,
@@ -2501,7 +3488,11 @@
 "slug": "s2-313",
 "title": "Róża kwitnie na beat: bez jednego bloatu",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 314,
@@ -2509,7 +3500,11 @@
 "slug": "s2-314",
 "title": "Chmura kwitnie na beat: bez jednego bloatu",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"chmura",
+"sata"
+]
 },
 {
 "n": 315,
@@ -2517,7 +3512,8 @@
 "slug": "s2-315",
 "title": "Perkusja kwitnie na beat: bez jednego bloatu",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 316,
@@ -2525,7 +3521,10 @@
 "slug": "s2-316",
 "title": "SEO kwitnie na beat: bez jednego bloatu",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"seo"
+]
 },
 {
 "n": 317,
@@ -2533,7 +3532,11 @@
 "slug": "s2-317",
 "title": "Swarm kwitnie na beat: bez jednego bloatu",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 318,
@@ -2541,7 +3544,8 @@
 "slug": "s2-318",
 "title": "Werbel kwitnie na beat: bez jednego bloatu",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🏆"
+"icon": "🏆",
+"themes": []
 },
 {
 "n": 319,
@@ -2549,7 +3553,10 @@
 "slug": "s2-319",
 "title": "Poroże kwitnie na beat: bez jednego bloatu",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 320,
@@ -2557,7 +3564,10 @@
 "slug": "s2-320",
 "title": "Łapa kwitnie na beat: bez jednego bloatu",
 "punch": "moderacja przed publish, humor po",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst"
+]
 },
 {
 "n": 321,
@@ -2565,7 +3575,8 @@
 "slug": "s2-321",
 "title": "Stamp card kwitnie na beat: bez jednego bloatu",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 322,
@@ -2573,7 +3584,10 @@
 "slug": "s2-322",
 "title": "Title tag kwitnie na beat: bez jednego bloatu",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 323,
@@ -2581,7 +3595,8 @@
 "slug": "s2-323",
 "title": "Demotplayer kwitnie na beat: bez jednego bloatu",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 324,
@@ -2589,7 +3604,10 @@
 "slug": "s2-324",
 "title": "Rose Drum kwitnie na beat: bez jednego bloatu",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata"
+]
 },
 {
 "n": 325,
@@ -2597,7 +3615,11 @@
 "slug": "s2-325",
 "title": "Róża zbiera stampy: bez jednego bloatu",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 326,
@@ -2605,7 +3627,10 @@
 "slug": "s2-326",
 "title": "Chmura zbiera stampy: bez jednego bloatu",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 327,
@@ -2613,7 +3638,8 @@
 "slug": "s2-327",
 "title": "Perkusja zbiera stampy: bez jednego bloatu",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 328,
@@ -2621,7 +3647,10 @@
 "slug": "s2-328",
 "title": "SEO zbiera stampy: bez jednego bloatu",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"seo"
+]
 },
 {
 "n": 329,
@@ -2629,7 +3658,12 @@
 "slug": "s2-329",
 "title": "Swarm zbiera stampy: bez jednego bloatu",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"chmura",
+"rizz",
+"swarm"
+]
 },
 {
 "n": 330,
@@ -2637,7 +3671,10 @@
 "slug": "s2-330",
 "title": "Werbel zbiera stampy: bez jednego bloatu",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst"
+]
 },
 {
 "n": 331,
@@ -2645,7 +3682,8 @@
 "slug": "s2-331",
 "title": "Poroże zbiera stampy: bez jednego bloatu",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 332,
@@ -2653,7 +3691,8 @@
 "slug": "s2-332",
 "title": "Łapa zbiera stampy: bez jednego bloatu",
 "punch": "moderacja przed publish, humor po",
-"icon": "🥁"
+"icon": "🥁",
+"themes": []
 },
 {
 "n": 333,
@@ -2661,7 +3700,8 @@
 "slug": "s2-333",
 "title": "Stamp card zbiera stampy: bez jednego bloatu",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 334,
@@ -2669,7 +3709,11 @@
 "slug": "s2-334",
 "title": "Title tag zbiera stampy: bez jednego bloatu",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"chmura",
+"sata"
+]
 },
 {
 "n": 335,
@@ -2677,7 +3721,8 @@
 "slug": "s2-335",
 "title": "Demotplayer zbiera stampy: bez jednego bloatu",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 336,
@@ -2685,7 +3730,8 @@
 "slug": "s2-336",
 "title": "Rose Drum zbiera stampy: bez jednego bloatu",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "✨"
+"icon": "✨",
+"themes": []
 },
 {
 "n": 337,
@@ -2693,7 +3739,11 @@
 "slug": "s2-337",
 "title": "Róża indeksuje feelings: bez jednego bloatu",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 338,
@@ -2701,7 +3751,10 @@
 "slug": "s2-338",
 "title": "Chmura indeksuje feelings: bez jednego bloatu",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 339,
@@ -2709,7 +3762,10 @@
 "slug": "s2-339",
 "title": "Perkusja indeksuje feelings: bez jednego bloatu",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 340,
@@ -2717,7 +3773,11 @@
 "slug": "s2-340",
 "title": "SEO indeksuje feelings: bez jednego bloatu",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst",
+"seo"
+]
 },
 {
 "n": 341,
@@ -2725,7 +3785,11 @@
 "slug": "s2-341",
 "title": "Swarm indeksuje feelings: bez jednego bloatu",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 342,
@@ -2733,7 +3797,8 @@
 "slug": "s2-342",
 "title": "Werbel indeksuje feelings: bez jednego bloatu",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🥁"
+"icon": "🥁",
+"themes": []
 },
 {
 "n": 343,
@@ -2741,7 +3806,8 @@
 "slug": "s2-343",
 "title": "Poroże indeksuje feelings: bez jednego bloatu",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 344,
@@ -2749,7 +3815,10 @@
 "slug": "s2-344",
 "title": "Łapa indeksuje feelings: bez jednego bloatu",
 "punch": "moderacja przed publish, humor po",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata"
+]
 },
 {
 "n": 345,
@@ -2757,7 +3826,8 @@
 "slug": "s2-345",
 "title": "Stamp card indeksuje feelings: bez jednego bloatu",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 346,
@@ -2765,7 +3835,10 @@
 "slug": "s2-346",
 "title": "Title tag indeksuje feelings: bez jednego bloatu",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 347,
@@ -2773,7 +3846,8 @@
 "slug": "s2-347",
 "title": "Demotplayer indeksuje feelings: bez jednego bloatu",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 348,
@@ -2781,7 +3855,8 @@
 "slug": "s2-348",
 "title": "Rose Drum indeksuje feelings: bez jednego bloatu",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🏆"
+"icon": "🏆",
+"themes": []
 },
 {
 "n": 349,
@@ -2789,7 +3864,12 @@
 "slug": "s2-349",
 "title": "Róża tańczy w portalu: bez jednego bloatu",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"motywacja",
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 350,
@@ -2797,7 +3877,11 @@
 "slug": "s2-350",
 "title": "Chmura tańczy w portalu: bez jednego bloatu",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"chmura",
+"podtekst"
+]
 },
 {
 "n": 351,
@@ -2805,7 +3889,8 @@
 "slug": "s2-351",
 "title": "Perkusja tańczy w portalu: bez jednego bloatu",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 352,
@@ -2813,7 +3898,10 @@
 "slug": "s2-352",
 "title": "SEO tańczy w portalu: bez jednego bloatu",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"seo"
+]
 },
 {
 "n": 353,
@@ -2821,7 +3909,11 @@
 "slug": "s2-353",
 "title": "Swarm tańczy w portalu: bez jednego bloatu",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 354,
@@ -2829,7 +3921,10 @@
 "slug": "s2-354",
 "title": "Werbel tańczy w portalu: bez jednego bloatu",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata"
+]
 },
 {
 "n": 355,
@@ -2837,7 +3932,8 @@
 "slug": "s2-355",
 "title": "Poroże tańczy w portalu: bez jednego bloatu",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 356,
@@ -2845,7 +3941,8 @@
 "slug": "s2-356",
 "title": "Łapa tańczy w portalu: bez jednego bloatu",
 "punch": "moderacja przed publish, humor po",
-"icon": "✨"
+"icon": "✨",
+"themes": []
 },
 {
 "n": 357,
@@ -2853,7 +3950,8 @@
 "slug": "s2-357",
 "title": "Stamp card tańczy w portalu: bez jednego bloatu",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 358,
@@ -2861,7 +3959,10 @@
 "slug": "s2-358",
 "title": "Title tag tańczy w portalu: bez jednego bloatu",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 359,
@@ -2869,7 +3970,10 @@
 "slug": "s2-359",
 "title": "Demotplayer tańczy w portalu: bez jednego bloatu",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 360,
@@ -2877,7 +3981,10 @@
 "slug": "s2-360",
 "title": "Rose Drum tańczy w portalu: bez jednego bloatu",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst"
+]
 },
 {
 "n": 361,
@@ -2885,7 +3992,11 @@
 "slug": "s2-361",
 "title": "Róża śpi pod różami: bez jednego bloatu",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 362,
@@ -2893,7 +4004,11 @@
 "slug": "s2-362",
 "title": "Chmura śpi pod różami: bez jednego bloatu",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"chmura",
+"motywacja"
+]
 },
 {
 "n": 363,
@@ -2901,7 +4016,10 @@
 "slug": "s2-363",
 "title": "Perkusja śpi pod różami: bez jednego bloatu",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"motywacja"
+]
 },
 {
 "n": 364,
@@ -2909,7 +4027,12 @@
 "slug": "s2-364",
 "title": "SEO śpi pod różami: bez jednego bloatu",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"motywacja",
+"sata",
+"seo"
+]
 },
 {
 "n": 365,
@@ -2917,7 +4040,12 @@
 "slug": "s2-365",
 "title": "Swarm śpi pod różami: bez jednego bloatu",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"chmura",
+"motywacja",
+"swarm"
+]
 },
 {
 "n": 366,
@@ -2925,7 +4053,10 @@
 "slug": "s2-366",
 "title": "Werbel śpi pod różami: bez jednego bloatu",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"motywacja"
+]
 },
 {
 "n": 367,
@@ -2933,7 +4064,10 @@
 "slug": "s2-367",
 "title": "Poroże śpi pod różami: bez jednego bloatu",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"motywacja"
+]
 },
 {
 "n": 368,
@@ -2941,7 +4075,10 @@
 "slug": "s2-368",
 "title": "Łapa śpi pod różami: bez jednego bloatu",
 "punch": "moderacja przed publish, humor po",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"motywacja"
+]
 },
 {
 "n": 369,
@@ -2949,7 +4086,11 @@
 "slug": "s2-369",
 "title": "Stamp card śpi pod różami: bez jednego bloatu",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"motywacja",
+"rizz"
+]
 },
 {
 "n": 370,
@@ -2957,7 +4098,12 @@
 "slug": "s2-370",
 "title": "Title tag śpi pod różami: bez jednego bloatu",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"chmura",
+"motywacja",
+"podtekst"
+]
 },
 {
 "n": 371,
@@ -2965,7 +4111,10 @@
 "slug": "s2-371",
 "title": "Demotplayer śpi pod różami: bez jednego bloatu",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"motywacja"
+]
 },
 {
 "n": 372,
@@ -2973,7 +4122,10 @@
 "slug": "s2-372",
 "title": "Rose Drum śpi pod różami: bez jednego bloatu",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"motywacja"
+]
 },
 {
 "n": 373,
@@ -2981,7 +4133,11 @@
 "slug": "s2-373",
 "title": "Róża gra bez fail state: bez jednego bloatu",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "☁️"
+"icon": "☁️",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 374,
@@ -2989,7 +4145,11 @@
 "slug": "s2-374",
 "title": "Chmura gra bez fail state: bez jednego bloatu",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"chmura",
+"sata"
+]
 },
 {
 "n": 375,
@@ -2997,7 +4157,8 @@
 "slug": "s2-375",
 "title": "Perkusja gra bez fail state: bez jednego bloatu",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 376,
@@ -3005,7 +4166,10 @@
 "slug": "s2-376",
 "title": "SEO gra bez fail state: bez jednego bloatu",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"seo"
+]
 },
 {
 "n": 377,
@@ -3013,7 +4177,11 @@
 "slug": "s2-377",
 "title": "Swarm gra bez fail state: bez jednego bloatu",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 378,
@@ -3021,7 +4189,8 @@
 "slug": "s2-378",
 "title": "Werbel gra bez fail state: bez jednego bloatu",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🏆"
+"icon": "🏆",
+"themes": []
 },
 {
 "n": 379,
@@ -3029,7 +4198,10 @@
 "slug": "s2-379",
 "title": "Poroże gra bez fail state: bez jednego bloatu",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 380,
@@ -3037,7 +4209,10 @@
 "slug": "s2-380",
 "title": "Łapa gra bez fail state: bez jednego bloatu",
 "punch": "moderacja przed publish, humor po",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst"
+]
 },
 {
 "n": 381,
@@ -3045,7 +4220,8 @@
 "slug": "s2-381",
 "title": "Stamp card gra bez fail state: bez jednego bloatu",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 382,
@@ -3053,7 +4229,10 @@
 "slug": "s2-382",
 "title": "Title tag gra bez fail state: bez jednego bloatu",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "🥁"
+"icon": "🥁",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 383,
@@ -3061,7 +4240,8 @@
 "slug": "s2-383",
 "title": "Demotplayer gra bez fail state: bez jednego bloatu",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 384,
@@ -3069,7 +4249,10 @@
 "slug": "s2-384",
 "title": "Rose Drum gra bez fail state: bez jednego bloatu",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata"
+]
 },
 {
 "n": 385,
@@ -3077,7 +4260,11 @@
 "slug": "s2-385",
 "title": "Róża naprawia złotą rysą: bez jednego bloatu",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "🐾"
+"icon": "🐾",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 386,
@@ -3085,7 +4272,10 @@
 "slug": "s2-386",
 "title": "Chmura naprawia złotą rysą: bez jednego bloatu",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 387,
@@ -3093,7 +4283,8 @@
 "slug": "s2-387",
 "title": "Perkusja naprawia złotą rysą: bez jednego bloatu",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 388,
@@ -3101,7 +4292,10 @@
 "slug": "s2-388",
 "title": "SEO naprawia złotą rysą: bez jednego bloatu",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"seo"
+]
 },
 {
 "n": 389,
@@ -3109,7 +4303,12 @@
 "slug": "s2-389",
 "title": "Swarm naprawia złotą rysą: bez jednego bloatu",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"chmura",
+"rizz",
+"swarm"
+]
 },
 {
 "n": 390,
@@ -3117,7 +4316,10 @@
 "slug": "s2-390",
 "title": "Werbel naprawia złotą rysą: bez jednego bloatu",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst"
+]
 },
 {
 "n": 391,
@@ -3125,7 +4327,8 @@
 "slug": "s2-391",
 "title": "Poroże naprawia złotą rysą: bez jednego bloatu",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 },
 {
 "n": 392,
@@ -3133,7 +4336,8 @@
 "slug": "s2-392",
 "title": "Łapa naprawia złotą rysą: bez jednego bloatu",
 "punch": "moderacja przed publish, humor po",
-"icon": "🥁"
+"icon": "🥁",
+"themes": []
 },
 {
 "n": 393,
@@ -3141,7 +4345,8 @@
 "slug": "s2-393",
 "title": "Stamp card naprawia złotą rysą: bez jednego bloatu",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 394,
@@ -3149,7 +4354,11 @@
 "slug": "s2-394",
 "title": "Title tag naprawia złotą rysą: bez jednego bloatu",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"chmura",
+"sata"
+]
 },
 {
 "n": 395,
@@ -3157,7 +4366,8 @@
 "slug": "s2-395",
 "title": "Demotplayer naprawia złotą rysą: bez jednego bloatu",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 396,
@@ -3165,7 +4375,8 @@
 "slug": "s2-396",
 "title": "Rose Drum naprawia złotą rysą: bez jednego bloatu",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "✨"
+"icon": "✨",
+"themes": []
 },
 {
 "n": 397,
@@ -3173,7 +4384,11 @@
 "slug": "s2-397",
 "title": "Róża wygrywa Pawverse: bez jednego bloatu",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "🔥"
+"icon": "🔥",
+"themes": [
+"motywacja",
+"swietnosc"
+]
 },
 {
 "n": 398,
@@ -3181,7 +4396,10 @@
 "slug": "s2-398",
 "title": "Chmura wygrywa Pawverse: bez jednego bloatu",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "🏆"
+"icon": "🏆",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 399,
@@ -3189,7 +4407,10 @@
 "slug": "s2-399",
 "title": "Perkusja wygrywa Pawverse: bez jednego bloatu",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"rizz"
+]
 },
 {
 "n": 400,
@@ -3197,7 +4418,11 @@
 "slug": "s2-400",
 "title": "SEO wygrywa Pawverse: bez jednego bloatu",
 "punch": "jeden kciuk, zero wymówek · sezon 2, róże dojrzalsze",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"podtekst",
+"seo"
+]
 },
 {
 "n": 401,
@@ -3205,7 +4430,11 @@
 "slug": "s2-401",
 "title": "Swarm wygrywa Pawverse: bez jednego bloatu",
 "punch": "offline też działa, chmura potwierdza",
-"icon": "🌹"
+"icon": "🌹",
+"themes": [
+"chmura",
+"swarm"
+]
 },
 {
 "n": 402,
@@ -3213,7 +4442,8 @@
 "slug": "s2-402",
 "title": "Werbel wygrywa Pawverse: bez jednego bloatu",
 "punch": "kształt, nie tylko kolor - jak fryzura visual kei",
-"icon": "🥁"
+"icon": "🥁",
+"themes": []
 },
 {
 "n": 403,
@@ -3221,7 +4451,8 @@
 "slug": "s2-403",
 "title": "Poroże wygrywa Pawverse: bez jednego bloatu",
 "punch": "tapnij werbel, róże same zakwitną · sezon 2, róże dojrzalsze",
-"icon": "☁️"
+"icon": "☁️",
+"themes": []
 },
 {
 "n": 404,
@@ -3229,7 +4460,10 @@
 "slug": "s2-404",
 "title": "Łapa wygrywa Pawverse: bez jednego bloatu",
 "punch": "moderacja przed publish, humor po",
-"icon": "🍩"
+"icon": "🍩",
+"themes": [
+"sata"
+]
 },
 {
 "n": 405,
@@ -3237,7 +4471,8 @@
 "slug": "s2-405",
 "title": "Stamp card wygrywa Pawverse: bez jednego bloatu",
 "punch": "maximal roses, ale kontrast czytelny z kosmosu",
-"icon": "🐾"
+"icon": "🐾",
+"themes": []
 },
 {
 "n": 406,
@@ -3245,7 +4480,10 @@
 "slug": "s2-406",
 "title": "Title tag wygrywa Pawverse: bez jednego bloatu",
 "punch": "stamp zdobyty, chmura udaje że nie płacze · sezon 2, róże dojrzalsze",
-"icon": "✨"
+"icon": "✨",
+"themes": [
+"chmura"
+]
 },
 {
 "n": 407,
@@ -3253,7 +4491,8 @@
 "slug": "s2-407",
 "title": "Demotplayer wygrywa Pawverse: bez jednego bloatu",
 "punch": "canonical absolutny, żart względnie dobry",
-"icon": "🔥"
+"icon": "🔥",
+"themes": []
 },
 {
 "n": 408,
@@ -3261,7 +4500,8 @@
 "slug": "s2-408",
 "title": "Rose Drum wygrywa Pawverse: bez jednego bloatu",
 "punch": "sitemap ma 439 URL-i, ten demot ma jeden cel",
-"icon": "🏆"
+"icon": "🏆",
+"themes": []
 },
 {
 "n": 409,
@@ -3269,7 +4509,12 @@
 "slug": "s2-409",
 "title": "Róża liczy canonicale: bez jednego bloatu",
 "punch": "proof, nie claims - róża ma receipts · sezon 2, róże dojrzalsze",
-"icon": "👁️"
+"icon": "👁️",
+"themes": [
+"motywacja",
+"rizz",
+"swietnosc"
+]
 },
 {
 "n": 410,
@@ -3277,7 +4522,11 @@
 "slug": "s2-410",
 "title": "Chmura liczy canonicale: bez jednego bloatu",
 "punch": "nic się nie wydarzyło. gratulacje, to był żart",
-"icon": "💋"
+"icon": "💋",
+"themes": [
+"chmura",
+"podtekst"
+]
 },
 {
 "n": 411,
@@ -3285,6 +4534,7 @@
 "slug": "s2-411",
 "title": "Perkusja liczy canonicale: bez jednego bloatu",
 "punch": "zero bloatu, a finał jak solo perkusji",
-"icon": "🌹"
+"icon": "🌹",
+"themes": []
 }
 ]

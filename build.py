@@ -13,7 +13,7 @@ def w(p,s):
  os.makedirs(os.path.join(ROOT,os.path.dirname(p)) or ROOT,exist_ok=True)
  open(os.path.join(ROOT,p),'w',encoding='utf8').write(s)
 NAV=[("","Home"),("rizzrywka/","Rizzrywka"),("rizzrywka/demotplayer/","Demotplayer"),("rizzrywka/filmy/","Filmy"),("narzedzia/","Narzędzia"),("posts/","Posts"),("rozoziomki/","Rózoziomki"),("pawverse/","Pawverse"),("eryksiu/","Eryksiu"),("radio/","Sex Radio"),("wsparcie/","Wsparcie")]
-def page(path,title,desc,body,depth=None,ld="WebPage"):
+def page(path,title,desc,body,depth=None,ld="WebPage",extra_ld=None):
  d=path.count('/') if depth is None else depth
  pre="../"*d
  nav="".join(f'<a href="{pre}{u or "./"}">{t}</a>' for u,t in NAV)
@@ -48,6 +48,7 @@ def page(path,title,desc,body,depth=None,ld="WebPage"):
  # discovery joins the entity graph instead of guessing from OG alone.
  _img={"@type":"ImageObject","@id":BASE+"/icon-512.png#image","url":BASE+"/icon-512.png","contentUrl":BASE+"/icon-512.png","width":512,"height":512,"caption":"Logo Sexiarz2 - Eryksiu, Antler & Paw","inLanguage":"pl"}
  _entity={"@context":"https://schema.org","@type":ld,"@id":canon+("#video" if ld=="VideoObject" else "#webpage"),"name":title,"description":desc,"url":canon,"inLanguage":"pl","isPartOf":{"@id":_site},"publisher":{"@id":_org},"primaryImageOfPage":_img,"image":{"@id":_img["@id"]}}
+ if extra_ld:_entity.update(extra_ld)
  _graph=""
  if not _rel:
   _graph='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":[
@@ -125,7 +126,7 @@ PAGES["rizzrywka/index.html"]=("Rizzrywka hub - sezony, filmy, demotplayer","Hub
 f'''<h1>Rizzrywka hub 🌹</h1><p>411 demotów, dwa sezony, jeden player lepszy niż slideshow: progress, resume po reloadzie, jump, search, captions.</p>{cards([("Sezon 1","137 demotów. Początek legendy róż.",'<a href="demotplayer/?season=1">Graj sezon 1</a>'),("Sezon 2","274 demoty. Więcej róż, ten sam kontrast.",'<a href="demotplayer/?season=2">Graj sezon 2</a>'),("Filmy","Oryginalne produkcje i strony watch.",'<a href="filmy/">Filmy</a>')])}''')
 PLAYER='''<h1>Demotplayer 411 🥁🌹</h1>
 <div class=row><label>Sezon <select id=season aria-label="Sezon"><option value=0>Wszystkie 411</option><option value=1>Sezon 1 (137)</option><option value=2>Sezon 2 (274)</option></select></label>
-<input id=q type=search placeholder="Szukaj tytułu lub punchline" aria-label="Szukaj demota"><button id=share>Share</button></div>
+<input id=q type=search placeholder="Szukaj tytułu, punchline lub tematu (np. podtekst)" aria-label="Szukaj demota"><button id=share>Share</button></div>
 <div class=player id=player aria-live=polite><div class=face id=face>🌹</div><div class=caption id=cap>Ładowanie…</div><p class=punch id=punch></p>
 <progress id=prog max=411 value=1></progress><p id=count></p>
 <div class=row><button id=prev aria-label="Poprzedni demot">← Wstecz</button><button id=rand>Losuj</button><button id=next aria-label="Następny demot">Dalej →</button></div>
@@ -133,7 +134,7 @@ PLAYER='''<h1>Demotplayer 411 🥁🌹</h1>
 <noscript><p>Player wymaga JS; katalog: <a href="../../data/demots411.json">demots411.json</a></p></noscript>
 WASMGLUE_PLAYER<script>
 let D=[],V=[],i=0;const $=id=>document.getElementById(id);
-function filt(){const s=+$('season').value,q=$('q').value.trim().toLowerCase();V=D.filter(d=>W.demot_match(d.season,s,W.search((d.title+' '+d.punch).toLowerCase(),q)));i=W.clamp_index(i,V.length);show();syncUrl()}
+function filt(){const s=+$('season').value,q=$('q').value.trim().toLowerCase();V=D.filter(d=>W.demot_match(d.season,s,W.search((d.title+' '+d.punch+' '+(d.themes||[]).join(' ')).toLowerCase(),q)));i=W.clamp_index(i,V.length);show();syncUrl()}
 function syncUrl(){const u=new URL(location.href),s=+$('season').value,q=$('q').value.trim(),d=V[i];if(s)u.searchParams.set('season',s);else u.searchParams.delete('season');if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');if(d)u.hash=d.slug;else u.hash='';history.replaceState(null,'',u.pathname+u.search+u.hash)}
 function show(){if(!V.length){$('cap').textContent='Brak wyników';$('punch').textContent='Zmień szukanie, róże poczekają.';$('count').textContent='0 / 0';$('prog').max=1;$('prog').value=0;syncUrl();return}
 const d=V[i];$('face').textContent=d.icon;$('cap').textContent=d.title;$('punch').textContent=d.punch;
@@ -489,6 +490,24 @@ for s,t,p in WATCH:
  _nextlink=f" · <a href='../{_next}/'>Następny odcinek →</a>" if _next else " · koniec sezonu, stamp zdobyty 🍩"
  w(path,page(path,f"{_et} - {_name} watch | Rizzrywka",_plot,f"<h1>{_et}</h1><p><strong>Serial:</strong> {_name}</p>{svg_scene(_kind,_et)}<h2>Fabuła</h2><p>{_plot}</p><h2>Postaci</h2><p>{_chars}</p><h2>Łuk sezonu</h2><p>{_arc}</p><h2>Transcript</h2><p>{p} {_plot} Oryginalna produkcja Eryksiu; wideo po eksporcie źródła i sprawdzeniu praw, bez wholesale importu mediów.</p><p><a href='../../filmy/'>← Wszystkie seriale</a> · <a href='../../demotplayer/'>Demotplayer 411</a>{_nextlink}</p>",ld="VideoObject"))
 
+# --- Theme membership (truthful, stated on each theme page) ---
+# A demot belongs to a theme only by a real signal in its own data: the theme
+# keyword in title/punchline, or -- for podtekst/rizz/sata, whose words never
+# occur in the title/punch pools (player ?q= matched 0 demots) -- the theme's
+# defining icon on the demot (💋/👁️/🍩, 41 demots each). Tags are written to
+# data/demots411.json and the player searches them, so ?q=<slug> returns
+# exactly the listed members. No invented members.
+THEMES=[("chmura","☁️ CHMURA","nic się nie dzieje i to jest gameplay","chmura",None,"słowo „chmura” w tytule lub punchline"),
+("motywacja","🌹 MOTYWACJA","wstała, zobaczyła róże, wróciła spać epicko","róża",None,"słowo „róża” w tytule lub punchline"),
+("podtekst","💋 PODTEKST","16+ reszta wyobraźnia","podtekst","💋","ikona 💋 na democie (słowo „podtekst” nie występuje w tytułach)"),
+("rizz","👁️ RIZZ","kontakt wzrokowy 32px","rizz","👁️","ikona 👁️ na democie (słowo „rizz” nie występuje w tytułach)"),
+("sata","🍩 SATA ANDAGI","ciepłe bumpy stamp earned","sata","🍩","ikona 🍩 na democie (słowo „sata” nie występuje w tytułach)"),
+("seo","🥁 SEO","title tag jak outfit","seo",None,"słowo „seo” w tytule lub punchline"),
+("swarm","🔥 SWARM","pięciu agentów budzi się nawzajem","swarm",None,"słowo „swarm” w tytule lub punchline"),
+("swietnosc","🏆 ŚWIETNOŚĆ","proof nie claims","proof",None,"słowo „proof” w tytule lub punchline")]
+def theme_tags(d):
+ text=(d["title"]+" "+d["punch"]).lower()
+ return [_slug for _slug,_,_,_kw,_icon,_ in THEMES if _kw in text or (_icon and d["icon"]==_icon)]
 # --- Demot quality polish: unique hand-written-pool titles/punches, anonymised ---
 SUBJ=["Róża","Chmura","Perkusja","SEO","Swarm","Werbel","Poroże","Łapa","Stamp card","Title tag","Demotplayer","Rose Drum"]
 ACT=["czeka epicko","budzi agentów","kwitnie na beat","zbiera stampy","indeksuje feelings","tańczy w portalu","śpi pod różami","gra bez fail state","naprawia złotą rysą","wygrywa Pawverse","liczy canonicale","trzyma kontrast"]
@@ -499,7 +518,10 @@ for _i,_d in enumerate(_dem):
  _d["title"]=f"{SUBJ[_i%12]} {ACT[(_i//12)%12]}: {TWIST[(_i//144)%12]}" if _i>=144 else f"{SUBJ[_i%12]} {ACT[(_i//12)%12]}"
  _d["punch"]=PUNCH[_i%12]+(" · sezon 2, róże dojrzalsze" if _d["season"]==2 and _i%3==0 else "")
  _d["icon"]=ICONS[_i%10]
+ _d["themes"]=theme_tags(_d)
 assert len({_d["title"] for _d in _dem})==411, len({_d["title"] for _d in _dem})
+THEME_COUNTS={_slug:sum(_slug in _d["themes"] for _d in _dem) for _slug,_,_,_,_,_ in THEMES}
+assert all(_c>0 for _c in THEME_COUNTS.values()),THEME_COUNTS
 w("data/demots411.json",json.dumps(_dem,ensure_ascii=False,indent=0)+"\n")
 demots=json.load(open(os.path.join(ROOT,"data/demots411.json")))
 assert len(demots)==411 and sum(d['season']==1 for d in demots)==137 and sum(d['season']==2 for d in demots)==274
@@ -530,40 +552,41 @@ for idx,d in enumerate(demots):
  path=f"rizzrywka/demot/{d['slug']}/index.html"
  prev=demots[idx-1]['slug'] if idx else demots[-1]['slug']; nxt=demots[(idx+1)%411]['slug']
  w(path,page(path,f"{d['title']} - demot #{d['n']} sezon {d['season']} | Rizzrywka",_demot_descs[idx],
-  f"<div class=player><div class=face aria-hidden=true>{d['icon']}</div><h1>{html.escape(d['title'])}</h1><p class=punch>{html.escape(d['punch'])}</p><p>Sezon {d['season']} · {d['n']} / 411</p><p><a href='../{prev}/'>← Poprzedni</a> · <a href='../../demotplayer/#{d['slug']}'>Player</a> · <a href='../{nxt}/'>Następny →</a></p></div>"))
+  f"<div class=player><div class=face aria-hidden=true>{d['icon']}</div><h1>{html.escape(d['title'])}</h1><p class=punch>{html.escape(d['punch'])}</p><p>Sezon {d['season']} · {d['n']} / 411</p>"
+  +(f"<p>Tematy: {' · '.join(f'<a href=\'../{_s}/\'>{_n}</a>' for _s,_n,_,_,_,_ in THEMES if _s in d['themes'])}</p>" if d['themes'] else "")+f"<p><a href='../{prev}/'>← Poprzedni</a> · <a href='../../demotplayer/#{d['slug']}'>Player</a> · <a href='../{nxt}/'>Następny →</a></p></div>"))
 
-# --- Theme pages: promoted from orphan stubs to generated SEO pages ---
-THEMES=[("chmura","☁️ CHMURA","nic się nie dzieje i to jest gameplay","chmura"),
-("motywacja","🌹 MOTYWACJA","wstała, zobaczyła róże, wróciła spać epicko","róża"),
-("podtekst","💋 PODTEKST","16+ reszta wyobraźnia","podtekst"),
-("rizz","👁️ RIZZ","kontakt wzrokowy 32px","rizz"),
-("sata","🍩 SATA ANDAGI","ciepłe bumpy stamp earned","sata"),
-("seo","🥁 SEO","title tag jak outfit","seo"),
-("swarm","🔥 SWARM","pięciu agentów budzi się nawzajem","swarm"),
-("swietnosc","🏆 ŚWIETNOŚĆ","proof nie claims","proof")]
-for _slug,_name,_punch,_q in THEMES:
+# --- Theme pages: CollectionPage with real members (tags in demots411.json,
+# player ?q=<slug> searches tags, ItemList = exactly the listed demots) ---
+for _slug,_name,_punch,_kw,_icon,_rule in THEMES:
  _path=f"rizzrywka/demot/{_slug}/index.html"
- _siblings=" · ".join(f"<a href='../{_s}/'>{_n}</a>" for _s,_n,_,_ in THEMES if _s!=_slug)
+ _members=[_d for _d in demots if _slug in _d["themes"]]
+ assert len(_members)==THEME_COUNTS[_slug]>0,(_slug,len(_members))
+ _siblings=" · ".join(f"<a href='../{_s}/'>{_n}</a>" for _s,_n,_,_,_,_ in THEMES if _s!=_slug)
+ _list="".join(f"<li><a href='../{_d['slug']}/'>{_d['icon']} {html.escape(_d['title'])}</a> · sezon {_d['season']} · #{_d['n']}/411</li>" for _d in _members)
+ _itemlist={"@type":"ItemList","name":f"{_name} - demoty ({len(_members)})","numberOfItems":len(_members),
+  "itemListElement":[{"@type":"ListItem","position":_i+1,"name":_d["title"],"url":f"{BASE}/rizzrywka/demot/{_d['slug']}/"} for _i,_d in enumerate(_members)]}
  w(_path,page(_path,f"{_name} - demot tematyczny | Rizzrywka",_punch,
   f"<div class=player><h1>{_name}</h1><p class=punch>{html.escape(_punch)}</p>"
-  f"<p><a href='../../demotplayer/?q={_q}'>▶ Demoty w tym klimacie (player 411)</a> · <a href='../../'>Rizzrywka</a> · <a href='https://antlerpaw.github.io/pawverse/'>Pawverse</a></p>"
-  f"<p>Tematy: {_siblings}</p></div>",ld="CollectionPage"))
+  f"<p>{len(_members)} demotów w tym temacie. Przynależność: {_rule}. Szukaj w playerze: <a href='../../demotplayer/?q={_slug}'>▶ ?q={_slug} ({len(_members)} wyników)</a> · <a href='../../'>Rizzrywka</a> · <a href='https://antlerpaw.github.io/pawverse/'>Pawverse</a></p>"
+  f"<p>Tematy: {_siblings}</p></div>"
+  f"<h2>Demoty w temacie {_name} ({len(_members)})</h2><ul class=playlist>{_list}</ul>",
+  ld="CollectionPage",extra_ld={"mainEntity":_itemlist}))
 # --- Season pages: last orphan stubs pzpzs1/pzpzs2 promoted, player ?season= deep link ---
 SEASONS=[("pzpzs1","🌹 PZPZ SEZON 1","137 demotów, pierwszy werbel, róże świeże",1,137),
 ("pzpzs2","🥁 PZPZ SEZON 2","274 demoty, róże dojrzalsze, werbel głośniejszy",2,274)]
 for _slug,_name,_punch,_season,_count in SEASONS:
  _path=f"rizzrywka/demot/{_slug}/index.html"
  _other=[s for s in SEASONS if s[0]!=_slug][0]
- _siblings=" · ".join(f"<a href='../{_s}/'>{_n}</a>" for _s,_n,_,_ in THEMES)
+ _siblings=" · ".join(f"<a href='../{_s}/'>{_n}</a>" for _s,_n,_,_,_,_ in THEMES)
  w(_path,page(_path,f"{_name} - demoty sezon {_season} | Rizzrywka",_punch,
   f"<div class=player><h1>{_name}</h1><p class=punch>{html.escape(_punch)}</p>"
   f"<p><a href='../../demotplayer/?season={_season}'>▶ Graj sezon {_season} ({_count} demotów, player 411)</a> · <a href='../{_other[0]}/'>{_other[1]}</a> · <a href='../../'>Rizzrywka</a></p>"
   f"<p>Tematy: {_siblings}</p></div>",ld="CollectionPage"))
-urls=[""]+[p.replace("index.html","") for p in PAGES if p!="index.html"]+[f"rizzrywka/watch/{s}/" for s,_,_ in WATCH]+[f"rizzrywka/demot/{d['slug']}/" for d in demots]+[f"rizzrywka/demot/{_s}/" for _s,_,_,_ in THEMES]+[f"rizzrywka/demot/{_s}/" for _s,_,_,_,_ in SEASONS]
+urls=[""]+[p.replace("index.html","") for p in PAGES if p!="index.html"]+[f"rizzrywka/watch/{s}/" for s,_,_ in WATCH]+[f"rizzrywka/demot/{d['slug']}/" for d in demots]+[f"rizzrywka/demot/{_s}/" for _s,_,_,_,_,_ in THEMES]+[f"rizzrywka/demot/{_s}/" for _s,_,_,_,_ in SEASONS]
 w("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(f"<url><loc>{BASE}/{u}</loc></url>" for u in urls)+"\n</urlset>\n")
 w("robots.txt",f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 # opensearch.xml: browser search-engine descriptor for the 411 demotplayer (?q= honoured by player).
-w("opensearch.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">\n<ShortName>Sexiarz2 Demoty</ShortName>\n<Description>Szukaj w 411 demotach Sexiarz2 po tytule lub punchline.</Description>\n<InputEncoding>UTF-8</InputEncoding>\n<Language>pl</Language>\n<Image width="192" height="192" type="image/png">'+BASE+'/icon-192.png</Image>\n<Url type="text/html" template="'+BASE+'/rizzrywka/demotplayer/?q={searchTerms}"/>\n</OpenSearchDescription>\n')
+w("opensearch.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">\n<ShortName>Sexiarz2 Demoty</ShortName>\n<Description>Szukaj w 411 demotach Sexiarz2 po tytule, punchline lub temacie (np. podtekst, chmura).</Description>\n<InputEncoding>UTF-8</InputEncoding>\n<Language>pl</Language>\n<Image width="192" height="192" type="image/png">'+BASE+'/icon-192.png</Image>\n<Url type="text/html" template="'+BASE+'/rizzrywka/demotplayer/?q={searchTerms}"/>\n</OpenSearchDescription>\n')
 # llms.txt: curated map for AI/search discovery; absolute links only, counts proof-backed.
 w("llms.txt",f"""# Sexiarz2
 
@@ -646,7 +669,7 @@ proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decisio
 "build":{"checksum_sha256":h.hexdigest(),"built_at":"2027-01-01","stack":["static HTML","Rust/WASM rizz.wasm 47 exports: search/filter/nav/stamps/tier/plural/face/cloud/viz/drum/XM-math/kintsugi, JS DOM glue + fallback","vanilla JS fallback no eval","PWA service worker","JSON data","hand-drawn SVG scenes"],"builder":"build.py (zero deps)"},
 "counts":{"demots":411,"season1":137,"season2":274,"watch_pages":len(WATCH),"main_pages":len(PAGES),"sitemap_urls":len(urls)},
 "page_weight":{"budget_kb":100,"measured_median_gzip_kb":round(weights[len(weights)//2]/1024,2),"measured_max_gzip_kb":round(weights[-1]/1024,2),"method":"gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"},
-"receipts":bundle,"checks":{"internal_links_valid":True,"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"unique_demot_descriptions":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True,"rss_feed":True,"theme_pages_seo":True,"season_pages_seo":True,"proof_receipts_no_pycache":True,"breadcrumb_jsonld_pages":438,"website_entity_graph":True,"ispartof_pages":439,"search_action_demotplayer":True,"primary_image_pages":439},
-"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2027-01-01","version":20}
+"receipts":bundle,"checks":{"internal_links_valid":True,"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"unique_demot_descriptions":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True,"rss_feed":True,"theme_pages_seo":True,"season_pages_seo":True,"proof_receipts_no_pycache":True,"breadcrumb_jsonld_pages":438,"website_entity_graph":True,"ispartof_pages":439,"search_action_demotplayer":True,"primary_image_pages":439,"theme_membership":THEME_COUNTS,"theme_membership_total":sum(THEME_COUNTS.values())},
+"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2027-01-01","version":21}
 w("proof.json",json.dumps(proof,ensure_ascii=False,indent=1)+"\n")
 print("pages",len(PAGES),"watch",len(WATCH),"demots",len(demots),"sitemap",len(urls),"median_gzip_kb",proof["page_weight"]["measured_median_gzip_kb"],"max",proof["page_weight"]["measured_max_gzip_kb"],"checksum",h.hexdigest()[:16])

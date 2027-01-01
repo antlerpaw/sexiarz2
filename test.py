@@ -31,7 +31,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8+2,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==20 and proof['checks']['internal_links_valid'] and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==21 and proof['checks']['internal_links_valid'] and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -144,6 +144,38 @@ for _sz,_season in [('pzpzs1',1),('pzpzs2',2)]:
  for _k in ['rel="canonical" href="https://antlerpaw.github.io/sexiarz2/rizzrywka/demot/'+_sz+'/"','og:site_name','twitter:title','application/ld+json','CollectionPage',f'demotplayer/?season={_season}']: assert _k in _s,(_sz,_k)
  assert f'https://antlerpaw.github.io/sexiarz2/rizzrywka/demot/{_sz}/' in locs,_sz
 assert proof['checks']['theme_pages_seo'] and proof['checks']['season_pages_seo'] and proof['counts']['sitemap_urls']==439
+# Theme membership truth (proof v21): tags in demots411.json must equal an
+# independent recompute from each demot's own title/punch/icon (keyword, or
+# defining icon for podtekst/rizz/sata whose words never occur in the pools --
+# their player ?q= used to match 0 demots). Theme page count, member list and
+# ItemList must name exactly those members, and the player must search tags
+# so ?q=<slug> returns the same set.
+_THEME_RULES=[('chmura','chmura',None),('motywacja','róża',None),('podtekst','podtekst','💋'),('rizz','rizz','👁️'),('sata','sata','🍩'),('seo','seo',None),('swarm','swarm',None),('swietnosc','proof',None)]
+assert "(d.themes||[]).join(' ')" in _player,'player does not search theme tags'
+_theme_total=0
+for _slug,_kw,_icon in _THEME_RULES:
+ _members=[_d for _d in D if _kw in (_d['title']+' '+_d['punch']).lower() or (_icon and _d['icon']==_icon)]
+ assert _members,(_slug,'theme has no members')
+ assert [_d['slug'] for _d in D if _slug in _d['themes']]==[_d['slug'] for _d in _members],(_slug,'tags != recomputed membership')
+ # ?q=<slug> over title+punch+tags returns exactly the members (no false hits)
+ _hits=[_d['slug'] for _d in D if _slug in (_d['title']+' '+_d['punch']+' '+' '.join(_d['themes'])).lower()]
+ assert _hits==[_d['slug'] for _d in _members],(_slug,'player ?q= set != members',len(_hits),len(_members))
+ _s=open(f'rizzrywka/demot/{_slug}/index.html',encoding='utf8').read()
+ assert f"demotplayer/?q={_slug}" in _s and f"{len(_members)} demotów w tym temacie" in _s,_slug
+ for _d in _members: assert f"href='../{_d['slug']}/'" in _s,(_slug,_d['slug'],'member not listed')
+ _lds=[json.loads(_m) for _m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',_s)]
+ _coll=[_x for _x in _lds if _x.get('@type')=='CollectionPage']; assert len(_coll)==1,_slug
+ _il=_coll[0]['mainEntity']; assert _il['@type']=='ItemList' and _il['numberOfItems']==len(_members),_slug
+ assert [_e['url'] for _e in _il['itemListElement']]==[f"https://antlerpaw.github.io/sexiarz2/rizzrywka/demot/{_d['slug']}/" for _d in _members],_slug
+ assert [_e['position'] for _e in _il['itemListElement']]==list(range(1,len(_members)+1)),_slug
+ assert proof['checks']['theme_membership'][_slug]==len(_members),_slug
+ _theme_total+=len(_members)
+assert proof['checks']['theme_membership_total']==_theme_total==sum(len(_d['themes']) for _d in D)
+for _d in D:
+ _s=open(f"rizzrywka/demot/{_d['slug']}/index.html",encoding='utf8').read()
+ for _slug,_,_ in _THEME_RULES:
+  assert (f"href='../{_slug}/'" in _s)==(_slug in _d['themes']),(_d['slug'],_slug,'demot theme link mismatch')
+print('ok theme membership truth: 8/8 themes,',_theme_total,'member tags, ?q=<slug> == listed members == ItemList, podtekst/rizz/sata 41 each (was 0)')
 # BreadcrumbList JSON-LD on every non-home sitemap page (438): positions
 # sequential, first=home, last=own canonical, every item URL itself in the
 # sitemap (grouping dirs rizzrywka/demot/ + rizzrywka/watch/ have no index

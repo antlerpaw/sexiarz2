@@ -12,7 +12,7 @@
  ],
  "sitemap_url": "https://antlerpaw.github.io/sexiarz2/sitemap.xml",
  "build": {
-  "checksum_sha256": "6af8dade37226b215873ca9feff5016c086a2244d889f8f7fc13bf69a6aa59b0",
+  "checksum_sha256": "0748f3afe5929659ef27b662217913fb009d8efd34546088c0aeb69b52387d17",
   "built_at": "2027-01-01",
   "stack": [
    "static HTML",
@@ -41,7 +41,7 @@
  "receipts": {
   "excludes": "proof.json itself, __pycache__, .git, rust/target",
   "files": 480,
-  "bytes": 4562994,
+  "bytes": 4745252,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -53,7 +53,7 @@
    },
    ".html": {
     "files": 440,
-    "bytes": 2254310
+    "bytes": 2419670
    },
    ".js": {
     "files": 1,
@@ -61,7 +61,7 @@
    },
    ".json": {
     "files": 6,
-    "bytes": 73175
+    "bytes": 84706
    },
    ".lock": {
     "files": 1,
@@ -81,7 +81,7 @@
    },
    ".py": {
     "files": 5,
-    "bytes": 109983
+    "bytes": 115318
    },
    ".rs": {
     "files": 3,
@@ -109,7 +109,7 @@
    },
    ".xml": {
     "files": 3,
-    "bytes": 39727
+    "bytes": 39759
    },
    ".zip": {
     "files": 1,
@@ -190,12 +190,23 @@
   "website_entity_graph": true,
   "ispartof_pages": 439,
   "search_action_demotplayer": true,
-  "primary_image_pages": 439
+  "primary_image_pages": 439,
+  "theme_membership": {
+   "chmura": 103,
+   "motywacja": 68,
+   "podtekst": 41,
+   "rizz": 41,
+   "sata": 41,
+   "seo": 34,
+   "swarm": 34,
+   "swietnosc": 167
+  },
+  "theme_membership_total": 529
  },
  "proof_urls": [
   "https://antlerpaw.github.io/sexiarz2/",
   "https://antlerpaw.github.io/sexiarz2/rizzrywka/demotplayer/"
  ],
  "updated_at": "2027-01-01",
- "version": 20
+ "version": 21
 }

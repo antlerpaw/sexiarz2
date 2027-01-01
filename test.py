@@ -31,7 +31,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8+2,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==23 and proof['checks']['internal_links_valid'] and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==24 and proof['checks']['internal_links_valid'] and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -222,6 +222,24 @@ for _d in D:
  assert f"href='../pzpzs{3-_d['season']}/'" not in _s,(_d['slug'],'foreign season link present')
 print('ok season membership truth: pzpzs1 137 + pzpzs2 274 = 411 disjoint, listed == ItemList == ?season= set, demot->season links 411/411')
 print('ok theme membership truth: 8/8 themes,',_theme_total,'member tags, ?q=<slug> == listed members == ItemList, podtekst/rizz/sata 41 each (was 0)')
+# Filmy ItemList truth (proof v24): filmy lists 3 series / 7 episodes in
+# order; its CollectionPage mainEntity ItemList must name exactly those
+# listed episodes (series: episode heading) pointing at the real watch
+# pages, in listing order -- listed == ItemList == watch set.
+_filmy_expected=[('Funny Swarm Haram','Odc. 1: Budzik o 3:00','funny-soliwoda-haram'),('Funny Swarm Haram','Odc. 2: 452 commity','funny-soliwoda-haram2'),('Funny Swarm Haram','Odc. 3: Proof albo nic','funny-soliwoda-haram3'),('GNUśni Kosmici','Odc. 1: Powrót Chmury','gnusni-kosmici'),('Rose Drum Saga','Odc. 1: Wyróżuj Pentagram','pentagram'),('Rose Drum Saga','Odc. 2: Zwiastun 411','pzpz-trailer'),('Rose Drum Saga','Odc. 3: Toxic Rizz','toxicfucker')]
+_fs=open('rizzrywka/filmy/index.html',encoding='utf8').read()
+assert re.findall(r'href="\.\./watch/([^/]+)/"',_fs)==[_slug for _n,_e,_slug in _filmy_expected]
+assert re.findall(r'<h2>(.*?)</h2>',_fs)==['Funny Swarm Haram','GNUśni Kosmici','Rose Drum Saga']
+assert re.findall(r'<h3>(.*?)</h3>',_fs)==[_e for _n,_e,_slug in _filmy_expected]
+for _n,_e,_slug in _filmy_expected: assert os.path.exists(f'rizzrywka/watch/{_slug}/index.html'),_slug
+_flds=[json.loads(_m) for _m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',_fs)]
+_fcoll=[_x for _x in _flds if _x.get('@type')=='CollectionPage']; assert len(_fcoll)==1
+_fil=_fcoll[0]['mainEntity']; assert _fil['@type']=='ItemList' and _fil['numberOfItems']==7
+assert [_e['position'] for _e in _fil['itemListElement']]==list(range(1,8))
+assert [_e['name'] for _e in _fil['itemListElement']]==[f'{_n}: {_e}' for _n,_e,_slug in _filmy_expected]
+assert [_e['url'] for _e in _fil['itemListElement']]==[f'https://antlerpaw.github.io/sexiarz2/rizzrywka/watch/{_slug}/' for _n,_e,_slug in _filmy_expected]
+assert proof['checks']['filmy_series']==3 and proof['checks']['filmy_episodes']==7 and proof['checks']['filmy_itemlist_items']==7
+print('ok filmy ItemList truth: 3 series, 7 episodes, listed == ItemList == watch set in order')
 # BreadcrumbList JSON-LD on every non-home sitemap page (438): positions
 # sequential, first=home, last=own canonical, every item URL itself in the
 # sitemap (grouping dirs rizzrywka/demot/ + rizzrywka/watch/ have no index

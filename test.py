@@ -11,10 +11,10 @@ for p in main:
 player=open('rizzrywka/demotplayer/index.html',encoding='utf8').read()
 for k in ['demots411.json','localStorage.rizz411','ArrowRight','touchend','season','share']: assert k in player,k
 sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
-assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8,len(locs)
+assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8+2,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==15 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==16 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -104,6 +104,24 @@ for _sz,_season in [('pzpzs1',1),('pzpzs2',2)]:
  for _k in ['rel="canonical" href="https://antlerpaw.github.io/sexiarz2/rizzrywka/demot/'+_sz+'/"','og:site_name','twitter:title','application/ld+json','CollectionPage',f'demotplayer/?season={_season}']: assert _k in _s,(_sz,_k)
  assert f'https://antlerpaw.github.io/sexiarz2/rizzrywka/demot/{_sz}/' in locs,_sz
 assert proof['checks']['theme_pages_seo'] and proof['checks']['season_pages_seo'] and proof['counts']['sitemap_urls']==439
+# proof guard: receipts/checksum must match the tree on disk (no __pycache__ drift).
+# Editing any file without rerunning build.py makes this fail on purpose: proof, nie claims.
+import hashlib as _hl
+_files=[]
+for _dp,_dn,_fn in os.walk('.'):
+ if '.git' in _dp or '__pycache__' in _dp or 'rust/target' in _dp.replace(os.sep,'/'): continue
+ for _f in _fn:
+  _r=os.path.relpath(os.path.join(_dp,_f),'.')
+  if _r!='proof.json': _files.append(_r)
+_h=_hl.sha256()
+for _f in sorted(_files):
+ if _f=='proof.json': continue
+ _h.update(_f.encode());_h.update(open(_f,'rb').read())
+assert '.pyc' not in proof['receipts']['by_ext'] and proof['checks']['proof_receipts_no_pycache']
+assert proof['receipts']['files']==len(_files),(proof['receipts']['files'],len(_files))
+assert proof['receipts']['bytes']==sum(os.path.getsize(_f) for _f in _files)
+assert proof['build']['checksum_sha256']==_h.hexdigest(),'proof checksum drift: rerun build.py'
+print('ok proof guard: receipts',len(_files),'files, checksum matches tree, no pycache')
 print('ok sex radio 13 tracks (13 playable incl XM player, 3 Eryksiu original drum WAV, Music Pass local stamps),')
 for p in main:
  s=open(p,encoding='utf8').read(); assert 'index.html"' not in s.split('</head>')[0].split('canonical')[1].split('>')[0],p; assert 'og:image' in s and 'theme-color' in s,p

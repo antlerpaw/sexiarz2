@@ -14,7 +14,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8+2,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==17 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==18 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -127,6 +127,28 @@ for _sz,_season in [('pzpzs1',1),('pzpzs2',2)]:
  for _k in ['rel="canonical" href="https://antlerpaw.github.io/sexiarz2/rizzrywka/demot/'+_sz+'/"','og:site_name','twitter:title','application/ld+json','CollectionPage',f'demotplayer/?season={_season}']: assert _k in _s,(_sz,_k)
  assert f'https://antlerpaw.github.io/sexiarz2/rizzrywka/demot/{_sz}/' in locs,_sz
 assert proof['checks']['theme_pages_seo'] and proof['checks']['season_pages_seo'] and proof['counts']['sitemap_urls']==439
+# BreadcrumbList JSON-LD on every non-home sitemap page (438): positions
+# sequential, first=home, last=own canonical, every item URL itself in the
+# sitemap (grouping dirs rizzrywka/demot/ + rizzrywka/watch/ have no index
+# page and must never appear as items). Home carries no breadcrumb.
+_bc_count=0
+for _loc in locs:
+ _rel=_loc.removeprefix('https://antlerpaw.github.io/sexiarz2/')
+ _s=open(_rel+'index.html',encoding='utf8').read()
+ _lds=[json.loads(_m) for _m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',_s)]
+ _bcs=[_x for _x in _lds if _x.get('@type')=='BreadcrumbList']
+ if _rel=='':
+  assert not _bcs,'home must have no breadcrumb'
+  continue
+ assert len(_bcs)==1,(_loc,len(_bcs))
+ _items=_bcs[0]['itemListElement']
+ assert [i['position'] for i in _items]==list(range(1,len(_items)+1)),_loc
+ assert _items[0]['item']=='https://antlerpaw.github.io/sexiarz2/' and _items[-1]['item']==_loc,_loc
+ assert all(i['item'] in locs and i['name'] for i in _items),_loc
+ _bc_count+=1
+assert _bc_count==438,_bc_count
+assert proof['checks']['breadcrumb_jsonld_pages']==438
+print('ok BreadcrumbList JSON-LD on 438/439 sitemap pages (home excluded, all items in sitemap)')
 # proof guard: receipts/checksum must match the tree on disk (no __pycache__ drift).
 # Editing any file without rerunning build.py makes this fail on purpose: proof, nie claims.
 import hashlib as _hl

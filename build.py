@@ -19,11 +19,27 @@ def page(path,title,desc,body,depth=None,ld="WebPage"):
  canon=f"{BASE}/"+path.removesuffix("index.html")
  feed=f'<link rel="alternate" type="application/rss+xml" title="Sexiarz2 RSS" href="{pre}feed.xml">' if path in ("index.html","posts/index.html") else ""
  search=f'<link rel="search" type="application/opensearchdescription+xml" title="Sexiarz2 Demoty" href="{pre}opensearch.xml">' if path in ("index.html","rizzrywka/demotplayer/index.html") else ""
+ # BreadcrumbList JSON-LD (QUALITY.md §7): real hierarchy only. The grouping
+ # dirs rizzrywka/demot/ and rizzrywka/watch/ have no index page, so they are
+ # never breadcrumb items (that would point crawlers at a 404); demots hang
+ # under Demotplayer, watch pages under Filmy. Home gets no breadcrumb.
+ _rel=path.removesuffix("index.html")
+ _labels={"rizzrywka/":"Rizzrywka","rizzrywka/demotplayer/":"Demotplayer 411","rizzrywka/filmy/":"Filmy i seriale","narzedzia/":"Narzędzia","posts/":"Posts","rozoziomki/":"Rózoziomki","wsparcie/":"Wsparcie","pawverse/":"Pawverse","eryksiu/":"Eryksiu","radio/":"Sex Radio"}
+ _crumbs=[]
+ if _rel:
+  _crumbs=[("Sexiarz2",BASE+"/")]
+  if _rel.startswith("rizzrywka/demot/"): _crumbs+=[("Rizzrywka",BASE+"/rizzrywka/"),("Demotplayer 411",BASE+"/rizzrywka/demotplayer/")]
+  elif _rel.startswith("rizzrywka/watch/"): _crumbs+=[("Rizzrywka",BASE+"/rizzrywka/"),("Filmy i seriale",BASE+"/rizzrywka/filmy/")]
+  elif _rel.startswith("rizzrywka/") and _rel!="rizzrywka/": _crumbs+=[("Rizzrywka",BASE+"/rizzrywka/")]
+  _crumbs.append((_labels.get(_rel,title.split(" | ")[0]),canon))
+ _bc=""
+ if _crumbs:
+  _bc='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":_i+1,"name":_n,"item":_u} for _i,(_n,_u) in enumerate(_crumbs)]},ensure_ascii=False)+"</script>"
  return f'''<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}"><meta property="og:type" content="website"><meta property="og:site_name" content="Sexiarz2"><meta property="og:locale" content="pl_PL"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}"><meta name="theme-color" content="#c2183f"><meta property="og:image" content="{BASE}/icon-512.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Logo Sexiarz2 - Eryksiu, Antler &amp; Paw"><meta name="twitter:image" content="{BASE}/icon-512.png"><meta name="twitter:image:alt" content="Logo Sexiarz2 - Eryksiu, Antler &amp; Paw">
 <link rel="stylesheet" href="{pre}style.css"><link rel="manifest" href="{pre}manifest.webmanifest"><link rel="icon" href="{pre}icon-192.png">{feed}{search}
-<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":ld,"name":title,"description":desc,"url":canon,"inLanguage":"pl"},ensure_ascii=False)}</script></head>
+<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":ld,"name":title,"description":desc,"url":canon,"inLanguage":"pl"},ensure_ascii=False)}</script>{_bc}</head>
 <body><header><a class="brand" href="{pre}./">🌹 SEXIARZ2 🥁</a><nav aria-label="Główna">{nav}</nav></header><main>{body}</main>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("{pre}sw.js")</script><footer>Original content, maximal roses, zero bloat. Proof nie claims. <a href="{pre}proof.json">proof.json</a> · <a href="{pre}sitemap.xml">sitemap</a></footer></body></html>'''
 CSS="""*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#2b0714;color:#fff3e0;line-height:1.55}
@@ -607,7 +623,7 @@ proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decisio
 "build":{"checksum_sha256":h.hexdigest(),"built_at":"2027-01-01","stack":["static HTML","Rust/WASM rizz.wasm 47 exports: search/filter/nav/stamps/tier/plural/face/cloud/viz/drum/XM-math/kintsugi, JS DOM glue + fallback","vanilla JS fallback no eval","PWA service worker","JSON data","hand-drawn SVG scenes"],"builder":"build.py (zero deps)"},
 "counts":{"demots":411,"season1":137,"season2":274,"watch_pages":len(WATCH),"main_pages":len(PAGES),"sitemap_urls":len(urls)},
 "page_weight":{"budget_kb":100,"measured_median_gzip_kb":round(weights[len(weights)//2]/1024,2),"measured_max_gzip_kb":round(weights[-1]/1024,2),"method":"gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"},
-"receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"unique_demot_descriptions":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True,"rss_feed":True,"theme_pages_seo":True,"season_pages_seo":True,"proof_receipts_no_pycache":True},
-"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2027-01-01","version":17}
+"receipts":bundle,"checks":{"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"unique_demot_descriptions":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True,"rss_feed":True,"theme_pages_seo":True,"season_pages_seo":True,"proof_receipts_no_pycache":True,"breadcrumb_jsonld_pages":438},
+"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/"],"updated_at":"2027-01-01","version":18}
 w("proof.json",json.dumps(proof,ensure_ascii=False,indent=1)+"\n")
 print("pages",len(PAGES),"watch",len(WATCH),"demots",len(demots),"sitemap",len(urls),"median_gzip_kb",proof["page_weight"]["measured_median_gzip_kb"],"max",proof["page_weight"]["measured_max_gzip_kb"],"checksum",h.hexdigest()[:16])

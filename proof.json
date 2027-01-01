@@ -12,7 +12,7 @@
  ],
  "sitemap_url": "https://antlerpaw.github.io/sexiarz2/sitemap.xml",
  "build": {
-  "checksum_sha256": "067b5d732e34ae4096c4043cd29b98533a2f9dfcd86ca3bd53bf5eb8d0afe114",
+  "checksum_sha256": "ee1082da8a07ff78f65f51630b73640169641d4eb4927cb9a19ad4c39be10a6b",
   "built_at": "2027-01-01",
   "stack": [
    "static HTML",
@@ -35,13 +35,13 @@
  "page_weight": {
   "budget_kb": 100,
   "measured_median_gzip_kb": 2.64,
-  "measured_max_gzip_kb": 11.66,
+  "measured_max_gzip_kb": 11.72,
   "method": "gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"
  },
  "receipts": {
   "excludes": "proof.json itself, __pycache__, .git, rust/target",
   "files": 479,
-  "bytes": 3982582,
+  "bytes": 4273549,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -53,7 +53,7 @@
    },
    ".html": {
     "files": 440,
-    "bytes": 1686592
+    "bytes": 1974939
    },
    ".js": {
     "files": 1,
@@ -81,7 +81,7 @@
    },
    ".py": {
     "files": 4,
-    "bytes": 97289
+    "bytes": 99909
    },
    ".rs": {
     "files": 3,
@@ -184,12 +184,13 @@
   "rss_feed": true,
   "theme_pages_seo": true,
   "season_pages_seo": true,
-  "proof_receipts_no_pycache": true
+  "proof_receipts_no_pycache": true,
+  "breadcrumb_jsonld_pages": 438
  },
  "proof_urls": [
   "https://antlerpaw.github.io/sexiarz2/",
   "https://antlerpaw.github.io/sexiarz2/rizzrywka/demotplayer/"
  ],
  "updated_at": "2027-01-01",
- "version": 17
+ "version": 18
 }

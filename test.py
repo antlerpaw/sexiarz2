@@ -294,6 +294,14 @@ print('ok sex radio 13 tracks (13 playable incl XM player, 3 Eryksiu original dr
 for p in main:
  s=open(p,encoding='utf8').read(); assert 'index.html"' not in s.split('</head>')[0].split('canonical')[1].split('>')[0],p; assert 'og:image' in s and 'theme-color' in s,p
 _mf=json.load(open('manifest.webmanifest')); assert len(_mf['icons'])==2 and all(os.path.exists(i['src']) for i in _mf['icons'])
+import struct as _struct
+for _icon in _mf['icons']:
+ _raw=open(_icon['src'],'rb').read(24)
+ assert _raw[:8]==b'\x89PNG\r\n\x1a\n',(_icon['src'],'not PNG')
+ _width,_height=_struct.unpack('>II',_raw[16:24])
+ _declared=tuple(int(x) for x in _icon['sizes'].split('x'))
+ assert _declared==(_width,_height),(_icon['src'],'manifest size',_declared,'PNG size',(_width,_height))
+print('ok manifest icons: declared dimensions match PNG headers for all',len(_mf['icons']),'icons')
 assert _mf['lang']=='pl' and _mf['short_name']=='Sexiarz2' and _mf['scope']=='.' and len(_mf['shortcuts'])==3 and all(os.path.isdir(s['url']) for s in _mf['shortcuts'])
 print('ok 411 demots (137+274),',len(main),'main pages canonical/OG/JSON-LD,',len(locs),'absolute sitemap urls, player resume/search/swipe, tools cloud+kintsugi, 411 unique titles')
 

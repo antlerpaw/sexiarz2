@@ -12,7 +12,7 @@
  ],
  "sitemap_url": "https://antlerpaw.github.io/sexiarz2/sitemap.xml",
  "build": {
-  "checksum_sha256": "8ace4b6067d17c92bbb2b01772864284c643377a2aa6c59108347ce5f798d3c1",
+  "checksum_sha256": "7df12397669e955517638e8500ffd8709a345139b97da2be659e2823b2d10c54",
   "built_at": "2027-01-01",
   "stack": [
    "static HTML",
@@ -41,7 +41,7 @@
  "receipts": {
   "excludes": "proof.json itself, __pycache__, .git, rust/target",
   "files": 480,
-  "bytes": 4859576,
+  "bytes": 4860046,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -81,7 +81,7 @@
    },
    ".py": {
     "files": 5,
-    "bytes": 118099
+    "bytes": 118569
    },
    ".rs": {
     "files": 3,

@@ -1,7 +1,7 @@
 import json,os,re,gzip
 import tempfile
 from pathlib import Path
-from validate_links import validate_internal_links
+from validate_links import validate_internal_links, validate_sitemap
 
 # The generator's local-link guard resolves relative paths, directory indexes,
 # and fragments. Exercise both clean and broken sites without touching output.
@@ -15,6 +15,29 @@ with tempfile.TemporaryDirectory() as _tmp:
  _errors=validate_internal_links(_root)
  assert len(_errors)==2 and 'missing target' in _errors[0] and 'missing #absent' in _errors[1],_errors
 print('ok internal link validator: valid relative/directory/fragment links and both failure cases')
+
+# Sitemap guard checks every URL against a real page and its canonical URL,
+# rejects duplicates/off-base URLs, and reports missing or malformed entries.
+with tempfile.TemporaryDirectory() as _tmp:
+ _root=Path(_tmp); _base='https://example.test/site'
+ (_root/'index.html').write_text('<link rel="canonical" href="https://example.test/site/">',encoding='utf8')
+ (_root/'docs').mkdir(); (_root/'docs'/'index.html').write_text('<link rel="canonical" href="https://example.test/site/docs/">',encoding='utf8')
+ _xml='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}</loc></url>' for u in [_base+'/',_base+'/docs/'])+'</urlset>'
+ (_root/'sitemap.xml').write_text(_xml,encoding='utf8')
+ assert validate_sitemap(_root,_base)==[]
+ (_root/'sitemap.xml').write_text(_xml.replace('</urlset>',f'<url><loc>{_base}/docs/</loc></url></urlset>'),encoding='utf8')
+ assert any('duplicate URL' in e for e in validate_sitemap(_root,_base))
+ (_root/'sitemap.xml').write_text(_xml.replace(_base+'/docs/',_base+'/missing/'),encoding='utf8')
+ assert any('missing page' in e for e in validate_sitemap(_root,_base))
+ (_root/'sitemap.xml').write_text(_xml.replace(_base+'/docs/', 'https://elsewhere.test/docs/'),encoding='utf8')
+ assert any('outside canonical base' in e for e in validate_sitemap(_root,_base))
+ (_root/'sitemap.xml').write_text('<urlset>',encoding='utf8')
+ assert any('invalid XML' in e for e in validate_sitemap(_root,_base))
+ (_root/'sitemap.xml').write_text(_xml,encoding='utf8')
+ (_root/'docs'/'index.html').write_text('<link rel="canonical" href="https://example.test/site/wrong/">',encoding='utf8')
+ assert any('canonical mismatch' in e for e in validate_sitemap(_root,_base))
+assert validate_sitemap(Path('.'),'https://antlerpaw.github.io/sexiarz2')==[]
+print('ok sitemap guard: all URLs resolve to canonical pages; catches duplicates, missing pages, off-base URLs, XML and canonical drift')
 
 D=json.load(open('data/demots411.json'))
 assert len(D)==411 and sum(d['season']==1 for d in D)==137 and sum(d['season']==2 for d in D)==274
@@ -31,7 +54,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8+2,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==24 and proof['checks']['internal_links_valid'] and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==25 and proof['checks']['internal_links_valid'] and proof['checks']['sitemap_pages_valid']==439 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:

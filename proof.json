@@ -12,7 +12,7 @@
  ],
  "sitemap_url": "https://antlerpaw.github.io/sexiarz2/sitemap.xml",
  "build": {
-  "checksum_sha256": "302af140601ae28cbb50d51158ae8f3b8222c297e4f26ed75e5def86c444a813",
+  "checksum_sha256": "b1e69a4507105fe9eeae189a1a997a90391ffef1b7b30243bd1b0ca23c716a24",
   "built_at": "2027-01-01",
   "stack": [
    "static HTML",
@@ -41,7 +41,7 @@
  "receipts": {
   "excludes": "proof.json itself, __pycache__, .git, rust/target",
   "files": 480,
-  "bytes": 4873282,
+  "bytes": 4876080,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -53,7 +53,7 @@
    },
    ".html": {
     "files": 440,
-    "bytes": 2533444
+    "bytes": 2533959
    },
    ".js": {
     "files": 1,
@@ -81,7 +81,7 @@
    },
    ".py": {
     "files": 5,
-    "bytes": 129574
+    "bytes": 131857
    },
    ".rs": {
     "files": 3,
@@ -212,12 +212,17 @@
   "radio_audio_objects": 3,
   "filmy_series": 3,
   "filmy_episodes": 7,
-  "filmy_itemlist_items": 7
+  "filmy_itemlist_items": 7,
+  "hub_itemlist_items": 3,
+  "hub_season_demots": [
+   137,
+   274
+  ]
  },
  "proof_urls": [
   "https://antlerpaw.github.io/sexiarz2/",
   "https://antlerpaw.github.io/sexiarz2/rizzrywka/demotplayer/"
  ],
  "updated_at": "2027-01-01",
- "version": 25
+ "version": 26
 }

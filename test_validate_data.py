@@ -42,6 +42,40 @@ class ValidateDemotsTests(unittest.TestCase):
             with self.subTest(slug=slug), self.assertRaisesRegex(ValueError, "unsafe slug/path"):
                 validate_demots([record(slug=slug)])
 
+    def test_reports_empty_punch_and_icon(self):
+        with self.assertRaises(ValueError) as caught:
+            validate_demots([record(punch=" \n", icon="\t")])
+        message = str(caught.exception)
+        self.assertIn("record n=1 (index 0): punch must not be empty", message)
+        self.assertIn("record n=1 (index 0): icon must not be empty", message)
+
+    def test_rejects_boolean_and_nonpositive_identifiers(self):
+        with self.assertRaises(ValueError) as caught:
+            validate_demots([record(n=True, season=0)])
+        message = str(caught.exception)
+        self.assertIn("record[0]: n must be an integer", message)
+        self.assertIn("record[0]: season must be greater than zero", message)
+
+    def test_checks_absolute_http_urls_when_url_fields_are_present(self):
+        for url in ("/image.png", "javascript:alert(1)", "https://", "https://example.com/a b", ""):
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, r"image_url must be an absolute http\(s\) URL"):
+                validate_demots([record(image_url=url)])
+
+    def test_accepts_optional_absolute_http_urls(self):
+        records = [record(url="https://example.com/demot/1", image="http://cdn.example.org/a.png")]
+        self.assertIs(validate_demots(records), records)
+
+    def test_reports_missing_collection_ids_and_out_of_range_ids(self):
+        with self.assertRaises(ValueError) as caught:
+            validate_demots([record(n=1), record(n=3, slug="s1-3")])
+        message = str(caught.exception)
+        self.assertIn("collection: missing id/n 2", message)
+        self.assertIn("collection: id/n 3 is outside expected range 1..2", message)
+
+    def test_rejects_out_of_order_collection(self):
+        with self.assertRaisesRegex(ValueError, "records must be ordered by id/n"):
+            validate_demots([record(n=2, slug="s1-2"), record(n=1)])
+
 
 if __name__ == "__main__":
     unittest.main()

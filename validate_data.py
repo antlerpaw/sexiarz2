@@ -1,19 +1,37 @@
 """Validation for records used to generate demot pages (pex i senis)."""
 import re
+from urllib.parse import urlsplit
 
 
 _SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 _FIELDS = ("n", "season", "slug", "title", "punch", "icon")
+_URL_FIELDS = ("url", "image", "image_url", "href", "link")
+
+
+def _valid_url(value):
+    """Accept absolute HTTP(S) URLs with a host and no whitespace."""
+    if not isinstance(value, str) or not value or value != value.strip() or any(c.isspace() for c in value):
+        return False
+    try:
+        parsed = urlsplit(value)
+        return parsed.scheme in ("http", "https") and bool(parsed.netloc) and bool(parsed.hostname)
+    except ValueError:
+        return False
 
 
 def validate_demots(records):
-    """Return validated records or raise ValueError with record locations."""
+    """Return validated records or raise ValueError with record locations.
+
+    Validate each record and collection-wide identity/sequence invariants before
+    the builder creates any output pages.
+    """
     if not isinstance(records, list):
         raise ValueError("demots: expected a list of records")
 
     errors = []
     slugs = {}
     ids = {}
+    valid_ids = []
     for index, record in enumerate(records):
         label = f"record[{index}]"
         if not isinstance(record, dict):
@@ -23,6 +41,7 @@ def validate_demots(records):
         ident = record.get("n")
         if isinstance(ident, int) and not isinstance(ident, bool):
             label = f"record n={ident} (index {index})"
+            valid_ids.append((ident, index))
 
         missing = [field for field in _FIELDS if field not in record]
         if missing:
@@ -36,14 +55,17 @@ def validate_demots(records):
             value = record.get(field)
             if field in record and not isinstance(value, str):
                 errors.append(f"{label}: {field} must be a string")
+            elif isinstance(value, str) and not value.strip():
+                errors.append(f"{label}: {field} must not be empty")
 
-        title = record.get("title")
-        if isinstance(title, str) and not title.strip():
-            errors.append(f"{label}: title must not be empty")
+        if isinstance(record.get("n"), int) and not isinstance(record.get("n"), bool) and record["n"] < 1:
+            errors.append(f"{label}: n must be greater than zero")
+        if isinstance(record.get("season"), int) and not isinstance(record.get("season"), bool) and record["season"] < 1:
+            errors.append(f"{label}: season must be greater than zero")
 
         slug = record.get("slug")
-        if isinstance(slug, str):
-            if not _SLUG.fullmatch(slug) or slug in (".", ".."):
+        if isinstance(slug, str) and slug.strip():
+            if not _SLUG.fullmatch(slug):
                 errors.append(f"{label}: unsafe slug/path {slug!r}; use lowercase letters, digits, and single hyphens")
             if slug in slugs:
                 errors.append(f"{label}: duplicate slug {slug!r} (first used by {slugs[slug]})")
@@ -55,6 +77,20 @@ def validate_demots(records):
                 errors.append(f"{label}: duplicate id/n {ident} (first used by {ids[ident]})")
             else:
                 ids[ident] = label
+
+        for field in _URL_FIELDS:
+            if field in record and not _valid_url(record[field]):
+                errors.append(f"{label}: {field} must be an absolute http(s) URL")
+
+    if valid_ids:
+        seen_ids = {ident for ident, _ in valid_ids}
+        expected_ids = set(range(1, len(records) + 1))
+        for ident in sorted(expected_ids - seen_ids):
+            errors.append(f"collection: missing id/n {ident}")
+        for ident in sorted(seen_ids - expected_ids):
+            errors.append(f"collection: id/n {ident} is outside expected range 1..{len(records)}")
+        if len(valid_ids) == len(records) and [ident for ident, _ in valid_ids] != list(range(1, len(records) + 1)):
+            errors.append("collection: records must be ordered by id/n from 1 through the record count")
 
     if errors:
         raise ValueError("Invalid demot data:\n- " + "\n- ".join(errors))

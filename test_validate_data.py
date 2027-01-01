@@ -57,12 +57,18 @@ class ValidateDemotsTests(unittest.TestCase):
         self.assertIn("record[0]: season must be greater than zero", message)
 
     def test_checks_absolute_http_urls_when_url_fields_are_present(self):
-        for url in ("/image.png", "javascript:alert(1)", "https://", "https://example.com/a b", ""):
+        for url in ("/image.png", "javascript:alert(1)", "https://", "https://example.com/a b", "",
+                    "https://user:secret@example.com/image.png", "https://example.com:99999/a",
+                    "https://example.com:bad/a", "https://example.com/" + "x" * 2048):
             with self.subTest(url=url), self.assertRaisesRegex(ValueError, r"image_url must be an absolute http\(s\) URL"):
                 validate_demots([record(image_url=url)])
 
     def test_accepts_optional_absolute_http_urls(self):
         records = [record(url="https://example.com/demot/1", image="http://cdn.example.org/a.png")]
+        self.assertIs(validate_demots(records), records)
+
+    def test_accepts_valid_explicit_ports_and_query_strings(self):
+        records = [record(url="https://example.com:443/demot/1?view=full#top")]
         self.assertIs(validate_demots(records), records)
 
     def test_reports_missing_collection_ids_and_out_of_range_ids(self):

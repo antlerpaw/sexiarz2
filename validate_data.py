@@ -9,12 +9,20 @@ _URL_FIELDS = ("url", "image", "image_url", "href", "link")
 
 
 def _valid_url(value):
-    """Accept absolute HTTP(S) URLs with a host and no whitespace."""
-    if not isinstance(value, str) or not value or value != value.strip() or any(c.isspace() for c in value):
+    """Accept safe absolute HTTP(S) URLs with a valid host and port."""
+    if (not isinstance(value, str) or not value or len(value) > 2048
+            or value != value.strip() or any(c.isspace() or ord(c) < 0x20 for c in value)):
         return False
     try:
         parsed = urlsplit(value)
-        return parsed.scheme in ("http", "https") and bool(parsed.netloc) and bool(parsed.hostname)
+        # Userinfo is unnecessary for generated public links and can disguise
+        # the actual destination in rendered URLs (example.com@attacker.test).
+        if parsed.scheme not in ("http", "https") or not parsed.netloc or not parsed.hostname:
+            return False
+        if parsed.username is not None or parsed.password is not None:
+            return False
+        port = parsed.port  # Access validates malformed and out-of-range ports.
+        return port is None or 1 <= port <= 65535
     except ValueError:
         return False
 

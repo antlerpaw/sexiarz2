@@ -1,4 +1,21 @@
 import json,os,re,gzip
+import tempfile
+from pathlib import Path
+from validate_links import validate_internal_links
+
+# The generator's local-link guard resolves relative paths, directory indexes,
+# and fragments. Exercise both clean and broken sites without touching output.
+with tempfile.TemporaryDirectory() as _tmp:
+ _root=Path(_tmp)
+ (_root/'index.html').write_text('<a href="docs/">docs</a><a href="docs/#ok">anchor</a><a href="#home">home</a><h1 id="home">Home</h1>',encoding='utf8')
+ (_root/'docs').mkdir()
+ (_root/'docs'/'index.html').write_text('<h1 id="ok">Docs</h1>',encoding='utf8')
+ assert validate_internal_links(_root)==[]
+ (_root/'index.html').write_text('<a href="missing/">bad path</a><a href="docs/#absent">bad anchor</a>',encoding='utf8')
+ _errors=validate_internal_links(_root)
+ assert len(_errors)==2 and 'missing target' in _errors[0] and 'missing #absent' in _errors[1],_errors
+print('ok internal link validator: valid relative/directory/fragment links and both failure cases')
+
 D=json.load(open('data/demots411.json'))
 assert len(D)==411 and sum(d['season']==1 for d in D)==137 and sum(d['season']==2 for d in D)==274
 assert len({d['slug'] for d in D})==411
@@ -14,7 +31,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8+2,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==20 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==20 and proof['checks']['internal_links_valid'] and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:

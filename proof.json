@@ -12,7 +12,7 @@
  ],
  "sitemap_url": "https://antlerpaw.github.io/sexiarz2/sitemap.xml",
  "build": {
-  "checksum_sha256": "e1fb7a3aa0ebd5c34f890b345a2b773cbd36a8291713ea1d087cc809a0555eb6",
+  "checksum_sha256": "8176d98342fcf3b4e384b9a7b726745b405effbd74c95c4fc3569559fc196967",
   "built_at": "2027-01-01",
   "stack": [
    "static HTML",
@@ -41,7 +41,7 @@
  "receipts": {
   "excludes": "proof.json itself, __pycache__, .git, rust/target",
   "files": 481,
-  "bytes": 4928191,
+  "bytes": 4929473,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -81,7 +81,7 @@
    },
    ".py": {
     "files": 5,
-    "bytes": 167310
+    "bytes": 168592
    },
    ".rs": {
     "files": 3,
@@ -129,6 +129,10 @@
     "rizzrywka/",
     "rizzrywka/demotplayer/",
     "radio/",
+    "posts/",
+    "feed.xml",
+    "llms.txt",
+    "icon-192.png",
     "rizz.wasm",
     "style.css",
     "data/demots411.json",
@@ -228,7 +232,8 @@
   "radio_webapp_features": 10,
   "wsparcie_itemlist_items": 4,
   "feed_items": 6,
-  "feed_post_anchors": 3
+  "feed_post_anchors": 3,
+  "sw_precache_entries": 14
  },
  "proof_urls": [
   "https://antlerpaw.github.io/sexiarz2/",
@@ -236,5 +241,5 @@
   "https://antlerpaw.github.io/sexiarz2/radio/"
  ],
  "updated_at": "2027-01-02",
- "version": 36
+ "version": 37
 }

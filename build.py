@@ -152,7 +152,7 @@ PAGES["rizzrywka/index.html"]=("Rizzrywka hub - sezony, filmy, demotplayer","Hub
 f'''<h1>Rizzrywka hub 🌹</h1><p>411 demotów, dwa sezony, jeden player lepszy niż slideshow: progress, resume po reloadzie, jump, search, captions.</p>{cards([(_n,_d,f'<a href="{_u}">{_l}</a>') for _n,_c,_d,_u,_l in HUB])}''')
 PLAYER='''<h1>Demotplayer 411 🥁🌹</h1>
 <div class=row><label>Sezon <select id=season aria-label="Sezon"><option value=0>Wszystkie 411</option><option value=1>Sezon 1 (137)</option><option value=2>Sezon 2 (274)</option></select></label>
-<input id=q type=search placeholder="Szukaj tytułu, punchline lub tematu (np. podtekst)" aria-label="Szukaj demota"><label><input id=favoritesOnly type=checkbox> Tylko ulubione</label><button id=clearFilters type=button disabled>Wyczyść filtry</button><button id=share>Share</button></div>
+<label>Sortowanie <select id=sort><option value=oldest>Najstarsze</option><option value=newest>Najnowsze</option><option value=title>Tytuł A–Z</option></select></label><input id=q type=search placeholder="Szukaj tytułu, punchline lub tematu (np. podtekst)" aria-label="Szukaj demota"><label><input id=favoritesOnly type=checkbox> Tylko ulubione</label><button id=clearFilters type=button disabled>Wyczyść filtry</button><button id=share>Share</button></div>
 <div class=player id=player aria-live=polite><div class=face id=face>🌹</div><div class=caption id=cap>Ładowanie…</div><p class=punch id=punch></p>
 <progress id=prog max=411 value=1></progress><p id=count></p>
 <div class=row><button id=favorite type=button aria-pressed=false disabled>Dodaj do ulubionych</button><span id=favoriteStatus aria-live=polite></span></div>
@@ -164,26 +164,27 @@ let D=[],V=[],i=0;const $=id=>document.getElementById(id);
 let favorites=new Set(),favoritesPersistent=true;
 try{const saved=JSON.parse(localStorage.getItem('rizz411Favorites')||'[]');if(Array.isArray(saved))favorites=new Set(saved.filter(x=>typeof x==='string'))}catch(e){favoritesPersistent=false}
 function favoriteUI(){const d=V[i],selected=!!d&&favorites.has(d.slug);$('favorite').disabled=!d;$('favorite').setAttribute('aria-pressed',String(selected));$('favorite').textContent=selected?'Usuń z ulubionych':'Dodaj do ulubionych';$('favoriteStatus').textContent=favorites.size+' ulubionych'+(favoritesPersistent?' · zapisane w tej przeglądarce':' · tylko w tej sesji')}
-function filt(){const s=+$('season').value,q=$('q').value.trim().toLowerCase();$('clearFilters').disabled=!s&&!$('q').value&&!$('favoritesOnly').checked;V=D.filter(d=>(!$('favoritesOnly').checked||favorites.has(d.slug))&&W.demot_match(d.season,s,W.search((d.title+' '+d.punch+' '+(d.themes||[]).join(' ')).toLowerCase(),q)));i=W.clamp_index(i,V.length);show();syncUrl()}
-function syncUrl(){const u=new URL(location.href),s=+$('season').value,q=$('q').value.trim(),d=V[i];if(s)u.searchParams.set('season',s);else u.searchParams.delete('season');if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');if(d)u.hash=d.slug;else u.hash='';history.replaceState(null,'',u.pathname+u.search+u.hash)}
+function filt(){const s=+$('season').value,q=$('q').value.trim().toLowerCase();$('clearFilters').disabled=!s&&!$('q').value&&!$('favoritesOnly').checked;V=D.filter(d=>(!$('favoritesOnly').checked||favorites.has(d.slug))&&W.demot_match(d.season,s,W.search((d.title+' '+d.punch+' '+(d.themes||[]).join(' ')).toLowerCase(),q)));V.sort((a,b)=>$('sort').value=='newest'?b.n-a.n:$('sort').value=='title'?a.title.localeCompare(b.title,'pl')||a.n-b.n:a.n-b.n);i=W.clamp_index(i,V.length);show();syncUrl()}
+function syncUrl(){const u=new URL(location.href),s=+$('season').value,q=$('q').value.trim(),d=V[i];if(s)u.searchParams.set('season',s);else u.searchParams.delete('season');if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');if($('sort').value!='oldest')u.searchParams.set('sort',$('sort').value);else u.searchParams.delete('sort');if(d)u.hash=d.slug;else u.hash='';history.replaceState(null,'',u.pathname+u.search+u.hash)}
 function show(){favoriteUI();if(!V.length){$('cap').textContent='Brak wyników';$('punch').textContent='Zmień szukanie, róże poczekają.';$('count').textContent='0 / 0';$('prog').max=1;$('prog').value=0;syncUrl();return}
 const d=V[i];$('face').textContent=d.icon;$('cap').textContent=d.title;$('punch').textContent=d.punch;
 $('prog').max=V.length;$('prog').value=W.progress_value?W.progress_value(i):i+1;$('count').textContent=(i+1)+' / '+V.length+' · sezon '+d.season+' · #'+d.n+' / 411';
-const base=new URL(location.pathname,location.href).origin+location.pathname;const deep=new URL(base);const season=+$('season').value,q=$('q').value.trim();if(season)deep.searchParams.set('season',season);if(q)deep.searchParams.set('q',q);deep.hash=d.slug;$('permalink').href=deep.pathname+deep.search+deep.hash;try{localStorage.rizz411=d.slug}catch(e){}}
+const base=new URL(location.pathname,location.href).origin+location.pathname;const deep=new URL(base);const season=+$('season').value,q=$('q').value.trim();if(season)deep.searchParams.set('season',season);if(q)deep.searchParams.set('q',q);if($('sort').value!='oldest')deep.searchParams.set('sort',$('sort').value);deep.hash=d.slug;$('permalink').href=deep.pathname+deep.search+deep.hash;try{localStorage.rizz411=d.slug}catch(e){}syncUrl()}
 function move(x){if(V.length){i=W.wrap_index(i,x,V.length);show()}}
 $('favorite').onclick=()=>{const d=V[i];if(!d)return;if(favorites.has(d.slug))favorites.delete(d.slug);else favorites.add(d.slug);try{localStorage.setItem('rizz411Favorites',JSON.stringify([...favorites]));favoritesPersistent=true}catch(e){favoritesPersistent=false}filt()};
 $('favoritesOnly').onchange=()=>{i=0;filt()};
+$('sort').onchange=()=>{const slug=V[i]?.slug;filt();const k=V.findIndex(d=>d.slug==slug);if(k>=0){i=k;show();syncUrl()}};
 $('clearFilters').onclick=()=>{$('season').value='0';$('q').value='';$('favoritesOnly').checked=false;i=0;filt()};
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 window.onWasm=()=>filt();
 $('rand').onclick=()=>{if(V.length){const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;i=W.shuffle_avoid(seed,V.length,i);show()}};
 $('season').onchange=()=>{i=0;filt()};$('q').oninput=()=>{i=0;filt()};
  $('share').onclick=()=>{const u=location.href;navigator.share?navigator.share({title:document.title,url:u}):navigator.clipboard&&navigator.clipboard.writeText(u)};
-addEventListener('popstate',()=>{const p=new URLSearchParams(location.search),want=location.hash.slice(1);$('season').value=['0','1','2'].includes(p.get('season'))?p.get('season'):'0';$('q').value=p.get('q')||'';filt();const k=V.findIndex(x=>x.slug==want);if(k>=0){i=k;show()}});
-addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='ArrowRight')move(1);if(e.key=='ArrowLeft')move(-1)});
+addEventListener('popstate',()=>{const p=new URLSearchParams(location.search),want=location.hash.slice(1);$('season').value=['0','1','2'].includes(p.get('season'))?p.get('season'):'0';$('q').value=p.get('q')||'';$('sort').value=['newest','title'].includes(p.get('sort'))?p.get('sort'):'oldest';filt();const k=V.findIndex(x=>x.slug==want);if(k>=0){i=k;show()}});
+addEventListener('keydown',e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key=='ArrowRight')move(1);if(e.key=='ArrowLeft')move(-1)});
 let tx=null;$('player').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 $('player').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;const sd=W.swipe_dir(dx);if(sd)move(sd);tx=null},{passive:true});
-fetch('../../data/demots411.json').then(r=>r.json()).then(d=>{D=d;const p=new URLSearchParams(location.search),s=p.get('season');if(['1','2'].includes(s))$('season').value=s;$('q').value=p.get('q')||'';
+fetch('../../data/demots411.json').then(r=>r.json()).then(d=>{D=d;const p=new URLSearchParams(location.search),s=p.get('season');if(['1','2'].includes(s))$('season').value=s;$('q').value=p.get('q')||'';$('sort').value=['newest','title'].includes(p.get('sort'))?p.get('sort'):'oldest';
 let want=location.hash.slice(1);try{want=want||localStorage.rizz411}catch(e){}filt();const k=V.findIndex(x=>x.slug==want);if(k>=0){i=k;show()}});
 </script>'''
 PLAYER=PLAYER.replace('WASMGLUE_PLAYER',wasm_glue('../../','wasm','Silnik'))

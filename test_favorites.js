@@ -5,17 +5,36 @@ const html = fs.readFileSync('rizzrywka/demotplayer/index.html', 'utf8');
 const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]).find(x => x.includes('let D=[],V=[]'));
 assert(script, 'player script exists');
 const data = JSON.parse(fs.readFileSync('data/demots411.json', 'utf8'));
-async function open(initial = {}, blocked = false, url = 'https://example.test/rizzrywka/demotplayer/') {
+async function open(initial = {}, blocked = false, url = 'https://example.test/rizzrywka/demotplayer/', responses = []) {
   const values = {...initial}, elements = {};
   const storage = new Proxy({getItem(k) { if (blocked) throw Error('blocked'); return values[k] ?? null; }, setItem(k, v) { if (blocked) throw Error('blocked'); values[k] = v; }}, {get(t, k) { if (k in t) return t[k]; if (blocked) throw Error('blocked'); return values[k]; }, set(t, k, v) { if (blocked) throw Error('blocked'); values[k] = v; return true; }});
   const element = id => elements[id] ||= {value: id === 'season' ? '0' : id === 'sort' ? 'oldest' : '', checked: false, textContent: '', setAttribute(k,v) { this[k]=v; }, addEventListener() {}};
   const location = new URL(url), listeners = {};
-  const context = {document: {getElementById: element, title: 'Player'}, window: {}, localStorage: storage, location, history: {replaceState(_a,_b,url) { location.href = new URL(url, location); }}, navigator: {}, URL, URLSearchParams, addEventListener(name, fn) { listeners[name] = fn; }, fetch: async () => ({json: async () => data}), W: {demot_match: (a,b,c) => (!b || a === b) && c, search: (a,b) => a.includes(b), clamp_index: (i,n) => Math.max(0,Math.min(i,n-1)), wrap_index: (i,d,n) => (i+d+n)%n, shuffle_avoid: () => 0, swipe_dir: () => 0}};
+  const context = {document: {getElementById: element, title: 'Player'}, window: {}, localStorage: storage, location, history: {replaceState(_a,_b,url) { location.href = new URL(url, location); }}, navigator: {}, URL, URLSearchParams, addEventListener(name, fn) { listeners[name] = fn; }, fetch: async () => { const response = responses.shift(); if (response instanceof Error) throw response; return response || {ok: true, json: async () => data}; }, W: {demot_match: (a,b,c) => (!b || a === b) && c, search: (a,b) => a.includes(b), clamp_index: (i,n) => Math.max(0,Math.min(i,n-1)), wrap_index: (i,d,n) => (i+d+n)%n, shuffle_avoid: () => 0, swipe_dir: () => 0}};
   vm.runInNewContext(script, context);
   await new Promise(resolve => setImmediate(resolve));
   return {element, values, location, listeners};
 }
 (async () => {
+  const deepLink = 'https://example.test/rizzrywka/demotplayer/?season=2#' + data[140].slug;
+  const retry = await open({}, false, deepLink, [new Error('offline'), {ok: false}, {ok: true, json: async () => []}]);
+  assert.match(retry.element('loadStatus').textContent, /Nie udało/);
+  assert.equal(retry.element('retryLoad').hidden, false);
+  assert.equal(retry.location.href, deepLink);
+  retry.element('q').oninput();
+  retry.listeners.popstate();
+  assert.equal(retry.location.href, deepLink);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    retry.element('retryLoad').onclick();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(retry.element('retryLoad').hidden, false);
+  }
+  retry.element('retryLoad').onclick();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(retry.element('retryLoad').hidden, true);
+  assert.equal(retry.element('cap').textContent, data[140].title);
+  assert.equal(retry.location.href, deepLink);
+  console.log('ok catalog retry: offline, HTTP error, empty data and deep link recovery');
   let p = await open();
   assert.equal(p.element('favorite')['aria-pressed'], 'false');
   p.element('favorite').onclick();

@@ -77,7 +77,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8+2,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==33 and proof['checks']['internal_links_valid'] and proof['checks']['sitemap_pages_valid']==439 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==34 and proof['checks']['internal_links_valid'] and proof['checks']['sitemap_pages_valid']==439 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -423,8 +423,33 @@ for _anchor in ("Wszystkie 411","Sezon 1 (137)","Sezon 2 (274)",'id=q type=searc
  "Permalink tego demota",'id=share'):
     assert _anchor in _ds,_anchor
 assert len(_dapp['featureList'])==10
-assert proof['checks']['demotplayer_webapp_features']==10 and proof['version']==33
+assert proof['checks']['demotplayer_webapp_features']==10 and proof['version']==34
 print('ok demotplayer WebApplication truth: 10 features == body, author/publisher @ids, no rating/price')
+
+# Sex Radio WebApplication truth (proof v34): radio page WebPage
+# mainEntity must be the WebApplication naming exactly the features
+# the body implements -- featureList anchors checked against the page,
+# author/publisher == existing Person/Organization @ids, description
+# == page meta, MusicPlaylist still present. No ratings/prices invented.
+_rs=open('radio/index.html',encoding='utf8').read()
+_rlds=[json.loads(_m) for _m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',_rs)]
+_rpage=[_x for _x in _rlds if _x.get('@type')=='WebPage']; assert len(_rpage)==1
+_rapp=_rpage[0]['mainEntity']; assert _rapp['@type']=='WebApplication' and _rapp['name']=='Sex Radio'
+assert _rapp['@id']=='https://antlerpaw.github.io/sexiarz2/radio/#app'
+assert _rapp['url']=='https://antlerpaw.github.io/sexiarz2/radio/'
+assert _rapp['author']=={'@id':'https://antlerpaw.github.io/sexiarz2/eryksiu/#person'}
+assert _rapp['publisher']=={'@id':'https://antlerpaw.github.io/sexiarz2/#org'}
+assert _rapp['description'] in _rs and _rapp['isAccessibleForFree'] is True
+assert 'aggregateRating' not in _rapp and 'offers' not in _rapp
+assert len([_x for _x in _rlds if _x.get('@type')=='MusicPlaylist'])==1
+for _anchor in ("3 własne utwory Eryksiu",'id=prev','id=play','id=stop','id=next',
+ 'id=shuffle','id=loop','id=vol',"localStorage.sexRadioVol",'data-f=drum','data-f=xm',
+ 'id=q type=search',"e.code=='Space'","Music Pass","sexRadioPass","parseXM",
+ "Wizualizator","mediaSession"):
+    assert _anchor in _rs,_anchor
+assert len(_rapp['featureList'])==10
+assert proof['checks']['radio_webapp_features']==10 and proof['version']==34
+print('ok sex radio WebApplication truth: 10 features == body, author/publisher @ids, playlist kept, no rating/price')
 # BreadcrumbList JSON-LD on every non-home sitemap page (438): positions
 # sequential, first=home, last=own canonical, every item URL itself in the
 # sitemap (grouping dirs rizzrywka/demot/ + rizzrywka/watch/ have no index

@@ -72,7 +72,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8+2,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==28 and proof['checks']['internal_links_valid'] and proof['checks']['sitemap_pages_valid']==439 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==29 and proof['checks']['internal_links_valid'] and proof['checks']['sitemap_pages_valid']==439 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -331,6 +331,24 @@ assert [_e['name'] for _e in _til['itemListElement']]==[_n for _n,_id in _tools_
 assert [_e['url'] for _e in _til['itemListElement']]==[f'https://antlerpaw.github.io/sexiarz2/narzedzia/#{_id}' for _n,_id in _tools_expected]
 assert proof['checks']['tools_itemlist_items']==5
 print('ok narzedzia ItemList truth: 5 tools, listed == ItemList, anchors exist')
+# Posts ItemList truth (proof v29): posts page lists 3 posts as h2
+# cards in order; its CollectionPage mainEntity ItemList must name
+# exactly those headings pointing at card anchors that exist on the
+# page (ids match the feed.xml guids for the same posts).
+_posts_expected=[('Search Engines Catalogue Feelings, Humans Collect Them','rose-drum-radio'),('Proof nie claims','proof-nie-claims'),('411 demotów, zero bloatu','demotplayer-411')]
+_ps=open('posts/index.html',encoding='utf8').read()
+assert re.findall(r'<h2[^>]*>(.*?)</h2>',_ps)==[_n for _n,_id in _posts_expected]
+for _n,_id in _posts_expected:
+    assert _ps.count(f'id={_id}')+_ps.count(f'id="{_id}"')>=1,_id
+    assert f'feed.xml#{_id}' in open('feed.xml',encoding='utf8').read(),_id
+_plds=[json.loads(_m) for _m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',_ps)]
+_pcoll=[_x for _x in _plds if _x.get('@type')=='CollectionPage']; assert len(_pcoll)==1
+_pil=_pcoll[0]['mainEntity']; assert _pil['@type']=='ItemList' and _pil['numberOfItems']==3
+assert [_e['position'] for _e in _pil['itemListElement']]==[1,2,3]
+assert [_e['name'] for _e in _pil['itemListElement']]==[_n for _n,_id in _posts_expected]
+assert [_e['url'] for _e in _pil['itemListElement']]==[f'https://antlerpaw.github.io/sexiarz2/posts/#{_id}' for _n,_id in _posts_expected]
+assert proof['checks']['posts_itemlist_items']==3
+print('ok posts ItemList truth: 3 posts, listed == ItemList, anchors == feed guids')
 # BreadcrumbList JSON-LD on every non-home sitemap page (438): positions
 # sequential, first=home, last=own canonical, every item URL itself in the
 # sitemap (grouping dirs rizzrywka/demot/ + rizzrywka/watch/ have no index

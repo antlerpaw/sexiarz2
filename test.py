@@ -77,7 +77,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8+2,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==37 and proof['checks']['internal_links_valid'] and proof['checks']['sitemap_pages_valid']==439 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==38 and proof['checks']['internal_links_valid'] and proof['checks']['sitemap_pages_valid']==439 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -423,7 +423,7 @@ for _anchor in ("Wszystkie 411","Sezon 1 (137)","Sezon 2 (274)",'id=q type=searc
  "Permalink tego demota",'id=share'):
     assert _anchor in _ds,_anchor
 assert len(_dapp['featureList'])==10
-assert proof['checks']['demotplayer_webapp_features']==10 and proof['version']==37
+assert proof['checks']['demotplayer_webapp_features']==10 and proof['version']==38
 print('ok demotplayer WebApplication truth: 10 features == body, author/publisher @ids, no rating/price')
 
 # Sex Radio WebApplication truth (proof v34): radio page WebPage
@@ -448,7 +448,7 @@ for _anchor in ("3 własne utwory Eryksiu",'id=prev','id=play','id=stop','id=nex
  "Wizualizator","mediaSession"):
     assert _anchor in _rs,_anchor
 assert len(_rapp['featureList'])==10
-assert proof['checks']['radio_webapp_features']==10 and proof['version']==37
+assert proof['checks']['radio_webapp_features']==10 and proof['version']==38
 print('ok sex radio WebApplication truth: 10 features == body, author/publisher @ids, playlist kept, no rating/price')
 # Wsparcie ItemList truth (proof v35): wsparcie lists the 4 proof
 # artifacts it claims (canonical, sitemap, checksum/proof.json, page
@@ -469,7 +469,7 @@ assert [_e['position'] for _e in _wsil['itemListElement']]==[1,2,3,4]
 assert [_e['name'] for _e in _wsil['itemListElement']]==[_n for _n,_u,_l in _ws_expected]
 assert [_e['url'] for _e in _wsil['itemListElement']]==[_u for _n,_u,_l in _ws_expected]
 assert 'aggregateRating' not in json.dumps(_wsil) and 'offers' not in json.dumps(_wsil)
-assert proof['checks']['wsparcie_itemlist_items']==4 and proof['version']==37
+assert proof['checks']['wsparcie_itemlist_items']==4 and proof['version']==38
 assert proof['checks']['sitemap_pages_valid']==439 and 'checksum_sha256' in proof['build'] and 'measured_median_gzip_kb' in proof['page_weight']
 print('ok wsparcie ItemList truth: 4 proof artifacts, listed == ItemList, real links, no rating/price')
 # BreadcrumbList JSON-LD on every non-home sitemap page (438): positions
@@ -603,7 +603,7 @@ for _pid,_title in [('proof-nie-claims','Proof nie claims'),('demotplayer-411','
 assert _by_guid['sex-radio-13'].findtext('link')=='https://antlerpaw.github.io/sexiarz2/radio/'
 assert _by_guid['filmy-seriale'].findtext('link')=='https://antlerpaw.github.io/sexiarz2/rizzrywka/filmy/'
 assert _by_guid['llms-txt'].findtext('link')=='https://antlerpaw.github.io/sexiarz2/llms.txt'
-assert proof['checks']['feed_items']==6 and proof['checks']['feed_post_anchors']==3 and proof['version']==37
+assert proof['checks']['feed_items']==6 and proof['checks']['feed_post_anchors']==3 and proof['version']==38
 print('ok feed truth: 6 items, 3 post items == POST_CATALOG anchors/descriptions, sections unchanged')
 
 # SW precache truth (proof v37): proof.json receipts listed 10 precache
@@ -618,5 +618,20 @@ assert len(_sw_entries)==14 and len(set(_sw_entries))==14
 for _u in _sw_entries:
     _p='index.html' if _u=='./' else _u+'index.html' if _u.endswith('/') else _u
     assert os.path.isfile(_p),('precache target missing',_u,_p)
-assert proof['checks']['sw_precache_entries']==14 and proof['version']==37
+assert proof['checks']['sw_precache_entries']==14 and proof['version']==38
 print('ok sw precache truth: sw.js 14 entries == proof.json receipts, all targets exist')
+
+# llms main-links truth (proof v38): "Główne strony" listed 10 links,
+# missing the Rizzrywka hub, though NAV/main_pages = 11. Parse the real
+# llms.txt main section and require exactly the 11 main-page URLs, in
+# NAV order, each backed by a real page and present in the sitemap.
+_ll_main=open('llms.txt',encoding='utf8').read().split('## Główne strony')[1].split('## Dane maszynowe')[0]
+_ll_links=re.findall(r'- \[[^\]]+\]\((https://[^)]+)\)',_ll_main)
+_ll_expected=['https://antlerpaw.github.io/sexiarz2/'+u for u in ['','rizzrywka/','rizzrywka/demotplayer/','rizzrywka/filmy/','narzedzia/','posts/','rozoziomki/','pawverse/','eryksiu/','radio/','wsparcie/']]
+assert _ll_links==_ll_expected,(_ll_links,_ll_expected)
+for _u in _ll_links:
+    _rel=_u.removeprefix('https://antlerpaw.github.io/sexiarz2/')
+    assert os.path.isfile((_rel or '')+'index.html'),('llms main target missing',_u)
+    assert _u in locs,('llms main link not in sitemap',_u)
+assert proof['checks']['llms_main_links']==11 and proof['counts']['main_pages']==11 and proof['version']==38
+print('ok llms main-links truth: 11/11 main pages in llms.txt (incl. Rizzrywka hub), all exist + in sitemap')

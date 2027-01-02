@@ -12,7 +12,7 @@
  ],
  "sitemap_url": "https://antlerpaw.github.io/sexiarz2/sitemap.xml",
  "build": {
-  "checksum_sha256": "0d220c6a6e5a8ee4b5fb371d84ca6dfa6821138879ce9ba3e8e65c7029e4afc5",
+  "checksum_sha256": "54337cc5e3e4934bf36cb56a6f71a2342e664d3fdacd6ffa5671bbb1d8604ccc",
   "built_at": "2027-01-01",
   "stack": [
    "static HTML",
@@ -41,7 +41,7 @@
  "receipts": {
   "excludes": "proof.json itself, __pycache__, .git, rust/target",
   "files": 481,
-  "bytes": 4931988,
+  "bytes": 4933976,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -81,7 +81,7 @@
    },
    ".py": {
     "files": 5,
-    "bytes": 169250
+    "bytes": 171093
    },
    ".rs": {
     "files": 3,
@@ -93,7 +93,7 @@
    },
    ".txt": {
     "files": 2,
-    "bytes": 2763
+    "bytes": 2908
    },
    ".wasm": {
     "files": 1,
@@ -233,7 +233,8 @@
   "wsparcie_itemlist_items": 4,
   "feed_items": 6,
   "feed_post_anchors": 3,
-  "sw_precache_entries": 14
+  "sw_precache_entries": 14,
+  "llms_main_links": 11
  },
  "proof_urls": [
   "https://antlerpaw.github.io/sexiarz2/",
@@ -241,5 +242,5 @@
   "https://antlerpaw.github.io/sexiarz2/radio/"
  ],
  "updated_at": "2027-01-02",
- "version": 37
+ "version": 38
 }

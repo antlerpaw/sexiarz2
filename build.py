@@ -817,21 +817,30 @@ w("robots.txt",f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 # opensearch.xml: browser search-engine descriptor for the 411 demotplayer (?q= honoured by player).
 w("opensearch.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">\n<ShortName>Sexiarz2 Demoty</ShortName>\n<Description>Szukaj w 411 demotach Sexiarz2 po tytule, punchline lub temacie (np. podtekst, chmura).</Description>\n<InputEncoding>UTF-8</InputEncoding>\n<Language>pl</Language>\n<Image width="192" height="192" type="image/png">'+BASE+'/icon-192.png</Image>\n<Url type="text/html" template="'+BASE+'/rizzrywka/demotplayer/?q={searchTerms}"/>\n</OpenSearchDescription>\n')
 # llms.txt: curated map for AI/search discovery; absolute links only, counts proof-backed.
+# llms main-links truth (proof v38): "Główne strony" listed 10 links but
+# the site has 11 main pages (NAV == PAGES == proof main_pages) -- the
+# Rizzrywka hub (rizzrywka/) was missing, so AI/search discovery skipped
+# the season/filmy entry page. LLMS_MAIN is the single source, asserted
+# equal to NAV in order; llms.txt main section and proof both derive.
+LLMS_MAIN=[("","Strona główna","przegląd całości, demoty, seriale, radio."),
+("rizzrywka/","Hub Rizzrywki","sezon 1 (137 demotów), sezon 2 (274) i filmy; wejście do demotplayera 411."),
+("rizzrywka/demotplayer/","Demotplayer 411",f"wszystkie 411 demotów z wyszukiwaniem, resume i swipe; każdy demot ma własny adres pod {BASE}/rizzrywka/demot/."),
+("rizzrywka/filmy/","Filmy / seriale","serie z obrazami i fabułą (Funny Swarm Haram, GNUśni Kosmici i inne)."),
+("narzedzia/","Narzędzia","interaktywne drobiazgi, m.in. Przerwa na chmurę i kintsugi-demot."),
+("posts/","Posts","notatki o SEO, swarmie i proofie; Rose Drum Radio w przygotowaniu."),
+("rozoziomki/","Rózoziomki","ekipa Antler & Paw DAO."),
+("pawverse/","Pawverse","dystrykt Rose Drum w Pawverse Antler & Paw."),
+("eryksiu/","Eryksiu","autor, róże i perkusja."),
+("radio/","Sex Radio","13 grywalnych utworów, w tym 3 oryginalne tracki perkusyjne Eryksiu i player XM w JS."),
+("wsparcie/","Wsparcie","najpierw traffic proof, potem supporter stamp pack.")]
+assert [u for u,_,_ in LLMS_MAIN]==[u for u,_ in NAV] and len(LLMS_MAIN)==len(PAGES)==11
+_LLMS_MAIN_LINES="\n".join(f"- [{_n}]({BASE}/{_u}): {_d}" for _u,_n,_d in LLMS_MAIN)
 w("llms.txt",f"""# Sexiarz2
 
 > Sexiarz2 Eryksiu i Antler & Paw Labs: epicki humor, demotplayer 411 demotów (sezon 1: 137, sezon 2: 274), seriale z fabułą, Sex Radio (13 grywalnych utworów) i narzędzia. Maximal roses, hand-drawn only, proof nie claims. Treść oryginalna, po polsku.
 
 ## Główne strony
-- [Strona główna]({BASE}/): przegląd całości, demoty, seriale, radio.
-- [Demotplayer 411]({BASE}/rizzrywka/demotplayer/): wszystkie 411 demotów z wyszukiwaniem, resume i swipe; każdy demot ma własny adres pod {BASE}/rizzrywka/demot/.
-- [Sex Radio]({BASE}/radio/): 13 grywalnych utworów, w tym 3 oryginalne tracki perkusyjne Eryksiu i player XM w JS.
-- [Filmy / seriale]({BASE}/rizzrywka/filmy/): serie z obrazami i fabułą (Funny Swarm Haram, GNUśni Kosmici i inne).
-- [Narzędzia]({BASE}/narzedzia/): interaktywne drobiazgi, m.in. Przerwa na chmurę i kintsugi-demot.
-- [Posts]({BASE}/posts/): notatki o SEO, swarmie i proofie; Rose Drum Radio w przygotowaniu.
-- [Pawverse]({BASE}/pawverse/): dystrykt Rose Drum w Pawverse Antler & Paw.
-- [Eryksiu]({BASE}/eryksiu/): autor, róże i perkusja.
-- [Rózoziomki]({BASE}/rozoziomki/): ekipa Antler & Paw DAO.
-- [Wsparcie]({BASE}/wsparcie/): najpierw traffic proof, potem supporter stamp pack.
+{_LLMS_MAIN_LINES}
 
 ## Dane maszynowe
 - [Sitemap]({BASE}/sitemap.xml): 439 absolutnych adresów (11 stron głównych, 7 watch, 411 demotów, 8 stron tematycznych, 2 strony sezonów PZPZ).
@@ -919,7 +928,7 @@ proof={"id":"rose-drum-rizzrywka","type":"district","status":"proposed","decisio
 "build":{"checksum_sha256":h.hexdigest(),"built_at":"2027-01-01","stack":["static HTML","Rust/WASM rizz.wasm 47 exports: search/filter/nav/stamps/tier/plural/face/cloud/viz/drum/XM-math/kintsugi, JS DOM glue + fallback","vanilla JS fallback no eval","PWA service worker","JSON data","hand-drawn SVG scenes"],"builder":"build.py (zero deps)"},
 "counts":{"demots":411,"season1":137,"season2":274,"watch_pages":len(WATCH),"main_pages":len(PAGES),"sitemap_urls":len(urls)},
 "page_weight":{"budget_kb":100,"measured_median_gzip_kb":round(weights[len(weights)//2]/1024,2),"measured_max_gzip_kb":round(weights[-1]/1024,2),"method":"gzip(html)+gzip(style.css) per main page; demots411.json loaded once by player"},
-"receipts":bundle,"checks":{"internal_links_valid":True,"sitemap_pages_valid":len(urls),"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"unique_demot_descriptions":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True,"rss_feed":True,"theme_pages_seo":True,"season_pages_seo":True,"proof_receipts_no_pycache":True,"breadcrumb_jsonld_pages":438,"website_entity_graph":True,"ispartof_pages":439,"search_action_demotplayer":True,"primary_image_pages":439,"theme_membership":THEME_COUNTS,"theme_membership_total":sum(THEME_COUNTS.values()),"season_membership":{"pzpzs1":137,"pzpzs2":274},"season_itemlist_pages":2,"radio_playlist_tracks":13,"radio_audio_objects":3,"filmy_series":3,"filmy_episodes":7,"filmy_itemlist_items":7,"hub_itemlist_items":3,"hub_season_demots":[137,274],"home_itemlist_items":4,"tools_itemlist_items":5,"posts_itemlist_items":3,"rozoziomki_itemlist_items":5,"pawverse_itemlist_items":2,"eryksiu_profile_person":1,"demotplayer_webapp_features":len(DEMOTPLAYER_FEATURES),"radio_webapp_features":len(RADIO_FEATURES),"wsparcie_itemlist_items":len(WSPARCIE_CATALOG),"feed_items":len(FEED_ITEMS),"feed_post_anchors":len(_POST_FEED),"sw_precache_entries":len(SW_PRECACHE)},
-"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/",BASE+"/radio/"],"updated_at":"2027-01-02","version":37}
+"receipts":bundle,"checks":{"internal_links_valid":True,"sitemap_pages_valid":len(urls),"hand_drawn_only":True,"original_content":True,"no_wholesale_media_import":True,"moderation_before_publish":True,"anonymised":True,"canonical_absolute":True,"sitemap_absolute":True,"og_and_jsonld":True,"unique_demot_titles":411,"unique_demot_descriptions":411,"tools_embedded":["cloud-intermission","kintsugi"],"interactive_drum_district":True,"dead_cards_fixed":True,"sticky_header_fixed":True,"stamp_named_bumpy_sata_andagi":True,"early_tap_caption_exact":True,"caption_hold_1s":True,"polish_plural_uderzenia":True,"pwa_registered":True,"rust_wasm":True,"series_svg_plot":True,"js_fallback":True,"sex_radio":True,"sex_radio_tracks":13,"sex_radio_playable":13,"sex_radio_xm_playable":True,"music_pass_local_stamps":True,"sex_radio_own_eryksiu":3,"sex_radio_own_wav_rust":True,"sex_radio_builtin_synth":4,"sex_radio_shuffle_rust_wasm":True,"sex_radio_playlist_json":True,"canonical_directory_url":True,"og_image":True,"theme_color":True,"branded_404_absolute_links":True,"llms_txt_discovery":True,"rss_feed":True,"theme_pages_seo":True,"season_pages_seo":True,"proof_receipts_no_pycache":True,"breadcrumb_jsonld_pages":438,"website_entity_graph":True,"ispartof_pages":439,"search_action_demotplayer":True,"primary_image_pages":439,"theme_membership":THEME_COUNTS,"theme_membership_total":sum(THEME_COUNTS.values()),"season_membership":{"pzpzs1":137,"pzpzs2":274},"season_itemlist_pages":2,"radio_playlist_tracks":13,"radio_audio_objects":3,"filmy_series":3,"filmy_episodes":7,"filmy_itemlist_items":7,"hub_itemlist_items":3,"hub_season_demots":[137,274],"home_itemlist_items":4,"tools_itemlist_items":5,"posts_itemlist_items":3,"rozoziomki_itemlist_items":5,"pawverse_itemlist_items":2,"eryksiu_profile_person":1,"demotplayer_webapp_features":len(DEMOTPLAYER_FEATURES),"radio_webapp_features":len(RADIO_FEATURES),"wsparcie_itemlist_items":len(WSPARCIE_CATALOG),"feed_items":len(FEED_ITEMS),"feed_post_anchors":len(_POST_FEED),"sw_precache_entries":len(SW_PRECACHE),"llms_main_links":len(LLMS_MAIN)},
+"proof_urls":[BASE+"/",BASE+"/rizzrywka/demotplayer/",BASE+"/radio/"],"updated_at":"2027-01-02","version":38}
 w("proof.json",json.dumps(proof,ensure_ascii=False,indent=1)+"\n")
 print("pages",len(PAGES),"watch",len(WATCH),"demots",len(demots),"sitemap",len(urls),"median_gzip_kb",proof["page_weight"]["measured_median_gzip_kb"],"max",proof["page_weight"]["measured_max_gzip_kb"],"checksum",h.hexdigest()[:16])

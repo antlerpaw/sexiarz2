@@ -25,6 +25,11 @@ with tempfile.TemporaryDirectory() as _tmp:
  _xml='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}</loc></url>' for u in [_base+'/',_base+'/docs/'])+'</urlset>'
  (_root/'sitemap.xml').write_text(_xml,encoding='utf8')
  assert validate_sitemap(_root,_base)==[]
+ (_root/'draft.html').write_text('<meta name="robots" content="noindex">',encoding='utf8')
+ assert validate_sitemap(_root,_base)==[]
+ (_root/'extra').mkdir(); (_root/'extra'/'index.html').write_text('<link rel="canonical" href="https://example.test/site/extra/">',encoding='utf8')
+ assert any('indexable page missing from sitemap: extra/index.html' in e for e in validate_sitemap(_root,_base))
+ (_root/'extra'/'index.html').unlink(); (_root/'extra').rmdir()
  (_root/'sitemap.xml').write_text(_xml.replace('</urlset>',f'<url><loc>{_base}/docs/</loc></url></urlset>'),encoding='utf8')
  assert any('duplicate URL' in e for e in validate_sitemap(_root,_base))
  (_root/'sitemap.xml').write_text(_xml.replace(_base+'/docs/',_base+'/missing/'),encoding='utf8')
@@ -37,7 +42,7 @@ with tempfile.TemporaryDirectory() as _tmp:
  (_root/'docs'/'index.html').write_text('<link rel="canonical" href="https://example.test/site/wrong/">',encoding='utf8')
  assert any('canonical mismatch' in e for e in validate_sitemap(_root,_base))
 assert validate_sitemap(Path('.'),'https://antlerpaw.github.io/sexiarz2')==[]
-print('ok sitemap guard: all URLs resolve to canonical pages; catches duplicates, missing pages, off-base URLs, XML and canonical drift')
+print('ok sitemap guard: indexable pages covered; catches duplicates, missing pages, off-base URLs, XML and canonical drift')
 
 # Canonical audit covers every indexable HTML page, independently of sitemap
 # membership. It accepts attribute order/case and skips explicitly noindex pages.

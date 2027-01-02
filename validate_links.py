@@ -131,7 +131,7 @@ def main(argv=None):
 
 
 def validate_sitemap(root, base_url):
-    """Return diagnostics when sitemap URLs are duplicate, stale, or noncanonical."""
+    """Check sitemap entries and coverage of indexable HTML pages."""
     root = Path(root).resolve()
     sitemap = root / "sitemap.xml"
     diagnostics = []
@@ -175,6 +175,20 @@ def validate_sitemap(root, base_url):
         canonical = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', source)
         if canonical is None or canonical.group(1) != loc:
             diagnostics.append(f"sitemap.xml: canonical mismatch for {loc}")
+    for file in sorted(root.rglob("*.html")):
+        parser = _PageParser()
+        try:
+            parser.feed(file.read_text(encoding="utf8"))
+        except (OSError, UnicodeError) as exc:
+            diagnostics.append(f"{file.relative_to(root)}: cannot read HTML ({exc})")
+            continue
+        if parser.noindex:
+            continue
+        relative = file.relative_to(root).as_posix()
+        path = relative[:-10] if relative.endswith("index.html") else relative
+        expected = expected_base + path
+        if expected not in seen:
+            diagnostics.append(f"sitemap.xml: indexable page missing from sitemap: {relative} ({expected})")
     return diagnostics
 
 

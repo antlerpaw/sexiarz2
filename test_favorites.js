@@ -1,0 +1,46 @@
+const assert = require('assert');
+const fs = require('fs');
+const vm = require('vm');
+const html = fs.readFileSync('rizzrywka/demotplayer/index.html', 'utf8');
+const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]).find(x => x.includes('let D=[],V=[]'));
+assert(script, 'player script exists');
+const data = JSON.parse(fs.readFileSync('data/demots411.json', 'utf8'));
+async function open(initial = {}, blocked = false) {
+  const values = {...initial}, elements = {};
+  const storage = new Proxy({getItem(k) { if (blocked) throw Error('blocked'); return values[k] ?? null; }, setItem(k, v) { if (blocked) throw Error('blocked'); values[k] = v; }}, {get(t, k) { if (k in t) return t[k]; if (blocked) throw Error('blocked'); return values[k]; }, set(t, k, v) { if (blocked) throw Error('blocked'); values[k] = v; return true; }});
+  const element = id => elements[id] ||= {value: id === 'season' ? '0' : '', checked: false, textContent: '', setAttribute(k,v) { this[k]=v; }, addEventListener() {}};
+  const location = new URL('https://example.test/rizzrywka/demotplayer/');
+  const context = {document: {getElementById: element, title: 'Player'}, window: {}, localStorage: storage, location, history: {replaceState(_a,_b,url) { location.href = new URL(url, location); }}, navigator: {}, URL, URLSearchParams, addEventListener() {}, fetch: async () => ({json: async () => data}), W: {demot_match: (a,b,c) => (!b || a === b) && c, search: (a,b) => a.includes(b), clamp_index: (i,n) => Math.max(0,Math.min(i,n-1)), wrap_index: (i,d,n) => (i+d+n)%n, shuffle_avoid: () => 0, swipe_dir: () => 0}};
+  vm.runInNewContext(script, context);
+  await new Promise(resolve => setImmediate(resolve));
+  return {element, values};
+}
+(async () => {
+  let p = await open();
+  assert.equal(p.element('favorite')['aria-pressed'], 'false');
+  p.element('favorite').onclick();
+  assert.deepEqual(JSON.parse(p.values.rizz411Favorites), [data[0].slug]);
+  assert.equal(p.element('favorite')['aria-pressed'], 'true');
+  p.element('next').onclick();
+  p.element('favorite').onclick();
+  p = await open(p.values);
+  assert.match(p.element('favoriteStatus').textContent, /^2 ulubionych/);
+  p.element('favoritesOnly').checked = true; p.element('favoritesOnly').onchange();
+  assert.match(p.element('count').textContent, /\/ 2/);
+  p.element('q').value = data[0].title; p.element('q').oninput();
+  assert.match(p.element('count').textContent, /\/ 1/);
+  p.element('season').value = String(data[0].season === 1 ? 2 : 1); p.element('season').onchange();
+  assert.equal(p.element('count').textContent, '0 / 0');
+  assert.equal(p.element('favorite').disabled, true);
+  p.element('season').value = '0'; p.element('season').onchange();
+  p.element('favorite').onclick();
+  assert.equal(p.element('count').textContent, '0 / 0');
+  assert.deepEqual(JSON.parse(p.values.rizz411Favorites), [data[1].slug]);
+  const blocked = await open({}, true);
+  blocked.element('favorite').onclick();
+  assert.match(blocked.element('favoriteStatus').textContent, /tylko w tej sesji/);
+  assert.equal(blocked.element('favorite')['aria-pressed'], 'true');
+  const malformed = await open({rizz411Favorites: '{'});
+  assert.equal(malformed.element('favorite')['aria-pressed'], 'false');
+  console.log('ok favorites: persistence, filters, removal, empty results, unavailable and malformed storage');
+})().catch(e => { console.error(e); process.exitCode = 1; });

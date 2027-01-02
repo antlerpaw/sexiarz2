@@ -152,7 +152,7 @@ PAGES["rizzrywka/index.html"]=("Rizzrywka hub - sezony, filmy, demotplayer","Hub
 f'''<h1>Rizzrywka hub 🌹</h1><p>411 demotów, dwa sezony, jeden player lepszy niż slideshow: progress, resume po reloadzie, jump, search, captions.</p>{cards([(_n,_d,f'<a href="{_u}">{_l}</a>') for _n,_c,_d,_u,_l in HUB])}''')
 PLAYER='''<h1>Demotplayer 411 🥁🌹</h1>
 <div class=row><label>Sezon <select id=season aria-label="Sezon"><option value=0>Wszystkie 411</option><option value=1>Sezon 1 (137)</option><option value=2>Sezon 2 (274)</option></select></label>
-<input id=q type=search placeholder="Szukaj tytułu, punchline lub tematu (np. podtekst)" aria-label="Szukaj demota"><label><input id=favoritesOnly type=checkbox> Tylko ulubione</label><button id=share>Share</button></div>
+<input id=q type=search placeholder="Szukaj tytułu, punchline lub tematu (np. podtekst)" aria-label="Szukaj demota"><label><input id=favoritesOnly type=checkbox> Tylko ulubione</label><button id=clearFilters type=button disabled>Wyczyść filtry</button><button id=share>Share</button></div>
 <div class=player id=player aria-live=polite><div class=face id=face>🌹</div><div class=caption id=cap>Ładowanie…</div><p class=punch id=punch></p>
 <progress id=prog max=411 value=1></progress><p id=count></p>
 <div class=row><button id=favorite type=button aria-pressed=false disabled>Dodaj do ulubionych</button><span id=favoriteStatus aria-live=polite></span></div>
@@ -164,7 +164,7 @@ let D=[],V=[],i=0;const $=id=>document.getElementById(id);
 let favorites=new Set(),favoritesPersistent=true;
 try{const saved=JSON.parse(localStorage.getItem('rizz411Favorites')||'[]');if(Array.isArray(saved))favorites=new Set(saved.filter(x=>typeof x==='string'))}catch(e){favoritesPersistent=false}
 function favoriteUI(){const d=V[i],selected=!!d&&favorites.has(d.slug);$('favorite').disabled=!d;$('favorite').setAttribute('aria-pressed',String(selected));$('favorite').textContent=selected?'Usuń z ulubionych':'Dodaj do ulubionych';$('favoriteStatus').textContent=favorites.size+' ulubionych'+(favoritesPersistent?' · zapisane w tej przeglądarce':' · tylko w tej sesji')}
-function filt(){const s=+$('season').value,q=$('q').value.trim().toLowerCase();V=D.filter(d=>(!$('favoritesOnly').checked||favorites.has(d.slug))&&W.demot_match(d.season,s,W.search((d.title+' '+d.punch+' '+(d.themes||[]).join(' ')).toLowerCase(),q)));i=W.clamp_index(i,V.length);show();syncUrl()}
+function filt(){const s=+$('season').value,q=$('q').value.trim().toLowerCase();$('clearFilters').disabled=!s&&!$('q').value&&!$('favoritesOnly').checked;V=D.filter(d=>(!$('favoritesOnly').checked||favorites.has(d.slug))&&W.demot_match(d.season,s,W.search((d.title+' '+d.punch+' '+(d.themes||[]).join(' ')).toLowerCase(),q)));i=W.clamp_index(i,V.length);show();syncUrl()}
 function syncUrl(){const u=new URL(location.href),s=+$('season').value,q=$('q').value.trim(),d=V[i];if(s)u.searchParams.set('season',s);else u.searchParams.delete('season');if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');if(d)u.hash=d.slug;else u.hash='';history.replaceState(null,'',u.pathname+u.search+u.hash)}
 function show(){favoriteUI();if(!V.length){$('cap').textContent='Brak wyników';$('punch').textContent='Zmień szukanie, róże poczekają.';$('count').textContent='0 / 0';$('prog').max=1;$('prog').value=0;syncUrl();return}
 const d=V[i];$('face').textContent=d.icon;$('cap').textContent=d.title;$('punch').textContent=d.punch;
@@ -173,6 +173,7 @@ const base=new URL(location.pathname,location.href).origin+location.pathname;con
 function move(x){if(V.length){i=W.wrap_index(i,x,V.length);show()}}
 $('favorite').onclick=()=>{const d=V[i];if(!d)return;if(favorites.has(d.slug))favorites.delete(d.slug);else favorites.add(d.slug);try{localStorage.setItem('rizz411Favorites',JSON.stringify([...favorites]));favoritesPersistent=true}catch(e){favoritesPersistent=false}filt()};
 $('favoritesOnly').onchange=()=>{i=0;filt()};
+$('clearFilters').onclick=()=>{$('season').value='0';$('q').value='';$('favoritesOnly').checked=false;i=0;filt()};
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 window.onWasm=()=>filt();
 $('rand').onclick=()=>{if(V.length){const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;i=W.shuffle_avoid(seed,V.length,i);show()}};

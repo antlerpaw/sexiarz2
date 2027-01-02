@@ -13,7 +13,7 @@ async function open(initial = {}, blocked = false) {
   const context = {document: {getElementById: element, title: 'Player'}, window: {}, localStorage: storage, location, history: {replaceState(_a,_b,url) { location.href = new URL(url, location); }}, navigator: {}, URL, URLSearchParams, addEventListener() {}, fetch: async () => ({json: async () => data}), W: {demot_match: (a,b,c) => (!b || a === b) && c, search: (a,b) => a.includes(b), clamp_index: (i,n) => Math.max(0,Math.min(i,n-1)), wrap_index: (i,d,n) => (i+d+n)%n, shuffle_avoid: () => 0, swipe_dir: () => 0}};
   vm.runInNewContext(script, context);
   await new Promise(resolve => setImmediate(resolve));
-  return {element, values};
+  return {element, values, location};
 }
 (async () => {
   let p = await open();
@@ -36,6 +36,23 @@ async function open(initial = {}, blocked = false) {
   p.element('favorite').onclick();
   assert.equal(p.element('count').textContent, '0 / 0');
   assert.deepEqual(JSON.parse(p.values.rizz411Favorites), [data[1].slug]);
+  // Clear all active filters, including an empty-result combination, without
+  // deleting saved favorites; the address should describe the restored view.
+  p.element('q').value = 'no results expected'; p.element('q').oninput();
+  p.element('season').value = '2'; p.element('season').onchange();
+  assert.equal(p.element('count').textContent, '0 / 0');
+  assert.equal(p.element('clearFilters').disabled, false);
+  p.element('clearFilters').onclick();
+  assert.equal(p.element('season').value, '0');
+  assert.equal(p.element('q').value, '');
+  assert.equal(p.element('favoritesOnly').checked, false);
+  assert.equal(p.element('clearFilters').disabled, true);
+  assert.match(p.element('count').textContent, /1 \/ 411/);
+  assert.deepEqual(JSON.parse(p.values.rizz411Favorites), [data[1].slug]);
+  assert.equal(p.location.search, '');
+  assert.equal(p.location.hash, '#' + data[0].slug);
+  p.element('q').value = ' '; p.element('q').oninput();
+  assert.equal(p.element('clearFilters').disabled, false);
   const blocked = await open({}, true);
   blocked.element('favorite').onclick();
   assert.match(blocked.element('favoriteStatus').textContent, /tylko w tej sesji/);

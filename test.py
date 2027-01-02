@@ -77,7 +77,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8+2,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==31 and proof['checks']['internal_links_valid'] and proof['checks']['sitemap_pages_valid']==439 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==32 and proof['checks']['internal_links_valid'] and proof['checks']['sitemap_pages_valid']==439 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -389,6 +389,20 @@ assert [_e['name'] for _e in _pwil['itemListElement']]==[_n for _n,_id in _paw_e
 assert [_e['url'] for _e in _pwil['itemListElement']]==[f'https://antlerpaw.github.io/sexiarz2/pawverse/#{_id}' for _n,_id in _paw_expected]
 assert proof['checks']['pawverse_itemlist_items']==2
 print('ok pawverse ItemList truth: 2 sections, listed == ItemList, anchors exist')
+# Eryksiu ProfilePage truth (proof v32): profile page must be a
+# ProfilePage whose mainEntity Person names exactly what the body
+# states -- sameAs == the github.com/eryksiu body link, memberOf ==
+# the Organization @id, description == the page meta description.
+_es=open('eryksiu/index.html',encoding='utf8').read()
+assert "href='https://github.com/eryksiu'" in _es
+_elds=[json.loads(_m) for _m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',_es)]
+_eprof=[_x for _x in _elds if _x.get('@type')=='ProfilePage']; assert len(_eprof)==1
+_ep=_eprof[0]['mainEntity']; assert _ep['@type']=='Person' and _ep['name']=='Eryksiu'
+assert _ep['@id']=='https://antlerpaw.github.io/sexiarz2/eryksiu/#person' and _ep['url']=='https://antlerpaw.github.io/sexiarz2/eryksiu/'
+assert _ep['sameAs']==['https://github.com/eryksiu'] and _ep['memberOf']=={'@id':'https://antlerpaw.github.io/sexiarz2/#org'}
+assert _ep['description'] in _es
+assert proof['checks']['eryksiu_profile_person']==1
+print('ok eryksiu ProfilePage truth: Person mainEntity, sameAs == body link, memberOf org')
 # BreadcrumbList JSON-LD on every non-home sitemap page (438): positions
 # sequential, first=home, last=own canonical, every item URL itself in the
 # sitemap (grouping dirs rizzrywka/demot/ + rizzrywka/watch/ have no index
@@ -422,7 +436,7 @@ for _loc in locs:
  _lds=[json.loads(_m) for _m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',_s)]
  _flat=[]
  for _x in _lds: _flat+=_x.get('@graph',[_x])
- _main=[_x for _x in _flat if _x.get('url')==_loc and _x.get('@type') in ('WebPage','CollectionPage','VideoObject')]
+ _main=[_x for _x in _flat if _x.get('url')==_loc and _x.get('@type') in ('WebPage','CollectionPage','VideoObject','ProfilePage')]
  assert len(_main)==1,(_loc,len(_main))
  assert _main[0]['isPartOf']=={'@id':_site} and _main[0]['publisher']=={'@id':_org},_loc
  assert _main[0]['@id'].startswith(_loc+'#'),_loc
@@ -450,7 +464,7 @@ for _loc in locs:
  _lds=[json.loads(_m) for _m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',_s)]
  _flat=[]
  for _x in _lds: _flat+=_x.get('@graph',[_x])
- _main=[_x for _x in _flat if _x.get('url')==_loc and _x.get('@type') in ('WebPage','CollectionPage','VideoObject')]
+ _main=[_x for _x in _flat if _x.get('url')==_loc and _x.get('@type') in ('WebPage','CollectionPage','VideoObject','ProfilePage')]
  assert len(_main)==1,(_loc,len(_main))
  _pi=_main[0]['primaryImageOfPage']
  assert _pi=={'@type':'ImageObject','@id':_img_id,'url':_og,'contentUrl':_og,'width':512,'height':512,'caption':'Logo Sexiarz2 - Eryksiu, Antler & Paw','inLanguage':'pl'},(_loc,_pi)

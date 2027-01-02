@@ -12,7 +12,7 @@
  ],
  "sitemap_url": "https://antlerpaw.github.io/sexiarz2/sitemap.xml",
  "build": {
-  "checksum_sha256": "97747071984d41c4f08bab002dc9db1837a95854000470233ad9b09b8241d8ed",
+  "checksum_sha256": "590c50120e18871d23fcfb888ca97ad8bcffe42cada4465aedf9a74c7e22f429",
   "built_at": "2027-01-01",
   "stack": [
    "static HTML",
@@ -41,7 +41,7 @@
  "receipts": {
   "excludes": "proof.json itself, __pycache__, .git, rust/target",
   "files": 481,
-  "bytes": 4906257,
+  "bytes": 4910760,
   "by_ext": {
    "(none)": {
     "files": 1,
@@ -53,7 +53,7 @@
    },
    ".html": {
     "files": 440,
-    "bytes": 2539247
+    "bytes": 2540199
    },
    ".js": {
     "files": 2,
@@ -81,7 +81,7 @@
    },
    ".py": {
     "files": 5,
-    "bytes": 153318
+    "bytes": 156869
    },
    ".rs": {
     "files": 3,
@@ -223,12 +223,13 @@
   "posts_itemlist_items": 3,
   "rozoziomki_itemlist_items": 5,
   "pawverse_itemlist_items": 2,
-  "eryksiu_profile_person": 1
+  "eryksiu_profile_person": 1,
+  "demotplayer_webapp_features": 10
  },
  "proof_urls": [
   "https://antlerpaw.github.io/sexiarz2/",
   "https://antlerpaw.github.io/sexiarz2/rizzrywka/demotplayer/"
  ],
  "updated_at": "2027-01-01",
- "version": 32
+ "version": 33
 }

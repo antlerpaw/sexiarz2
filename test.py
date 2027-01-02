@@ -77,7 +77,7 @@ sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert all(u.startswith('https://antlerpaw.github.io/sexiarz2/') for u in locs) and len(locs)==11+7+411+8+2,len(locs)
 assert 'Sitemap: https://antlerpaw.github.io/sexiarz2/sitemap.xml' in open('robots.txt').read()
 for d in D: assert os.path.exists(f"rizzrywka/demot/{d['slug']}/index.html")
-proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==32 and proof['checks']['internal_links_valid'] and proof['checks']['sitemap_pages_valid']==439 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
+proof=json.load(open('proof.json')); assert proof['counts']['demots']==411 and proof['version']==33 and proof['checks']['internal_links_valid'] and proof['checks']['sitemap_pages_valid']==439 and proof['checks']['sex_radio_tracks']==13 and proof['checks']['sex_radio_playable']==13 and proof['checks']['sex_radio_xm_playable'] and proof['checks']['music_pass_local_stamps'] and proof['checks']['sex_radio_own_eryksiu']==3 and proof['checks']['rust_wasm'] and proof['checks']['series_svg_plot'] and proof['receipts']['files']>400 and proof['receipts']['pwa']['registered'] and proof['checks']['caption_hold_1s'] and proof['checks']['interactive_drum_district'] and proof['checks']['dead_cards_fixed'] and proof['checks']['unique_demot_titles']==411
 for dp,_,fn in os.walk('.'):
  if '.git' in dp: continue
  for f in fn:
@@ -403,6 +403,28 @@ assert _ep['sameAs']==['https://github.com/eryksiu'] and _ep['memberOf']=={'@id'
 assert _ep['description'] in _es
 assert proof['checks']['eryksiu_profile_person']==1
 print('ok eryksiu ProfilePage truth: Person mainEntity, sameAs == body link, memberOf org')
+# Demotplayer WebApplication truth (proof v33): player page WebPage
+# mainEntity must be the WebApplication naming exactly the features
+# the body implements -- featureList anchors checked against the page,
+# author/publisher == existing Person/Organization @ids, description
+# == page meta. No ratings/prices invented.
+_ds=open('rizzrywka/demotplayer/index.html',encoding='utf8').read()
+_dlds=[json.loads(_m) for _m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',_ds)]
+_dpage=[_x for _x in _dlds if _x.get('@type')=='WebPage']; assert len(_dpage)==1
+_dapp=_dpage[0]['mainEntity']; assert _dapp['@type']=='WebApplication' and _dapp['name']=='Demotplayer 411'
+assert _dapp['@id']=='https://antlerpaw.github.io/sexiarz2/rizzrywka/demotplayer/#app'
+assert _dapp['url']=='https://antlerpaw.github.io/sexiarz2/rizzrywka/demotplayer/'
+assert _dapp['author']=={'@id':'https://antlerpaw.github.io/sexiarz2/eryksiu/#person'}
+assert _dapp['publisher']=={'@id':'https://antlerpaw.github.io/sexiarz2/#org'}
+assert _dapp['description'] in _ds and _dapp['isAccessibleForFree'] is True
+assert 'aggregateRating' not in _dapp and 'offers' not in _dapp
+for _anchor in ("Wszystkie 411","Sezon 1 (137)","Sezon 2 (274)",'id=q type=search',"Tylko ulubione",
+ "rizz411Favorites","localStorage.rizz411","max=411",">Losuj<","strzałki klawiatury","swipe na telefonie",
+ "Permalink tego demota",'id=share'):
+    assert _anchor in _ds,_anchor
+assert len(_dapp['featureList'])==10
+assert proof['checks']['demotplayer_webapp_features']==10 and proof['version']==33
+print('ok demotplayer WebApplication truth: 10 features == body, author/publisher @ids, no rating/price')
 # BreadcrumbList JSON-LD on every non-home sitemap page (438): positions
 # sequential, first=home, last=own canonical, every item URL itself in the
 # sitemap (grouping dirs rizzrywka/demot/ + rizzrywka/watch/ have no index
